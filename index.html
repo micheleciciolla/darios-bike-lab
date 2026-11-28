@@ -210,7 +210,7 @@ legend{font-family:var(--f-display);font-style:italic;font-size:22px;margin-bott
 .mail .small{font-size:12px;color:#666}
 
 footer.bot{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
-footer.bot .fgrid{display:grid;grid-template-columns:1.4fr repeat(4,minmax(0,1fr));gap:28px;padding-block:44px 28px}
+footer.bot .fgrid{display:grid;grid-template-columns:1.4fr repeat(3,minmax(0,1fr));gap:28px;padding-block:44px 28px}
 @media (max-width:900px){ footer.bot .fgrid{grid-template-columns:repeat(2,minmax(0,1fr))} footer.bot .fbrand{grid-column:1/-1} }
 footer.bot .fcol{display:flex;flex-direction:column;gap:10px;min-width:0}
 footer.bot h4{margin:0 0 4px;font-family:var(--f-wide);font-weight:400;font-size:11px;letter-spacing:.22em;color:var(--wood-lt);text-transform:uppercase}
@@ -430,12 +430,11 @@ footer.bot b{font-family:var(--f-display);font-style:italic;font-weight:400;colo
   <div class="wrap fgrid">
     <div class="fcol fbrand">
       <b class="fname">DARIO'S</b>
-      <span>Bike lab · vendita, officina e noleggio</span>
+      <span>Bike lab · bici su misura, da disegnare online e ritirare in negozio</span>
       <span>Viale Tommaso Tittoni<br>04017 San Felice Circeo (LT)</span>
       <span>[TELEFONO] · [EMAIL]</span>
     </div>
     <nav class="fcol" aria-label="Negozio"><h4>Negozio</h4><a href="#chi-siamo">Chi siamo</a><a href="#dove-siamo">Dove siamo</a><a href="#orari">Orari di apertura</a><a href="#lavora-con-noi">Lavora con noi</a></nav>
-    <nav class="fcol" aria-label="Servizi"><h4>Servizi</h4><a href="#officina">Officina</a><a href="#noleggio">Noleggio bici</a><a href="#escursioni">Escursioni guidate</a><a href="#bike-fitting">Bike fitting</a></nav>
     <nav class="fcol" aria-label="Assistenza"><h4>Assistenza</h4><a href="#contatti">Contatti</a><a href="#spedizioni-resi">Spedizioni e resi</a><a href="#garanzia">Garanzia</a><a href="#faq">Domande frequenti</a></nav>
     <nav class="fcol" aria-label="Informazioni legali"><h4>Legale</h4><a href="#privacy">Privacy</a><a href="#cookie">Cookie</a><a href="#termini">Termini e condizioni</a><a href="#note-legali">Note legali</a></nav>
   </div>
@@ -505,10 +504,6 @@ const PAGES = {
   'dove-siamo':['Dove siamo',"Indizio: se senti odore di catena appena oliata e qualcuno che discute di pressione delle gomme come fosse politica, sei arrivato.","Mentre cerchi parcheggio per la bici, ti racconto una barzelletta:"],
   'orari':['Orari di apertura',"Siamo aperti quasi sempre. Tranne quando c'è vento a favore: lì chiudiamo un attimo e andiamo a pedalare.","Ma se vuoi ti racconto una barzelletta, a qualsiasi ora:"],
   'lavora-con-noi':['Lavora con noi',"Requisiti: gonfiare una camera d'aria senza farla esplodere, distinguere al buio una brugola da 4 da una da 5 e non piangere davanti a un deragliatore storto.","Primo test del colloquio: ridere a questa barzelletta."],
-  'officina':['Officina',"Il meccanico sta stringendo gli ultimi bulloni. Gli avanza una vite, ma giura che era di scorta.","Mentre aspetti il tagliando, ti racconto una barzelletta:"],
-  'noleggio':['Noleggio bici',"Le bici a noleggio stanno facendo stretching. Una ha già chiesto le ferie per agosto, un'altra vuole la tredicesima.","Noleggiare una risata invece è gratis:"],
-  'escursioni':['Escursioni guidate',"La guida sta ancora cercando il sentiero giusto. Dice che è «subito dopo la curva». Lo dice da tre ore.","Nell'attesa che torni, ti racconto una barzelletta:"],
-  'bike-fitting':['Bike fitting',"Stiamo misurando tutto al millimetro: altezza sella, lunghezza attacco e pazienza del cliente. L'ultima è sempre la più corta.","Per allungare la pazienza, ecco una barzelletta:"],
   'contatti':['Contatti',"Se il telefono squilla a vuoto è perché siamo sotto una bici con le mani nere di grasso. Riprova tra un raggio e l'altro.","Nel frattempo ti racconto una barzelletta, al telefono veniamo male:"],
   'spedizioni-resi':['Spedizioni e resi',"Le bici le consegniamo in negozio, di persona, con stretta di mano. Il corriere ci ha provato, ma si è fermato al primo bar.","Una barzelletta invece te la spediamo subito:"],
   'garanzia':['Garanzia',"Copre tutto, tranne le cadute fatte per farsi vedere davanti al bar. Quelle le copre solo l'orgoglio.","Garanzia di risata, o la barzelletta te la cambiamo:"],
