@@ -218,11 +218,13 @@ footer.bot .fname{font-size:24px}
 footer.bot .fbottom{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-block:16px 24px;border-top:1px solid var(--line);font-size:13px}
 .contatti{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:48px;align-items:center;padding-block:72px 96px}
 .contatti img{width:100%;height:auto;display:block;border:4px solid var(--paper)}
-.contatti .ctext{display:flex;flex-direction:column;align-items:flex-start;gap:16px}
-.contatti h2{font-size:clamp(34px,6vw,60px)}
-.contatti p{margin:0;color:#E2E2E2;font-size:18px;max-width:60ch}
-.contatti .lead{font-size:22px;color:var(--paper);font-weight:600}
+.contatti .ctext{display:flex;flex-direction:column;align-items:flex-start;gap:22px}
+.contatti h2{font-size:clamp(46px,7vw,86px);line-height:.95}
+.contatti h2 span{color:var(--wood-lt)}
+.contatti p{margin:0;color:#E2E2E2;font-size:19px;max-width:34em}
+.contatti .lead{color:var(--paper)}
 .contatti .cinfo{color:var(--mute);font-size:16px}
+.contatti .ctas{display:flex;gap:14px;flex-wrap:wrap}
 @media (max-width:760px){ .contatti{grid-template-columns:1fr;gap:28px;padding-block:40px 64px} .contatti img{max-width:360px} }
 .cantiere{display:flex;flex-direction:column;align-items:flex-start;gap:16px;padding-block:72px 96px;max-width:720px}
 .cantiere svg{background:var(--paper);padding:8px}
@@ -384,12 +386,12 @@ footer.bot b{font-family:var(--f-display);font-style:italic;font-weight:400;colo
   <div class="wrap contatti">
     <img src="img/dario.jpg" alt="Dario in bici con il casco, sorridente, davanti a un gruppo di ragazzi in bici" width="387" height="516" loading="lazy">
     <div class="ctext">
-      <span class="eyebrow">Contatti</span>
-      <h2 class="disp">CIAO, SONO DARIO</h2>
+      <span class="eyebrow">Contatti · San Felice Circeo · Italia · Pianeta Terra</span>
+      <h2 class="disp">CIAO,<br>SONO<br><span>DARIO.</span></h2>
       <p class="lead">Per gli amici Dario, per te Dario.<br>Per gli altri: playboy, miliardario, filantropo.</p>
       <p>Pedalo da quando ho memoria e appena posso scappo in MTB sui sentieri del Promontorio del Circeo, con il mare da una parte e il lago di Paola dall'altra. Quando non sono in negozio alleno gruppi di ragazzi: insegno a cadere bene, a rialzarsi meglio e a rispettare questo territorio, che ci regala le salite più belle che conosca.</p>
       <p class="cinfo"><b>Dario's</b> · Viale Tommaso Tittoni, 04017 San Felice Circeo (LT)<br>[TELEFONO] · [EMAIL]</p>
-      <div class="actions"><button class="btn btn-solid" data-go="config">DISEGNA LA TUA BICI</button><button class="btn btn-ghost" data-go="home">TORNA ALLA HOME</button></div>
+      <div class="ctas"><button class="btn btn-solid" data-go="config">DISEGNA LA TUA BICI</button><button class="btn btn-ghost" data-go="home">TORNA ALLA HOME</button></div>
     </div>
   </div>
 </section>
