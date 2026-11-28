@@ -1,0 +1,725 @@
+<title>Configuratore Bici 3D</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Russo+One&family=Michroma&family=Exo+2:wght@400;600;700&display=swap">
+<style>
+/* Layout: bande piene (nero / doghe di legno / bianco) con contenuto in un wrapper centrale; configuratore a due colonne che si impilano su telefono */
+:root{
+  --ink:#111111; --ink-2:#1A1A1A; --line:#2E2E2E; --paper:#FFFFFF;
+  --wood:#8C5C35; --wood-lt:#D9B48A; --mute:#BDBDBD; --studio:#E6E6E6;
+  --ok:#7FBF7F; --err:#FF8A80;
+  --f-display:'Russo One', 'Arial Black', Impact, sans-serif;
+  --f-wide:'Michroma', 'Arial', sans-serif;
+  --f-body:'Exo 2', 'Segoe UI', Roboto, Arial, sans-serif;
+  color-scheme: dark;
+}
+*{box-sizing:border-box}
+body{background:var(--ink);color:var(--paper);font-family:var(--f-body);font-size:16px;line-height:1.5}
+a{color:inherit}
+button,input{font:inherit}
+:focus-visible{outline:3px solid var(--wood-lt);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px))}
+.wood{
+  background-color:#7A4E2B;
+  background-image:
+    repeating-linear-gradient(180deg, rgba(0,0,0,0) 0 62px, rgba(30,15,5,.55) 62px 65px),
+    repeating-linear-gradient(90deg, rgba(255,230,200,.05) 0 2px, rgba(0,0,0,0) 2px 11px),
+    linear-gradient(90deg, #6E4425, #8C5C35 40%, #74492A);
+}
+.disp{font-family:var(--f-display);font-style:italic;letter-spacing:.01em;text-wrap:balance;margin:0;font-weight:400}
+.eyebrow{font-family:var(--f-wide);font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:var(--wood-lt)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 26px;font-family:var(--f-display);font-size:17px;text-decoration:none;cursor:pointer;border:2px solid var(--paper);transition:transform .15s, background .15s, color .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn-solid{background:var(--paper);color:var(--ink)}
+.btn-ghost{background:transparent;color:var(--paper)}
+.btn-solid:hover{background:var(--wood-lt);border-color:var(--wood-lt)}
+
+/* Header */
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--ink);border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--ink)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:14px}
+.brand{display:flex;align-items:center;gap:14px;background:none;border:0;color:var(--paper);cursor:pointer;padding:0;text-align:left}
+.brand .chip{background:var(--paper);width:52px;height:52px;display:grid;place-items:center;flex:none}
+.brand .name{font-family:var(--f-display);font-style:italic;font-size:22px;line-height:1.1;display:block}
+.brand .tag{font-family:var(--f-wide);font-size:10px;letter-spacing:.3em;color:var(--mute);display:block}
+.top nav{display:flex;align-items:center;gap:24px;font-weight:600}
+.top nav button.link{background:none;border:0;color:var(--paper);cursor:pointer;padding:8px 0}
+.top nav button.link:hover{color:var(--wood-lt)}
+.pricepill{font-family:var(--f-display);background:var(--paper);color:var(--ink);padding:10px 16px;border:0;cursor:pointer;font-variant-numeric:tabular-nums}
+@media (max-width:760px){ .top nav .link{display:none} .brand .tag{display:none} }
+
+/* Home */
+.hero{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));min-height:560px}
+.hero .copy{display:flex;flex-direction:column;justify-content:center;gap:22px;padding-block:56px;padding-right:40px}
+.hero h1{font-size:clamp(46px,7vw,86px);line-height:.95}
+.hero h1 span{color:var(--wood-lt)}
+.hero p{margin:0;font-size:19px;color:#E2E2E2;max-width:34em}
+.hero .ctas{display:flex;gap:14px;flex-wrap:wrap}
+.hero .art{display:flex;align-items:center;justify-content:center;padding:40px}
+.hero .card{background:var(--paper);border:4px solid var(--ink);padding:22px;width:100%;max-width:520px;box-shadow:0 20px 40px rgba(0,0,0,.4);color:var(--ink);text-align:center}
+.hero .card .eyebrow{color:var(--ink)}
+.hero-band{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.hero-band > .wood{min-height:100%}
+@media (max-width:860px){
+  .hero-band,.hero{grid-template-columns:minmax(0,1fr)}
+  .hero .copy{padding-right:0}
+}
+.types{padding-block:64px;border-top:4px solid var(--ink)}
+.types .head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:28px}
+.types h2{font-size:clamp(30px,4vw,48px)}
+.types .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+@media (max-width:860px){ .types .grid{grid-template-columns:minmax(0,1fr)} }
+.tcard{text-align:left;cursor:pointer;background:var(--paper);color:var(--ink);border:3px solid var(--ink);padding:22px;display:flex;flex-direction:column;gap:12px;box-shadow:0 14px 30px rgba(0,0,0,.35);transition:transform .15s}
+.tcard:hover{transform:translateY(-4px)}
+.tcard.dark{background:var(--ink);color:var(--paper)}
+.tcard .t{font-family:var(--f-display);font-style:italic;font-size:30px}
+.tcard .from{font-family:var(--f-wide);font-size:11px;letter-spacing:.2em}
+.how{padding-block:64px}
+.how ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;counter-reset:s}
+.how li{border-top:2px solid var(--paper);padding-top:14px;counter-increment:s}
+.how li::before{content:counter(s);font-family:var(--f-display);font-size:34px;color:var(--wood-lt);display:block}
+.how li b{font-family:var(--f-display);font-style:italic;font-weight:400;font-size:20px;display:block}
+.how li span{color:var(--mute)}
+@media (max-width:860px){ .how ol{grid-template-columns:repeat(2,minmax(0,1fr))} }
+
+/* Steps */
+.steps{display:flex;gap:6px;flex-wrap:wrap;padding-block:18px;font-family:var(--f-wide);font-size:11px;letter-spacing:.18em}
+.steps span{padding:8px 12px;border:1px solid var(--line);color:var(--mute)}
+.steps span.on{background:var(--paper);color:var(--ink);border-color:var(--paper)}
+.steps span.done{color:var(--paper);border-color:var(--paper)}
+
+/* Configurator */
+.cfg{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px;padding-bottom:64px;align-items:start}
+@media (max-width:960px){ .cfg{grid-template-columns:minmax(0,1fr)} }
+.viewer{background:var(--paper);color:var(--ink);padding:16px;display:flex;flex-direction:column;gap:12px;position:sticky;top:calc(env(safe-area-inset-top,0px) + 96px)}
+@media (max-width:960px){ .viewer{position:static} }
+.viewer .bar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.viewer .bar .eyebrow{color:var(--ink)}
+#stage{position:relative;width:100%;aspect-ratio:4/3;max-width:100%;background:var(--studio);overflow:hidden;cursor:grab;touch-action:none}
+#stage:active{cursor:grabbing}
+#stage canvas{display:block;width:100%!important;height:100%!important}
+#stage .hint{position:absolute;left:12px;bottom:12px;font-family:var(--f-wide);font-size:10px;letter-spacing:.2em;background:rgba(255,255,255,.85);padding:6px 10px;pointer-events:none}
+#stage .loading[hidden]{display:none}
+#stage .loading{position:absolute;top:12px;left:12px;display:flex;gap:8px;align-items:center;background:var(--ink);color:var(--paper);padding:8px 12px;font-weight:600;font-size:14px}
+#stage .fallback{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:24px;font-weight:600}
+.vctl{display:flex;gap:8px;flex-wrap:wrap}
+.vctl button{min-height:44px;padding:0 14px;border:2px solid var(--ink);background:var(--paper);color:var(--ink);font-weight:700;cursor:pointer}
+.vctl button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.panel{display:flex;flex-direction:column;gap:6px;min-width:0}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:2px solid var(--paper);margin-bottom:10px}
+.seg button{min-height:48px;background:transparent;color:var(--paper);border:0;font-family:var(--f-display);font-style:italic;font-size:16px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--paper);color:var(--ink)}
+.part{border-bottom:1px solid var(--line);padding-block:14px;display:flex;flex-direction:column;gap:10px}
+.part .ph{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.part h3{font-family:var(--f-display);font-style:italic;font-weight:400;font-size:20px;margin:0}
+.part .sub{font-size:14px;color:var(--mute);font-variant-numeric:tabular-nums}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{min-height:44px;padding:0 14px;background:transparent;color:var(--paper);border:1px solid #555;cursor:pointer;font-weight:600;font-size:14px;display:inline-flex;gap:8px;align-items:center}
+.opt small{color:var(--mute);font-weight:400;font-variant-numeric:tabular-nums}
+.opt[aria-pressed="true"]{background:var(--paper);color:var(--ink);border-color:var(--paper)}
+.opt[aria-pressed="true"] small{color:#555}
+details.part summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px}
+details.part summary::-webkit-details-marker{display:none}
+details.part summary .ph{flex:1;min-width:0;flex-wrap:wrap}
+details.part summary::after{content:"+";font-family:var(--f-display);font-size:24px;line-height:1}
+details.part[open] summary::after{content:"–"}
+details.part[open]{gap:12px}
+details.part > .optgrid, details.part > .sw{margin-top:12px}
+.optgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;max-height:330px;overflow:auto;padding-right:4px}
+.optc{text-align:left;background:transparent;color:var(--paper);border:1px solid #555;padding:10px 12px;cursor:pointer;display:flex;flex-direction:column;gap:2px;min-height:64px;min-width:0}
+.optc b{font-family:var(--f-wide);font-weight:400;font-size:9px;letter-spacing:.16em;color:var(--wood-lt)}
+.optc span{font-weight:600;font-size:14px;line-height:1.25}
+.optc small{color:var(--mute);font-variant-numeric:tabular-nums}
+.optc:hover{border-color:var(--paper)}
+.optc[aria-pressed="true"]{background:var(--paper);color:var(--ink);border-color:var(--paper)}
+.optc[aria-pressed="true"] b{color:var(--wood)}
+.optc[aria-pressed="true"] small{color:#555}
+@media (max-width:420px){ .optgrid{grid-template-columns:minmax(0,1fr)} }
+.sw{display:flex;flex-wrap:wrap;gap:8px}
+.sw button{width:36px;height:36px;border:2px solid #555;cursor:pointer;padding:0;position:relative}
+.sw button[aria-pressed="true"]{outline:3px solid var(--paper);outline-offset:2px}
+.sw button.prem::after{content:"+";position:absolute;right:-6px;top:-8px;font-size:12px;font-weight:700;background:var(--wood-lt);color:var(--ink);width:14px;height:14px;line-height:14px;text-align:center}
+.total{margin-top:16px;background:var(--paper);color:var(--ink);padding:16px 20px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.total .lbl{font-family:var(--f-wide);font-size:11px;letter-spacing:.2em}
+.total .val{font-family:var(--f-display);font-size:34px;font-variant-numeric:tabular-nums}
+.total .val.bump{animation:bump .35s ease}
+@keyframes bump{50%{transform:scale(1.06)}}
+.note{font-size:13px;color:var(--mute);margin:6px 0 0}
+
+/* Checkout */
+.co{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px;padding-bottom:64px;align-items:start}
+@media (max-width:900px){ .co{grid-template-columns:minmax(0,1fr)} }
+.co h2{font-size:clamp(30px,4vw,44px);margin-bottom:8px}
+.demo{border:2px dashed var(--wood-lt);padding:12px 14px;color:var(--wood-lt);font-weight:600;margin:12px 0 18px}
+form .row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+form .row.three{grid-template-columns:2fr 1fr 1fr}
+@media (max-width:560px){ form .row, form .row.three{grid-template-columns:minmax(0,1fr)} }
+.field{display:flex;flex-direction:column;gap:6px;margin-bottom:14px;min-width:0}
+.field label{font-family:var(--f-wide);font-size:10px;letter-spacing:.2em;color:var(--mute)}
+.field input{min-height:48px;padding:0 14px;background:var(--ink-2);color:var(--paper);border:1px solid #555;width:100%}
+.field input:focus{border-color:var(--paper)}
+.field .msg{font-size:13px;color:var(--err);min-height:0}
+.field.bad input{border-color:var(--err)}
+fieldset{border:0;padding:0;margin:0 0 8px}
+legend{font-family:var(--f-display);font-style:italic;font-size:22px;margin-bottom:12px;padding:0}
+.summary{background:var(--paper);color:var(--ink);padding:20px}
+.summary h3{font-family:var(--f-display);font-style:italic;font-weight:400;font-size:22px;margin:0 0 10px}
+.summary table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+.summary td{padding:8px 0;border-bottom:1px solid #DDD;vertical-align:top}
+.summary td:last-child{text-align:right;white-space:nowrap;padding-left:10px}
+.summary .tot td{font-family:var(--f-display);font-size:22px;border-bottom:0;padding-top:14px}
+.dot{display:inline-block;width:12px;height:12px;border:1px solid #999;margin-right:6px;vertical-align:-1px}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px}
+.spin{display:inline-block;width:18px;height:18px;border:3px solid currentColor;border-right-color:transparent;border-radius:50%;animation:sp .8s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+
+/* Done + email */
+.done{padding-bottom:64px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:32px;align-items:start}
+@media (max-width:900px){ .done{grid-template-columns:minmax(0,1fr)} }
+.done h2{font-size:clamp(36px,5vw,60px);line-height:1}
+.done h2 span{color:var(--wood-lt)}
+.mail{background:#F7F7F7;color:#1B1B1B;border:1px solid #CCC;box-shadow:0 18px 40px rgba(0,0,0,.4)}
+.mail .mh{background:#EDEDED;padding:14px 18px;font-size:14px;border-bottom:1px solid #D2D2D2;display:grid;gap:2px}
+.mail .mh b{display:inline-block;width:64px;color:#555;font-weight:600}
+.mail .mb{padding:24px;background:#FFF;display:flex;flex-direction:column;gap:14px}
+.mail .mlogo{display:flex;align-items:center;gap:10px;background:#111;color:#FFF;padding:12px 14px}
+.mail .mlogo span{font-family:var(--f-display);font-style:italic}
+.mail img{width:100%;background:#E6E6E6;border:1px solid #DDD}
+.mail p{margin:0}
+.mail table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+.mail td{padding:6px 0;border-bottom:1px solid #EEE}
+.mail td:last-child{text-align:right}
+.mail .mt td{font-weight:700;font-size:16px;border-bottom:0}
+.mail .small{font-size:12px;color:#666}
+
+footer.bot{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+footer.bot .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-block:22px}
+footer.bot b{font-family:var(--f-display);font-style:italic;font-weight:400;color:var(--paper)}
+@media (prefers-reduced-motion: reduce){ *{animation:none!important;transition:none!important} }
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="pedal" viewBox="0 0 80 64">
+    <rect x="4" y="6" width="56" height="52" rx="8" fill="#111111"/>
+    <rect x="58" y="26" width="18" height="12" rx="3" fill="#111111"/>
+    <path d="M18 14 L46 14 L32 27 Z M18 50 L46 50 L32 37 Z M12 20 L12 44 L26 32 Z M52 20 L52 44 L38 32 Z" fill="#FFFFFF"/>
+    <g fill="#FFFFFF"><circle cx="10" cy="11" r="2.2"/><circle cx="54" cy="11" r="2.2"/><circle cx="10" cy="53" r="2.2"/><circle cx="54" cy="53" r="2.2"/><circle cx="32" cy="9" r="2.2"/><circle cx="32" cy="55" r="2.2"/></g>
+  </symbol>
+</svg>
+
+<header class="top">
+  <div class="wrap">
+    <button class="brand" data-go="home" aria-label="Torna alla home">
+      <span class="chip"><svg width="44" height="36" role="img" aria-label="Logo pedale"><use href="#pedal"/></svg></span>
+      <span><span class="name">[NOME NEGOZIO]</span><span class="tag">— custom bike lab —</span></span>
+    </button>
+    <nav aria-label="Principale">
+      <button class="link" data-go="home">Home</button>
+      <button class="link" data-go="config">Configuratore</button>
+      <button class="pricepill" data-go="config" id="pill" aria-label="Prezzo attuale, apri configuratore">€ 0</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+<!-- HOME -->
+<section id="view-home">
+  <div class="hero-band">
+    <div class="wrap" style="width:100%;max-width:620px;margin-right:0">
+      <div class="hero" style="grid-template-columns:minmax(0,1fr);min-height:0">
+        <div class="copy">
+          <span class="eyebrow">Configuratore 3D</span>
+          <h1 class="disp">ESCI DAL SENTIERO.<br><span>DISEGNA LA TUA.</span></h1>
+          <p>Scegli telaio, manubrio, pedali, ruote e sellino. Ruota la bici in 3D, cambia ogni colore e guarda il prezzo aggiornarsi mentre la costruisci.</p>
+          <div class="ctas">
+            <button class="btn btn-solid" data-go="config">INIZIA A CONFIGURARE</button>
+            <a class="btn btn-ghost" href="#come-funziona">COME FUNZIONA</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="wood">
+      <div class="hero" style="grid-template-columns:minmax(0,1fr);min-height:100%">
+        <div class="art">
+          <div class="card">
+            <svg viewBox="0 0 420 250" style="width:100%;height:auto" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="90" cy="170" r="70" stroke="#111" stroke-width="9"/>
+              <circle cx="330" cy="170" r="70" stroke="#111" stroke-width="9"/>
+              <path d="M90 170 L200 170 L170 70 Z M170 70 L300 75 L200 170 M300 75 L330 170" stroke="#111" stroke-width="11"/>
+              <path d="M300 75 L308 52 L338 56" stroke="#8C5C35" stroke-width="8"/>
+              <path d="M150 60 L192 60" stroke="#8C5C35" stroke-width="11"/>
+              <circle cx="200" cy="170" r="14" stroke="#111" stroke-width="6"/>
+            </svg>
+            <div class="eyebrow">Trascina per ruotare 360° nel configuratore</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="types wood">
+    <div class="wrap">
+      <div class="head">
+        <h2 class="disp">SCEGLI LA TUA BICI</h2>
+        <span class="eyebrow" style="color:#F3E3CF">Strada · Sterrato · Città</span>
+      </div>
+      <div class="grid" id="typeCards"></div>
+    </div>
+  </div>
+
+  <div class="how" id="come-funziona">
+    <div class="wrap">
+      <h2 class="disp" style="font-size:clamp(28px,4vw,44px);margin-bottom:24px">COME FUNZIONA</h2>
+      <ol>
+        <li><b>Scegli il tipo</b><span>Corsa, gravel o città: parti dalla base giusta.</span></li>
+        <li><b>Personalizza</b><span>Ogni componente e ogni colore, con la bici in 3D davanti a te.</span></li>
+        <li><b>Paga</b><span>Riepilogo chiaro, prezzo sempre visibile.</span></li>
+        <li><b>Ricevi la conferma</b><span>Un'email con il riepilogo e la foto della tua bici.</span></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- CONFIG -->
+<section id="view-config" hidden>
+  <div class="wrap">
+    <div class="steps" aria-label="Avanzamento"><span class="done">1 · BICI</span><span class="on">2 · PERSONALIZZA</span><span>3 · PAGAMENTO</span><span>4 · CONFERMA</span></div>
+    <div class="cfg">
+      <div class="viewer">
+        <div class="bar"><span class="eyebrow" id="vTitle">Corsa · Anteprima 3D</span>
+          <div class="vctl">
+            <button id="bSpin" aria-pressed="true">Rotazione auto</button>
+            <button data-view="side">Lato</button>
+            <button data-view="front">Fronte</button>
+            <button data-view="top">Alto</button>
+          </div>
+        </div>
+        <div id="stage"><div class="loading" id="loading" hidden><span class="spin"></span> Carico i modelli 3D…</div><span class="hint">Trascina per ruotare · rotella per zoom</span></div>
+      </div>
+      <div class="panel">
+        <div class="seg" role="group" aria-label="Tipo di bici" id="seg"></div>
+        <div id="parts"></div>
+        <div class="total"><span class="lbl">TOTALE</span><span class="val" id="total">€ 0</span></div>
+        <p class="note">Prezzi indicativi di listino, IVA inclusa, da verificare con i fornitori. I colori con il segno + costano un piccolo extra. I modelli 3D riproducono la forma tipica di ogni componente, senza loghi.</p>
+        <div class="actions"><button class="btn btn-solid" data-go="checkout" style="flex:1">VAI AL PAGAMENTO →</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CHECKOUT -->
+<section id="view-checkout" hidden>
+  <div class="wrap">
+    <div class="steps"><span class="done">1 · BICI</span><span class="done">2 · PERSONALIZZA</span><span class="on">3 · PAGAMENTO</span><span>4 · CONFERMA</span></div>
+    <div class="co">
+      <div>
+        <h2 class="disp">PAGAMENTO</h2>
+        <div class="demo">Pagamento simulato: nessun addebito reale. Non inserire i dati della tua carta vera.</div>
+        <form id="payForm" novalidate>
+          <fieldset>
+            <legend>Spedizione</legend>
+            <div class="row">
+              <div class="field"><label for="fName">NOME E COGNOME</label><input id="fName" autocomplete="name" required><span class="msg"></span></div>
+              <div class="field"><label for="fEmail">EMAIL</label><input id="fEmail" type="email" autocomplete="email" required><span class="msg"></span></div>
+            </div>
+            <div class="row three">
+              <div class="field"><label for="fAddr">INDIRIZZO</label><input id="fAddr" autocomplete="street-address" required><span class="msg"></span></div>
+              <div class="field"><label for="fCap">CAP</label><input id="fCap" inputmode="numeric" autocomplete="postal-code" required><span class="msg"></span></div>
+              <div class="field"><label for="fCity">CITTÀ</label><input id="fCity" autocomplete="address-level2" required><span class="msg"></span></div>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>Carta (di prova)</legend>
+            <div class="row three">
+              <div class="field"><label for="fCard">NUMERO CARTA</label><input id="fCard" inputmode="numeric" autocomplete="off" placeholder="4242 4242 4242 4242" required><span class="msg"></span></div>
+              <div class="field"><label for="fExp">SCADENZA</label><input id="fExp" placeholder="MM/AA" autocomplete="off" required><span class="msg"></span></div>
+              <div class="field"><label for="fCvc">CVC</label><input id="fCvc" inputmode="numeric" autocomplete="off" placeholder="123" required><span class="msg"></span></div>
+            </div>
+          </fieldset>
+          <div class="actions">
+            <button type="submit" class="btn btn-solid" id="payBtn">PAGA <span id="payAmt"></span></button>
+            <button type="button" class="btn btn-ghost" id="fillDemo">COMPILA DATI DI PROVA</button>
+            <button type="button" class="btn btn-ghost" data-go="config">← MODIFICA BICI</button>
+          </div>
+        </form>
+      </div>
+      <aside class="summary" aria-label="Riepilogo ordine">
+        <h3>LA TUA BICI</h3>
+        <table id="sumTable"></table>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- DONE -->
+<section id="view-done" hidden>
+  <div class="wrap">
+    <div class="steps"><span class="done">1 · BICI</span><span class="done">2 · PERSONALIZZA</span><span class="done">3 · PAGAMENTO</span><span class="on">4 · CONFERMA</span></div>
+    <div class="done">
+      <div style="display:flex;flex-direction:column;gap:18px">
+        <span class="eyebrow">Ordine confermato</span>
+        <h2 class="disp">GRAZIE!<br><span>LA TUA BICI È IN OFFICINA.</span></h2>
+        <p style="margin:0;color:#E2E2E2;font-size:18px" id="doneText"></p>
+        <p class="note">Questo è un prototipo: l'email a destra è un'anteprima. In un sito reale la invierebbe il server al momento del pagamento.</p>
+        <div class="actions"><button class="btn btn-solid" id="again">CONFIGURA UN'ALTRA BICI</button></div>
+      </div>
+      <div class="mail" aria-label="Anteprima email di conferma">
+        <div class="mh">
+          <div><b>Da</b> [NOME NEGOZIO] &lt;ordini@[tuodominio].it&gt;</div>
+          <div><b>A</b> <span id="mTo"></span></div>
+          <div><b>Oggetto</b> <span id="mSubj"></span></div>
+        </div>
+        <div class="mb">
+          <div class="mlogo"><span style="background:#fff;display:grid;place-items:center;width:34px;height:34px"><svg width="28" height="22" aria-hidden="true"><use href="#pedal"/></svg></span><span>[NOME NEGOZIO]</span></div>
+          <p id="mHello"></p>
+          <p>Abbiamo ricevuto il tuo ordine. Ecco la bici che hai disegnato:</p>
+          <img id="mImg" alt="Anteprima della bici configurata">
+          <table id="mTable"></table>
+          <p>Ti scriveremo appena la bici è montata e pronta per il ritiro o la spedizione.</p>
+          <p class="small">Pagamento simulato: nessun importo è stato addebitato. [NOME NEGOZIO] · [INDIRIZZO] · [TELEFONO]</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="bot"><div class="wrap"><b>[NOME NEGOZIO]</b><span>Negozio · Officina · Configuratore</span><span>[INDIRIZZO] · [TELEFONO]</span></div></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+<script>
+/* ---------- Catalogo: componenti, prezzi e file 3D stanno in models/catalogo.json ---------- */
+const CFG = {
+  types: {
+    corsa:  { name:'Corsa',  base:990,  desc:'Leggera e veloce, per macinare chilometri su strada.' },
+    gravel: { name:'Gravel', base:1090, desc:"Dall'asfalto allo sterrato, senza fermarti." },
+    citta:  { name:'Città',  base:690,  desc:'Comoda ed elegante, con parafanghi, per ogni giorno.' }
+  },
+  parts: [], tires: {}, tireByType: {},  /* caricati da models/catalogo.json */
+  colors: [
+    {id:'nero',name:'Nero',hex:'#151515',price:0},{id:'bianco',name:'Bianco',hex:'#F2F2F2',price:0},
+    {id:'grigio',name:'Grigio',hex:'#8E8E8E',price:0},{id:'rosso',name:'Rosso',hex:'#B3261E',price:0},
+    {id:'blu',name:'Blu',hex:'#2B5A8C',price:0},{id:'bosco',name:'Verde bosco',hex:'#2F5D3A',price:0},
+    {id:'legno',name:'Legno',hex:'#8C5C35',price:39},{id:'sabbia',name:'Sabbia',hex:'#D9B48A',price:39}
+  ],
+  defaults: {
+    corsa:  { opt:{frame:'alu',bar:'drop', pedals:'clip',wheels:'low',   saddle:'sport'},   col:{frame:'legno', bar:'nero',pedals:'nero',wheels:'nero',saddle:'nero'} },
+    gravel: { opt:{frame:'alu',bar:'drop', pedals:'flat',wheels:'gravel',saddle:'sport'},   col:{frame:'bosco', bar:'nero',pedals:'nero',wheels:'nero',saddle:'sabbia'} },
+    citta:  { opt:{frame:'alu',bar:'riser',pedals:'flat',wheels:'low',   saddle:'comfort'}, col:{frame:'bianco',bar:'nero',pedals:'nero',wheels:'nero',saddle:'legno'} }
+  }
+};
+const eur = n => new Intl.NumberFormat('it-IT',{style:'currency',currency:'EUR',maximumFractionDigits:0}).format(n);
+const colorById = id => CFG.colors.find(c=>c.id===id);
+const optOf = (key,id) => CFG.parts.find(p=>p.key===key).options.find(o=>o.id===id);
+
+let state = { type:'corsa', opt:{...CFG.defaults.corsa.opt}, col:{...CFG.defaults.corsa.col} };
+function setType(t){ state = { type:t, opt:{...CFG.defaults[t].opt}, col:{...CFG.defaults[t].col} }; renderPanel(); rebuild(); updatePrice(); }
+
+function lines(){
+  const out = [{label:'Bici '+CFG.types[state.type].name, detail:'Base', price:CFG.types[state.type].base, hex:null}];
+  CFG.parts.forEach(p=>{
+    const o = optOf(p.key,state.opt[p.key]); const c = colorById(state.col[p.key]);
+    out.push({label:p.label, detail:o.name+' · '+c.name, price:o.price + c.price, hex:c.hex});
+  });
+  return out;
+}
+const totalPrice = () => lines().reduce((s,l)=>s+l.price,0);
+function defaultTotal(t){ const d=CFG.defaults[t]; return CFG.types[t].base + CFG.parts.reduce((s,p)=>s+optOf(p.key,d.opt[p.key]).price+colorById(d.col[p.key]).price,0); }
+
+/* ---------- UI ---------- */
+const views = ['home','config','checkout','done'];
+function go(v){
+  views.forEach(x=>document.getElementById('view-'+x).hidden = x!==v);
+  window.scrollTo({top:0,behavior:'instant'});
+  if(v==='config'){ onResize(); if(!started) updatePrice(); }
+  if(v==='checkout') renderSummary();
+}
+document.addEventListener('click', e=>{ const b=e.target.closest('[data-go]'); if(b){ e.preventDefault(); go(b.dataset.go); } });
+
+function bikeIcon(fg){ return `<svg viewBox="0 0 420 250" style="width:100%;height:130px" aria-hidden="true" fill="none" stroke="${fg}" stroke-linecap="round" stroke-linejoin="round"><circle cx="90" cy="170" r="70" stroke-width="9"/><circle cx="330" cy="170" r="70" stroke-width="9"/><path d="M90 170 L200 170 L170 70 Z M170 70 L300 75 L200 170 M300 75 L330 170" stroke-width="11"/><path d="M300 75 L308 52 L338 56" stroke-width="8"/><path d="M150 60 L192 60" stroke-width="11"/></svg>`; }
+const tc = document.getElementById('typeCards');
+function renderTypeCards(){ tc.innerHTML='';
+Object.entries(CFG.types).forEach(([k,t],i)=>{
+  const b=document.createElement('button'); b.className='tcard'+(i===0?' dark':'');
+  b.innerHTML = bikeIcon(i===0?'#FFFFFF':'#111111')+`<span class="t">${t.name.toUpperCase()}</span><span>${t.desc}</span><span class="from">DA ${eur(defaultTotal(k))}</span>`;
+  b.addEventListener('click',()=>{ setType(k); go('config'); });
+  tc.appendChild(b);
+}); }
+
+const seg = document.getElementById('seg');
+Object.entries(CFG.types).forEach(([k,t])=>{
+  const b=document.createElement('button'); b.textContent=t.name; b.dataset.type=k;
+  b.addEventListener('click',()=>setType(k)); seg.appendChild(b);
+});
+
+let openPart = 'frame';
+function renderPanel(){
+  seg.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed', b.dataset.type===state.type));
+  document.getElementById('vTitle').textContent = CFG.types[state.type].name+' · Anteprima 3D';
+  const wrap = document.getElementById('parts'); wrap.innerHTML='';
+  CFG.parts.forEach(p=>{
+    const d=document.createElement('details'); d.className='part'; d.open = openPart===p.key;
+    d.addEventListener('toggle',()=>{ if(d.open){ openPart=p.key; wrap.querySelectorAll('details').forEach(x=>{ if(x!==d) x.open=false; }); } });
+    const o=optOf(p.key,state.opt[p.key]); const c=colorById(state.col[p.key]);
+    d.innerHTML = `<summary><span class="ph"><h3>${p.label.toUpperCase()}</h3><span class="sub">${o.name} · ${c.name} · ${eur(o.price+c.price)}</span></span></summary>`;
+    const ob=document.createElement('div'); ob.className='optgrid'; ob.setAttribute('role','group'); ob.setAttribute('aria-label',p.label+': marca e modello');
+    p.options.forEach(op=>{
+      const b=document.createElement('button'); b.className='optc'; b.setAttribute('aria-pressed', op.id===state.opt[p.key]);
+      b.innerHTML = `<b>${op.brand ? op.brand.toUpperCase() : 'BASE'}</b><span>${op.model}</span><small>${op.price? '+'+eur(op.price):'incluso'}</small>`;
+      b.addEventListener('click',()=>{ state.opt[p.key]=op.id; const sc=ob.scrollTop; renderPanel(); rebuild(); updatePrice(); const ng=document.querySelector('details[open] .optgrid'); if(ng) ng.scrollTop=sc; });
+      ob.appendChild(b);
+    });
+    const sw=document.createElement('div'); sw.className='sw'; sw.setAttribute('role','group'); sw.setAttribute('aria-label',p.label+': colore');
+    CFG.colors.forEach(cl=>{
+      const b=document.createElement('button'); b.style.background=cl.hex; if(cl.price) b.classList.add('prem');
+      b.setAttribute('aria-label', cl.name+(cl.price?' (+'+eur(cl.price)+')':'')); b.title=b.getAttribute('aria-label');
+      b.setAttribute('aria-pressed', cl.id===state.col[p.key]);
+      b.addEventListener('click',()=>{ state.col[p.key]=cl.id; renderPanel(); recolor(); updatePrice(); });
+      sw.appendChild(b);
+    });
+    d.appendChild(ob); d.appendChild(sw); wrap.appendChild(d);
+  });
+}
+
+let shown = 0, started = false;
+function resetPrice(){ shown = 0; started = false; document.getElementById('pill').textContent = eur(0); document.getElementById('total').textContent = eur(0); }
+function updatePrice(){
+  started = true;
+  const target = totalPrice(); const from = shown; const t0 = performance.now(); const dur = from===0 ? 1100 : 400;
+  const el = document.getElementById('total'); el.classList.remove('bump'); void el.offsetWidth; el.classList.add('bump');
+  const step = now => { const k=Math.min(1,(now-t0)/dur); shown = Math.round(from+(target-from)*(1-Math.pow(1-k,3)));
+    el.textContent = eur(shown); document.getElementById('pill').textContent = eur(shown);
+    if(k<1) requestAnimationFrame(step); };
+  requestAnimationFrame(step);
+  document.getElementById('payAmt').textContent = eur(target);
+}
+
+function tableHTML(){
+  return lines().map(l=>`<tr><td>${l.hex?`<span class="dot" style="background:${l.hex}"></span>`:''}<b>${l.label}</b><br><span style="color:#666">${l.detail}</span></td><td>${eur(l.price)}</td></tr>`).join('')
+    + `<tr class="tot"><td>Totale</td><td>${eur(totalPrice())}</td></tr>`;
+}
+function renderSummary(){ document.getElementById('sumTable').innerHTML = tableHTML(); document.getElementById('payAmt').textContent = eur(totalPrice()); }
+
+/* ---------- Checkout ---------- */
+const form = document.getElementById('payForm');
+const rules = {
+  fName: v=>v.trim().length>=3 || 'Scrivi nome e cognome.',
+  fEmail: v=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) || "Controlla l'email, ad esempio nome@esempio.it.",
+  fAddr: v=>v.trim().length>=4 || "Scrivi l'indirizzo con il numero civico.",
+  fCap: v=>/^\d{4,5}$/.test(v.trim()) || 'Il CAP ha 4 o 5 cifre.',
+  fCity: v=>v.trim().length>=2 || 'Scrivi la città.',
+  fCard: v=>v.replace(/\s/g,'').length===16 && /^\d+$/.test(v.replace(/\s/g,'')) || 'Servono 16 cifre: usa 4242 4242 4242 4242.',
+  fExp: v=>/^(0[1-9]|1[0-2])\/\d{2}$/.test(v.trim()) || 'Formato MM/AA, ad esempio 12/28.',
+  fCvc: v=>/^\d{3}$/.test(v.trim()) || 'Il CVC ha 3 cifre.'
+};
+document.getElementById('fCard').addEventListener('input',e=>{ const d=e.target.value.replace(/\D/g,'').slice(0,16); e.target.value=d.replace(/(.{4})/g,'$1 ').trim(); });
+document.getElementById('fExp').addEventListener('input',e=>{ let d=e.target.value.replace(/\D/g,'').slice(0,4); if(d.length>2) d=d.slice(0,2)+'/'+d.slice(2); e.target.value=d; });
+document.getElementById('fillDemo').addEventListener('click',()=>{
+  const demo={fName:'Giulia Esempio',fEmail:'giulia@esempio.it',fAddr:'Via del Mare 12',fCap:'04017',fCity:'Latina',fCard:'4242 4242 4242 4242',fExp:'12/28',fCvc:'123'};
+  Object.entries(demo).forEach(([k,v])=>{ document.getElementById(k).value=v; check(k); });
+});
+function check(id){
+  const inp=document.getElementById(id); const r=rules[id](inp.value); const f=inp.closest('.field');
+  f.classList.toggle('bad', r!==true); f.querySelector('.msg').textContent = r===true?'':r; inp.setAttribute('aria-invalid', r!==true); return r===true;
+}
+Object.keys(rules).forEach(id=>document.getElementById(id).addEventListener('blur',()=>check(id)));
+form.addEventListener('submit',e=>{
+  e.preventDefault();
+  const ok = Object.keys(rules).map(check).every(Boolean);
+  if(!ok){ form.querySelector('.bad input').focus(); return; }
+  const btn=document.getElementById('payBtn'); btn.disabled=true; btn.innerHTML='<span class="spin"></span> ELABORAZIONE…';
+  setTimeout(()=>{ btn.disabled=false; btn.innerHTML='PAGA <span id="payAmt">'+eur(totalPrice())+'</span>'; showDone(); }, 1400);
+});
+function showDone(){
+  const name=document.getElementById('fName').value.trim(); const email=document.getElementById('fEmail').value.trim();
+  const num='BK-'+Math.floor(10000+Math.random()*90000);
+  document.getElementById('doneText').textContent = `Ordine ${num}: abbiamo inviato il riepilogo a ${email}.`;
+  document.getElementById('mTo').textContent = email;
+  document.getElementById('mSubj').textContent = `Ordine ${num} confermato: la tua ${CFG.types[state.type].name.toLowerCase()} su misura`;
+  document.getElementById('mHello').textContent = `Ciao ${name.split(' ')[0]},`;
+  document.getElementById('mTable').innerHTML = lines().map(l=>`<tr><td>${l.label}: ${l.detail}</td><td>${eur(l.price)}</td></tr>`).join('')+`<tr class="mt"><td>Totale pagato</td><td>${eur(totalPrice())}</td></tr>`;
+  const img=document.getElementById('mImg'); const shot=snapshot(); if(shot){ img.src=shot; img.hidden=false; } else img.hidden=true;
+  go('done');
+}
+document.getElementById('again').addEventListener('click',()=>{ form.reset(); form.querySelectorAll('.field').forEach(f=>{f.classList.remove('bad');f.querySelector('.msg').textContent='';}); resetPrice(); go('home'); });
+
+/* ---------- 3D ---------- */
+const stage = document.getElementById('stage');
+let renderer, scene, camera, controls, bike, turn, wheels=[], cranks=[], spinning=true;
+const has3D = typeof THREE !== 'undefined';
+const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const TARGET = [0, .62, 0];
+
+function init3D(){
+  if(!has3D){ stage.insertAdjacentHTML('beforeend','<div class="fallback">Anteprima 3D non disponibile in questo browser. Puoi comunque configurare la bici e vedere il prezzo.</div>'); return; }
+  renderer = new THREE.WebGLRenderer({antialias:true, preserveDrawingBuffer:true});
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio,2));
+  renderer.setClearColor(0x2a2018);
+  renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.outputEncoding = THREE.sRGBEncoding;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
+  stage.prepend(renderer.domElement);
+  scene = new THREE.Scene();
+  camera = new THREE.PerspectiveCamera(42, 4/3, 0.05, 50);
+  camera.position.set(1.55,1.15,2.05);
+  scene.add(new THREE.HemisphereLight(0xfff1e0, 0x3a2614, 0.55));
+  // luce principale dall'alto sulla pedana (ombre)
+  const key = new THREE.SpotLight(0xfff4e6, 1.6, 9, Math.PI/5, .5, 1.2); key.position.set(.8,3.1,1.2); key.target.position.set(0,.4,0);
+  key.castShadow = true; key.shadow.mapSize.set(1024,1024); key.shadow.bias = -0.0005; scene.add(key, key.target);
+  const fill = new THREE.DirectionalLight(0xffffff,.35); fill.position.set(-2,2,2); scene.add(fill);
+  // pedana girevole: la bici sta dentro "turn"
+  turn = new THREE.Group(); turn.position.y = .06; scene.add(turn);
+  const disc = new THREE.Mesh(new THREE.CylinderGeometry(.9,.9,.02,64), new THREE.MeshStandardMaterial({color:0x2b2b2b, roughness:.35, metalness:.5}));
+  disc.position.y=.01; disc.receiveShadow = true; turn.add(disc);
+  const ringM = new THREE.MeshStandardMaterial({color:0xD9B48A, roughness:.4, metalness:.6});
+  const edge = new THREE.Mesh(new THREE.TorusGeometry(.9,.012,8,96), ringM); edge.rotation.x=Math.PI/2; edge.position.y=.02; turn.add(edge);
+  for(let k=0;k<12;k++){ const mk=new THREE.Mesh(new THREE.BoxGeometry(.08,.004,.012), ringM); const a=k/12*Math.PI*2; mk.position.set(Math.cos(a)*.82,.022,Math.sin(a)*.82); mk.rotation.y=-a; turn.add(mk); }
+  if(THREE.OrbitControls){
+    controls = new THREE.OrbitControls(camera, renderer.domElement);
+    controls.target.set(...TARGET); controls.enableDamping=true; controls.minDistance=1.2; controls.maxDistance=3.0;
+    controls.maxPolarAngle = Math.PI/2 - 0.05; controls.enablePan=false;
+  } else camera.lookAt(...TARGET);
+  spinning = !reduce; document.getElementById('bSpin').setAttribute('aria-pressed', spinning);
+  new ResizeObserver(onResize).observe(stage); onResize();
+  const tick = ()=>{ requestAnimationFrame(tick);
+    if(spinning){
+      turn.rotation.y += 0.005;                       // pedana che gira
+      wheels.forEach(w=>w.rotation.z -= 0.03);        // ruote
+      cranks.forEach(c=>{ c.crank.rotation.z -= 0.012; c.pedals.forEach(p=>p.rotation.z = -c.crank.rotation.z); }); // pedivelle; pedali restano in piano
+    }
+    if(controls) controls.update(); renderer.render(scene,camera); };
+  tick();
+}
+function onResize(){ if(!renderer) return; const w=stage.clientWidth, h=stage.clientHeight; if(!w||!h) return; renderer.setSize(w,h,false); camera.aspect=w/h; camera.updateProjectionMatrix(); }
+
+document.getElementById('bSpin').addEventListener('click',e=>{ spinning=!spinning; e.currentTarget.setAttribute('aria-pressed',spinning); });
+document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>{
+  if(!camera) return; const p={side:[0,.75,2.6],front:[2.6,.9,0.01],top:[0,2.9,.5]}[b.dataset.view];
+  spinning=false; document.getElementById('bSpin').setAttribute('aria-pressed','false');
+  const r0=turn.rotation.y, r1=Math.round(r0/(Math.PI*2))*Math.PI*2;  // riporta la bici di lato
+  const from=camera.position.clone(), to=new THREE.Vector3(...p), t0=performance.now();
+  const step=now=>{ const k=Math.min(1,(now-t0)/600), e=1-Math.pow(1-k,3); camera.position.lerpVectors(from,to,e); turn.rotation.y=r0+(r1-r0)*e; if(!controls) camera.lookAt(...TARGET); if(k<1) requestAnimationFrame(step); };
+  requestAnimationFrame(step);
+}));
+
+const V = (x,y,z=0)=>new THREE.Vector3(x,y,z);
+
+/* ---------- Modelli 3D dai file .glb in models/ ---------- */
+const loader = (has3D && THREE.GLTFLoader) ? new THREE.GLTFLoader() : null;
+const cache = {};
+// Legge models/<file>.glb; dove l'hosting non serve i .glb usa la copia in base64 <file>.glb.txt
+let glbAsText = null;
+async function fetchGLB(path){
+  const url = 'models/'+path;
+  if(glbAsText !== true){
+    try{ const r = await fetch(url); if(r.ok){ glbAsText = false; return await r.arrayBuffer(); } } catch(e){}
+    if(glbAsText === false) throw new Error('file mancante: '+url);
+  }
+  const r = await fetch(url+'.txt'); if(!r.ok) throw new Error('file mancante: '+url);
+  glbAsText = true;
+  const bin = atob((await r.text()).trim()), u8 = new Uint8Array(bin.length);
+  for(let i=0;i<bin.length;i++) u8[i] = bin.charCodeAt(i);
+  return u8.buffer;
+}
+function loadModel(path){
+  if(!cache[path]) cache[path] = fetchGLB(path).then(buf => new Promise((res,rej)=>loader.parse(buf, '', g=>res(g.scene), e=>rej(new Error('modello non valido: '+path)))));
+  return cache[path];
+}
+// Clona il modello; i materiali "COLOR" diventano ricolorabili e finiscono in colorMats[key]
+function instance(src, key, colorMats){
+  const o = src.clone(true);
+  o.traverse(n=>{ if(n.isMesh){ n.castShadow = true; n.receiveShadow = true;
+    if(n.material && n.material.name==='COLOR'){ n.material = n.material.clone(); (colorMats[key] = colorMats[key] || []).push(n.material); } } });
+  return o;
+}
+function setLoading(on){ const el=document.getElementById('loading'); if(el) el.hidden=!on; }
+function showStageMsg(t){ let el=stage.querySelector('.fallback'); if(!el){ el=document.createElement('div'); el.className='fallback'; stage.appendChild(el); } el.textContent=t; }
+
+/* Monta una bici completa dai file: telaio + ruote/gomme, sellino, manubrio, pedali sui punti ATTACH_ */
+async function assemble(type, opt, col){
+  const fp = key => optOf(key, opt[key]).file.replace('{type}', type);
+  const WO = optOf('wheels', opt.wheels);
+  const tireKey = (WO.tread || type==='gravel') ? 'gravel' : CFG.tireByType[type];
+  const [fr, wh, ti, sa, ba, pe] = await Promise.all([fp('frame'), fp('wheels'), CFG.tires[tireKey], fp('saddle'), fp('bar'), fp('pedals')].map(loadModel));
+  const colorMats = {}, g = new THREE.Group(), ws = [];
+  const frame = instance(fr, 'frame', colorMats); g.add(frame); frame.updateMatrixWorld(true);
+  const at = n => { const o=frame.getObjectByName('ATTACH_'+n); return o ? o.getWorldPosition(new THREE.Vector3()) : null; };
+  ['wheel_rear','wheel_front'].forEach(n=>{ const p=at(n); if(!p) return;
+    const w=new THREE.Group(); w.position.copy(p); w.add(instance(wh,'wheels',colorMats)); w.add(instance(ti,'tire',colorMats)); g.add(w); ws.push(w); });
+  const sp=at('saddle'); if(sp){ const s=instance(sa,'saddle',colorMats); s.position.copy(sp); g.add(s); }
+  const st=at('stem');   if(st){ const b=instance(ba,'bar',colorMats); b.position.copy(st); g.add(b); }
+  // pedali figli dei punti della guarnitura, così girano con le pedivelle
+  const crank = frame.getObjectByName('CRANKSET'), pedals = [];
+  [['pedal_R',1],['pedal_L',-1]].forEach(([n,s])=>{ const a=frame.getObjectByName('ATTACH_'+n); if(!a) return;
+    const m=instance(pe,'pedals',colorMats); if(s<0) m.scale.z=-1; a.add(m); pedals.push(m); });
+  Object.entries(colorMats).forEach(([k,list])=>{ const c = col[k] && colorById(col[k]); if(c) list.forEach(m=>m.color.set(c.hex).convertSRGBToLinear()); });
+  g.position.x = -.05;   // centro della bici sull'asse della pedana
+  return { group:g, wheels:ws, crank: crank ? {crank, pedals} : null, colorMats };
+}
+
+let current = null, buildSeq = 0;
+async function rebuild(){
+  if(!loader) return;
+  const seq = ++buildSeq; setLoading(true);
+  try{
+    const b = await assemble(state.type, state.opt, state.col);
+    if(seq !== buildSeq) return;
+    if(bike) turn.remove(bike);   // le geometrie restano in cache, non vanno eliminate
+    bike = b.group; turn.add(bike); current = b; wheels = b.wheels; cranks = b.crank ? [b.crank] : [];
+    const f = stage.querySelector('.fallback'); if(f) f.remove();
+  } catch(e){ console.error(e); showStageMsg('Non riesco a caricare un modello 3D ('+e.message+').'); }
+  finally{ if(seq===buildSeq) setLoading(false); }
+}
+function recolor(){
+  if(!current) return;
+  Object.entries(current.colorMats).forEach(([k,list])=>{ const c = state.col[k] && colorById(state.col[k]); if(c) list.forEach(m=>m.color.set(c.hex).convertSRGBToLinear()); });
+}
+
+/* Negozio: ambiente, lampade e bici esposte */
+const DISPLAY = [
+  { type:'gravel', opt:{frame:'canyon',bar:'ritchey',pedals:'crank',wheels:'gravel',saddle:'ergon'}, col:{frame:'bosco',bar:'nero',pedals:'nero',wheels:'nero',saddle:'nero'} },
+  { type:'corsa',  opt:{frame:'colnago',bar:'deda',pedals:'look',wheels:'campagnolo',saddle:'selleitalia'}, col:{frame:'rosso',bar:'nero',pedals:'nero',wheels:'nero',saddle:'nero'} },
+  { type:'citta',  opt:{frame:'alu',bar:'riser',pedals:'flat',wheels:'low',saddle:'brooks'}, col:{frame:'bianco',bar:'nero',pedals:'nero',wheels:'grigio',saddle:'legno'} },
+  { type:'corsa',  opt:{frame:'cervelo',bar:'enve',pedals:'shimano',wheels:'zipp',saddle:'fizik'}, col:{frame:'blu',bar:'nero',pedals:'nero',wheels:'nero',saddle:'nero'} },
+  { type:'gravel', opt:{frame:'alu',bar:'easton',pedals:'ht',wheels:'gravel',saddle:'wtb'}, col:{frame:'sabbia',bar:'nero',pedals:'nero',wheels:'nero',saddle:'nero'} }
+];
+async function loadShop(){
+  if(!loader || !CFG.shop) return;
+  try{
+    const shop = (await loadModel(CFG.shop)).clone(true);
+    shop.traverse(n=>{ if(n.isMesh){ n.receiveShadow = true; } });
+    scene.add(shop); shop.updateMatrixWorld(true);
+    shop.traverse(n=>{
+      if(/^ATTACH_light_/.test(n.name)){ const l=new THREE.PointLight(0xffd9a0, .9, 5, 2); n.getWorldPosition(l.position); scene.add(l); }
+    });
+    for(let i=0;i<DISPLAY.length;i++){
+      const a = shop.getObjectByName('ATTACH_display_'+(i+1)); if(!a) continue;
+      const d = DISPLAY[i], b = await assemble(d.type, d.opt, d.col);
+      b.group.position.set(-.05,0,0);
+      const holder = new THREE.Group(); a.getWorldPosition(holder.position); a.getWorldQuaternion(holder.quaternion);
+      holder.add(b.group); scene.add(holder);
+    }
+  } catch(e){ console.warn('Negozio non caricato', e); }
+}
+
+function snapshot(){
+  if(!renderer) return null;
+  const pos=camera.position.clone(), rot=turn.rotation.y;
+  turn.rotation.y = Math.round(rot/(Math.PI*2))*Math.PI*2 + .35;
+  camera.position.set(.9,.95,2.2); camera.lookAt(...TARGET);
+  renderer.render(scene,camera); const url = renderer.domElement.toDataURL('image/jpeg',.88);
+  camera.position.copy(pos); turn.rotation.y = rot; if(controls) controls.update();
+  return url;
+}
+
+async function boot(){
+  init3D(); resetPrice();
+  try{ const r = await fetch('models/catalogo.json'); if(!r.ok) throw new Error('HTTP '+r.status);
+    const cat = await r.json(); CFG.parts = cat.parts; CFG.tires = cat.tires; CFG.tireByType = cat.tireByType; CFG.shop = cat.shop; }
+  catch(e){ document.getElementById('parts').innerHTML = '<p class="note">Catalogo non disponibile ('+e.message+').</p>'; return; }
+  renderTypeCards(); renderPanel(); await rebuild(); document.getElementById('payAmt').textContent = eur(totalPrice());
+  loadShop();
+}
+boot();
+</script>

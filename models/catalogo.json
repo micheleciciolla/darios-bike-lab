@@ -1,0 +1,558 @@
+{
+  "version": 1,
+  "unita": "metri",
+  "assi": "Y alto, X avanti, Z lato destro",
+  "parts": [
+    {
+      "key": "frame",
+      "label": "Telaio",
+      "folder": "telai",
+      "options": [
+        {
+          "id": "alu",
+          "brand": "",
+          "model": "Alluminio (base)",
+          "name": "Alluminio (base)",
+          "price": 0,
+          "file": "telai/{type}/base-alluminio.glb"
+        },
+        {
+          "id": "carbon",
+          "brand": "",
+          "model": "Carbonio (base)",
+          "name": "Carbonio (base)",
+          "price": 900,
+          "file": "telai/{type}/base-carbonio.glb"
+        },
+        {
+          "id": "pinarello",
+          "brand": "Pinarello",
+          "model": "Dogma F",
+          "name": "Pinarello Dogma F",
+          "price": 6500,
+          "file": "telai/{type}/pinarello-dogma-f.glb"
+        },
+        {
+          "id": "colnago",
+          "brand": "Colnago",
+          "model": "V4Rs",
+          "name": "Colnago V4Rs",
+          "price": 5900,
+          "file": "telai/{type}/colnago-v4rs.glb"
+        },
+        {
+          "id": "specialized",
+          "brand": "Specialized",
+          "model": "S-Works Tarmac SL8",
+          "name": "Specialized S-Works Tarmac SL8",
+          "price": 5500,
+          "file": "telai/{type}/specialized-s-works-tarmac-sl8.glb"
+        },
+        {
+          "id": "trek",
+          "brand": "Trek",
+          "model": "Madone SLR Gen 8",
+          "name": "Trek Madone SLR Gen 8",
+          "price": 5200,
+          "file": "telai/{type}/trek-madone-slr-gen-8.glb"
+        },
+        {
+          "id": "cervelo",
+          "brand": "Cervélo",
+          "model": "R5",
+          "name": "Cervélo R5",
+          "price": 5500,
+          "file": "telai/{type}/cervelo-r5.glb"
+        },
+        {
+          "id": "canyon",
+          "brand": "Canyon",
+          "model": "Ultimate CFR",
+          "name": "Canyon Ultimate CFR",
+          "price": 3800,
+          "file": "telai/{type}/canyon-ultimate-cfr.glb"
+        },
+        {
+          "id": "bianchi",
+          "brand": "Bianchi",
+          "model": "Specialissima RC",
+          "name": "Bianchi Specialissima RC",
+          "price": 5200,
+          "file": "telai/{type}/bianchi-specialissima-rc.glb"
+        },
+        {
+          "id": "cannondale",
+          "brand": "Cannondale",
+          "model": "SuperSix EVO LAB71",
+          "name": "Cannondale SuperSix EVO LAB71",
+          "price": 5000,
+          "file": "telai/{type}/cannondale-supersix-evo-lab71.glb"
+        },
+        {
+          "id": "giant",
+          "brand": "Giant",
+          "model": "TCR Advanced SL",
+          "name": "Giant TCR Advanced SL",
+          "price": 3300,
+          "file": "telai/{type}/giant-tcr-advanced-sl.glb"
+        },
+        {
+          "id": "scott",
+          "brand": "Scott",
+          "model": "Addict RC Ultimate",
+          "name": "Scott Addict RC Ultimate",
+          "price": 4800,
+          "file": "telai/{type}/scott-addict-rc-ultimate.glb"
+        }
+      ]
+    },
+    {
+      "key": "bar",
+      "label": "Manubrio",
+      "folder": "manubri",
+      "options": [
+        {
+          "id": "drop",
+          "brand": "",
+          "model": "Curvo (base)",
+          "name": "Curvo (base)",
+          "price": 120,
+          "file": "manubri/base-curvo.glb"
+        },
+        {
+          "id": "flat",
+          "brand": "",
+          "model": "Piatto (base)",
+          "name": "Piatto (base)",
+          "price": 60,
+          "file": "manubri/base-piatto.glb"
+        },
+        {
+          "id": "riser",
+          "brand": "",
+          "model": "Rialzato (base)",
+          "name": "Rialzato (base)",
+          "price": 70,
+          "file": "manubri/base-rialzato.glb"
+        },
+        {
+          "id": "enve",
+          "brand": "ENVE",
+          "model": "SES AR Road Bar",
+          "name": "ENVE SES AR Road Bar",
+          "price": 380,
+          "file": "manubri/enve-ses-ar-road-bar.glb"
+        },
+        {
+          "id": "zipp",
+          "brand": "Zipp",
+          "model": "Service Course SL-70 Aero",
+          "name": "Zipp Service Course SL-70 Aero",
+          "price": 330,
+          "file": "manubri/zipp-service-course-sl-70-aero.glb"
+        },
+        {
+          "id": "deda",
+          "brand": "Deda",
+          "model": "Alanera DCR",
+          "name": "Deda Alanera DCR",
+          "price": 650,
+          "file": "manubri/deda-alanera-dcr.glb"
+        },
+        {
+          "id": "vision",
+          "brand": "Vision",
+          "model": "Metron 5D ACR",
+          "name": "Vision Metron 5D ACR",
+          "price": 600,
+          "file": "manubri/vision-metron-5d-acr.glb"
+        },
+        {
+          "id": "pro",
+          "brand": "PRO",
+          "model": "Vibe Carbon",
+          "name": "PRO Vibe Carbon",
+          "price": 290,
+          "file": "manubri/pro-vibe-carbon.glb"
+        },
+        {
+          "id": "3t",
+          "brand": "3T",
+          "model": "Superergo Team",
+          "name": "3T Superergo Team",
+          "price": 280,
+          "file": "manubri/3t-superergo-team.glb"
+        },
+        {
+          "id": "fsa",
+          "brand": "FSA",
+          "model": "K-Force Compact",
+          "name": "FSA K-Force Compact",
+          "price": 300,
+          "file": "manubri/fsa-k-force-compact.glb"
+        },
+        {
+          "id": "ritchey",
+          "brand": "Ritchey",
+          "model": "WCS VentureMax",
+          "name": "Ritchey WCS VentureMax",
+          "price": 120,
+          "file": "manubri/ritchey-wcs-venturemax.glb"
+        },
+        {
+          "id": "easton",
+          "brand": "Easton",
+          "model": "EC70 AX",
+          "name": "Easton EC70 AX",
+          "price": 170,
+          "file": "manubri/easton-ec70-ax.glb"
+        },
+        {
+          "id": "renthal",
+          "brand": "Renthal",
+          "model": "FatBar Carbon 35",
+          "name": "Renthal FatBar Carbon 35",
+          "price": 170,
+          "file": "manubri/renthal-fatbar-carbon-35.glb"
+        }
+      ]
+    },
+    {
+      "key": "pedals",
+      "label": "Pedali",
+      "folder": "pedali",
+      "options": [
+        {
+          "id": "flat",
+          "brand": "",
+          "model": "Flat (base)",
+          "name": "Flat (base)",
+          "price": 40,
+          "file": "pedali/base-flat.glb"
+        },
+        {
+          "id": "clip",
+          "brand": "",
+          "model": "Ad aggancio (base)",
+          "name": "Ad aggancio (base)",
+          "price": 90,
+          "file": "pedali/base-ad-aggancio.glb"
+        },
+        {
+          "id": "shimano",
+          "brand": "Shimano",
+          "model": "Dura-Ace PD-R9100",
+          "name": "Shimano Dura-Ace PD-R9100",
+          "price": 230,
+          "file": "pedali/shimano-dura-ace-pd-r9100.glb"
+        },
+        {
+          "id": "look",
+          "brand": "Look",
+          "model": "Kéo Blade Carbon",
+          "name": "Look Kéo Blade Carbon",
+          "price": 150,
+          "file": "pedali/look-keo-blade-carbon.glb"
+        },
+        {
+          "id": "time",
+          "brand": "Time",
+          "model": "Xpro 12",
+          "name": "Time Xpro 12",
+          "price": 250,
+          "file": "pedali/time-xpro-12.glb"
+        },
+        {
+          "id": "speedplay",
+          "brand": "Wahoo",
+          "model": "Speedplay Zero",
+          "name": "Wahoo Speedplay Zero",
+          "price": 200,
+          "file": "pedali/wahoo-speedplay-zero.glb"
+        },
+        {
+          "id": "favero",
+          "brand": "Favero",
+          "model": "Assioma Duo (misuratore di potenza)",
+          "name": "Favero Assioma Duo (misuratore di potenza)",
+          "price": 700,
+          "file": "pedali/favero-assioma-duo.glb"
+        },
+        {
+          "id": "garmin",
+          "brand": "Garmin",
+          "model": "Rally RS200 (misuratore di potenza)",
+          "name": "Garmin Rally RS200 (misuratore di potenza)",
+          "price": 1050,
+          "file": "pedali/garmin-rally-rs200.glb"
+        },
+        {
+          "id": "crank",
+          "brand": "Crankbrothers",
+          "model": "Candy 7",
+          "name": "Crankbrothers Candy 7",
+          "price": 170,
+          "file": "pedali/crankbrothers-candy-7.glb"
+        },
+        {
+          "id": "ht",
+          "brand": "HT Components",
+          "model": "X2",
+          "name": "HT Components X2",
+          "price": 130,
+          "file": "pedali/ht-components-x2.glb"
+        },
+        {
+          "id": "dmr",
+          "brand": "DMR",
+          "model": "Vault",
+          "name": "DMR Vault",
+          "price": 150,
+          "file": "pedali/dmr-vault.glb"
+        },
+        {
+          "id": "raceface",
+          "brand": "Race Face",
+          "model": "Chester",
+          "name": "Race Face Chester",
+          "price": 60,
+          "file": "pedali/race-face-chester.glb"
+        }
+      ]
+    },
+    {
+      "key": "wheels",
+      "label": "Ruote",
+      "folder": "ruote",
+      "options": [
+        {
+          "id": "low",
+          "brand": "",
+          "model": "Cerchio basso (base)",
+          "name": "Cerchio basso (base)",
+          "price": 350,
+          "file": "ruote/base-cerchio-basso.glb"
+        },
+        {
+          "id": "deep",
+          "brand": "",
+          "model": "Alto profilo (base)",
+          "name": "Alto profilo (base)",
+          "price": 750,
+          "file": "ruote/base-alto-profilo.glb"
+        },
+        {
+          "id": "gravel",
+          "brand": "",
+          "model": "Tassellate (base)",
+          "name": "Tassellate (base)",
+          "price": 420,
+          "file": "ruote/base-tassellate.glb",
+          "tread": true
+        },
+        {
+          "id": "zipp",
+          "brand": "Zipp",
+          "model": "404 Firecrest",
+          "name": "Zipp 404 Firecrest",
+          "price": 2000,
+          "file": "ruote/zipp-404-firecrest.glb"
+        },
+        {
+          "id": "enve",
+          "brand": "ENVE",
+          "model": "SES 4.5",
+          "name": "ENVE SES 4.5",
+          "price": 2900,
+          "file": "ruote/enve-ses-4-5.glb"
+        },
+        {
+          "id": "campagnolo",
+          "brand": "Campagnolo",
+          "model": "Bora Ultra WTO 45",
+          "name": "Campagnolo Bora Ultra WTO 45",
+          "price": 2900,
+          "file": "ruote/campagnolo-bora-ultra-wto-45.glb"
+        },
+        {
+          "id": "dt",
+          "brand": "DT Swiss",
+          "model": "ARC 1100 Dicut 50",
+          "name": "DT Swiss ARC 1100 Dicut 50",
+          "price": 2600,
+          "file": "ruote/dt-swiss-arc-1100-dicut-50.glb"
+        },
+        {
+          "id": "roval",
+          "brand": "Roval",
+          "model": "Rapide CLX II",
+          "name": "Roval Rapide CLX II",
+          "price": 2700,
+          "file": "ruote/roval-rapide-clx-ii.glb"
+        },
+        {
+          "id": "mavic",
+          "brand": "Mavic",
+          "model": "Cosmic SLR 45",
+          "name": "Mavic Cosmic SLR 45",
+          "price": 1800,
+          "file": "ruote/mavic-cosmic-slr-45.glb"
+        },
+        {
+          "id": "fulcrum",
+          "brand": "Fulcrum",
+          "model": "Racing Zero",
+          "name": "Fulcrum Racing Zero",
+          "price": 1100,
+          "file": "ruote/fulcrum-racing-zero.glb"
+        },
+        {
+          "id": "shimano",
+          "brand": "Shimano",
+          "model": "Dura-Ace C50",
+          "name": "Shimano Dura-Ace C50",
+          "price": 2400,
+          "file": "ruote/shimano-dura-ace-c50.glb"
+        },
+        {
+          "id": "hunt",
+          "brand": "Hunt",
+          "model": "44 Aerodynamicist",
+          "name": "Hunt 44 Aerodynamicist",
+          "price": 1100,
+          "file": "ruote/hunt-44-aerodynamicist.glb"
+        },
+        {
+          "id": "bontrager",
+          "brand": "Bontrager",
+          "model": "Aeolus RSL 51",
+          "name": "Bontrager Aeolus RSL 51",
+          "price": 2400,
+          "file": "ruote/bontrager-aeolus-rsl-51.glb"
+        }
+      ]
+    },
+    {
+      "key": "saddle",
+      "label": "Sellino",
+      "folder": "sellini",
+      "options": [
+        {
+          "id": "sport",
+          "brand": "",
+          "model": "Sport (base)",
+          "name": "Sport (base)",
+          "price": 60,
+          "file": "sellini/base-sport.glb"
+        },
+        {
+          "id": "comfort",
+          "brand": "",
+          "model": "Comfort (base)",
+          "name": "Comfort (base)",
+          "price": 50,
+          "file": "sellini/base-comfort.glb"
+        },
+        {
+          "id": "race",
+          "brand": "",
+          "model": "Racing (base)",
+          "name": "Racing (base)",
+          "price": 140,
+          "file": "sellini/base-racing.glb"
+        },
+        {
+          "id": "prologo",
+          "brand": "Prologo",
+          "model": "Dimension",
+          "name": "Prologo Dimension",
+          "price": 179,
+          "file": "sellini/prologo-dimension.glb"
+        },
+        {
+          "id": "fizik",
+          "brand": "Fizik",
+          "model": "Antares Versus Evo",
+          "name": "Fizik Antares Versus Evo",
+          "price": 220,
+          "file": "sellini/fizik-antares-versus-evo.glb"
+        },
+        {
+          "id": "selleitalia",
+          "brand": "Selle Italia",
+          "model": "SLR Boost Superflow",
+          "name": "Selle Italia SLR Boost Superflow",
+          "price": 200,
+          "file": "sellini/selle-italia-slr-boost-superflow.glb"
+        },
+        {
+          "id": "specialized",
+          "brand": "Specialized",
+          "model": "Power Pro",
+          "name": "Specialized Power Pro",
+          "price": 170,
+          "file": "sellini/specialized-power-pro.glb"
+        },
+        {
+          "id": "sanmarco",
+          "brand": "Selle San Marco",
+          "model": "Shortfit 2.0",
+          "name": "Selle San Marco Shortfit 2.0",
+          "price": 150,
+          "file": "sellini/selle-san-marco-shortfit-2-0.glb"
+        },
+        {
+          "id": "ergon",
+          "brand": "Ergon",
+          "model": "SR Pro",
+          "name": "Ergon SR Pro",
+          "price": 150,
+          "file": "sellini/ergon-sr-pro.glb"
+        },
+        {
+          "id": "smp",
+          "brand": "Selle SMP",
+          "model": "Dynamic",
+          "name": "Selle SMP Dynamic",
+          "price": 200,
+          "file": "sellini/selle-smp-dynamic.glb"
+        },
+        {
+          "id": "wtb",
+          "brand": "WTB",
+          "model": "Volt",
+          "name": "WTB Volt",
+          "price": 80,
+          "file": "sellini/wtb-volt.glb"
+        },
+        {
+          "id": "fabric",
+          "brand": "Fabric",
+          "model": "Scoop",
+          "name": "Fabric Scoop",
+          "price": 80,
+          "file": "sellini/fabric-scoop.glb"
+        },
+        {
+          "id": "brooks",
+          "brand": "Brooks",
+          "model": "B17 (cuoio)",
+          "name": "Brooks B17 (cuoio)",
+          "price": 140,
+          "file": "sellini/brooks-b17.glb"
+        }
+      ]
+    }
+  ],
+  "tires": {
+    "strada": "gomme/strada.glb",
+    "gravel": "gomme/gravel.glb",
+    "citta": "gomme/citta.glb"
+  },
+  "tireByType": {
+    "corsa": "strada",
+    "gravel": "gravel",
+    "citta": "citta"
+  },
+  "shop": "ambiente/negozio.glb"
+}
