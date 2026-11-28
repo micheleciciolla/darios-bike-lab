@@ -277,7 +277,7 @@ footer.bot b{font-family:var(--f-display);font-style:italic;font-weight:400;colo
       <div class="copy">
         <span class="eyebrow">Configuratore 3D · San Felice Circeo · Italia · Pianeta Terra</span>
         <h1 class="disp">ESCI DAL SENTIERO.<br><span>DISEGNA LA TUA.</span></h1>
-        <p>Scegli telaio, manubrio, pedali, ruote e sellino. Ruota la bici in 3D, cambia ogni colore e guarda il prezzo aggiornarsi mentre la costruisci. Paghi metà ora e metà alla consegna, e la ritiri in negozio montata e regolata su di te. E se fai la brava o il bravo, ti diamo anche un cioccolatino.</p>
+        <p>Scegli telaio, manubrio, pedali, ruote e sellino.<br>Ruota la bici in 3D, cambia ogni colore e guarda il prezzo aggiornarsi mentre la costruisci.<br>Paghi metà ora e metà alla consegna, e la ritiri in negozio montata e regolata su di te.<br>E se fai la brava o il bravo, ti diamo anche un cioccolatino senza glutine.</p>
         <div class="ctas">
           <button class="btn btn-solid" data-go="config">INIZIA A CONFIGURARE</button>
           <a class="btn btn-ghost" href="#come-funziona">COME FUNZIONA</a>
@@ -661,7 +661,7 @@ const NOMI_F = new Set(['beatrice','alice','irene','agnese','carmen','rachele','
 function giftHTML(){ const n=(document.getElementById('fName').value.trim().split(/\s+/)[0]||'').toLowerCase();
   if(!n) return '';
   const f = NOMI_F.has(n) || (n.endsWith('a') && !NOMI_M_A.has(n));
-  return `Un cioccolatino, se fai ${f?'la brava':'il bravo'}`; }
+  return `Un cioccolatino senza glutine, se fai ${f?'la brava':'il bravo'}`; }
 function tableHTML(){
   return lines().map(l=>`<tr><td>${l.hex?`<span class="dot" style="background:${l.hex}"></span>`:''}<b>${l.label}</b><br><span style="color:#666">${l.detail}</span></td><td>${eur(l.price)}</td></tr>`).join('')
     + (giftHTML() ? `<tr><td><b>Omaggio</b><br><span style="color:#666">${giftHTML()}</span></td><td>${eur(0)}</td></tr>` : '')
