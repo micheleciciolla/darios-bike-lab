@@ -1249,5 +1249,6 @@
     "gravel": "gravel",
     "citta": "citta"
   },
-  "shop": "ambiente/negozio/3d/modello.glb"
+  "shop": "ambiente/negozio/3d/modello.glb",
+  "dog": "ambiente/bassotto/3d/modello.glb"
 }

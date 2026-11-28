@@ -29,5 +29,6 @@ for key, label, folder in PARTS:
 cat['tires'] = {k: f'gomme/{k}/3d/modello.glb' for k in ('strada', 'gravel', 'citta')}
 cat['tireByType'] = {'corsa': 'strada', 'gravel': 'gravel', 'citta': 'citta'}
 cat['shop'] = 'ambiente/negozio/3d/modello.glb'
+cat['dog'] = 'ambiente/bassotto/3d/modello.glb'
 json.dump(cat, open(os.path.join(M, 'catalogo.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=2)
 print('catalogo.json:', sum(len(p['options']) for p in cat['parts']), 'modelli')

@@ -148,6 +148,18 @@ async function buildShop(photos){
   box(.02,1.4,.02,M.glow,-2.29,1.2,-2.89);
   for(let k=0;k<4;k++){ box(.44,.01,.42,M.glass,-2.05,.6+k*.38,-3.12); [0xcc3399,0x33aa55,0xffcc00].forEach((c,j)=>box(.06,.05,.06,std('accessorio',{color:c}),-2.18+j*.12,.64+k*.38,-3.1)); }
 
+  // --- frigo delle bevande (porta a vetro illuminata, bottiglie e borracce)
+  const fx=-2.85, fz=-3.18;
+  box(.62,1.85,.6,std('frigo',{color:0x1b1b1b, roughness:.4, metalness:.5}),fx,.925,fz);
+  box(.54,1.5,.02,std('frigo_luce',{color:0xe8f4ff, emissive:0xdff0ff, emissiveIntensity:.55}),fx,1.0,fz+.27);
+  box(.54,1.5,.01,M.glass,fx,1.0,fz+.305);
+  box(.02,.5,.03,M.steel,fx+.24,1.0,fz+.32);
+  const fridgeTex=textTex(256,64,'#111',(c,w,h)=>{ c.fillStyle='#f2f2f2'; c.font='bold 34px Arial'; c.textAlign='center'; c.fillText('BEVANDE',w/2,h*.68); });
+  const fl=new THREE.Mesh(new THREE.PlaneGeometry(.5,.12),std('frigo_insegna',{map:fridgeTex})); fl.position.set(fx,1.86,fz+.305); g.add(fl);
+  const drink=[0x2a6fd6,0x18b0a8,0xf2c200,0xd8322a,0xf4f4f4,0x7fff00];
+  for(let r=0;r<4;r++){ box(.52,.01,.5,M.glass,fx,.42+r*.36,fz);
+    for(let k=0;k<6;k++) cyl(.028,.028,.2,std('bottiglia',{color:drink[(r*2+k)%6], roughness:.3}),fx-.21+k*.084,.53+r*.36,fz+.12,12); }
+
   // --- parete sinistra: scarpe su mensoline, Chesterfield, tavolino
   const shoeCols=[0xf2f2f2,0x1c1c1c,0x3a4a3a,0x8a1f1f,0x6b6b6b,0x2b3b5b,0xd9c9a0];
   for(let row=0;row<6;row++) for(let col=0;col<4;col++){

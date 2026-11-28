@@ -10,7 +10,7 @@ const { chromium } = require('playwright'); const fs=require('fs'); const path=r
   const b=await chromium.launch(); const p=await b.newPage();
   p.on('pageerror',e=>console.log('ERR',e.message));
   await p.goto('file://'+path.resolve(__dirname,'gen.html'));
-  const files=await p.evaluate(async([solo,photos])=>{ const a = solo==='negozio' ? [] : await exportAll(); return a.concat(await exportShop(photos)); },[solo,photos]);
+  const files=await p.evaluate(async([solo,photos])=>{ const a = solo==='negozio' ? [] : await exportAll(); return a.concat(await exportShop(photos)).concat(await exportDog()); },[solo,photos]);
   let n=0;
   for(const f of files){ const fp=path.join(out,f.path); fs.mkdirSync(path.dirname(fp),{recursive:true});
     if(f.onlyIfMissing && fs.existsSync(fp)) continue;

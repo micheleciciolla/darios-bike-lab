@@ -745,6 +745,7 @@ function init3D(){
     }
     if(clockHands.second){ const d=new Date(), sec=d.getSeconds()+d.getMilliseconds()/1000, min=d.getMinutes()+sec/60, hr=(d.getHours()%12)+min/60, T=Math.PI*2;
       clockHands.second.rotation.z=-sec/60*T; clockHands.minute.rotation.z=-min/60*T; clockHands.hour.rotation.z=-hr/12*T; }   // orologio all'ora reale
+    updateDog();
     if(controls) controls.update(); renderer.render(scene,camera); };
   tick();
 }
@@ -859,6 +860,49 @@ async function loadShop(){
       holder.add(b.group); scene.add(holder);
     }
   } catch(e){ console.warn('Negozio non caricato', e); }
+  loadDog();
+}
+
+/* Bassotto: cammina avanti e indietro dal frigo al Chesterfield (girando intorno al tavolino)
+   e mentre cammina gira la testa verso la telecamera. Nodi usati se presenti: HEAD, TAIL, LEG_FL/FR/BL/BR. */
+const DOG_PATH = !has3D ? [] : [[-2.85,-2.45],[-2.6,-1.4],[-2.45,.2],[-2.45,1.35],[-2.5,2.5],[-3.15,2.75]].map(([x,z])=>new THREE.Vector2(x,z));
+let dog = null;
+async function loadDog(){
+  if(!loader || !CFG.dog) return;
+  try{
+    const m = (await loadModel(CFG.dog)).clone(true); m.traverse(n=>{ if(n.isMesh){ n.castShadow=true; } });
+    const seg=[]; let L=0; for(let i=1;i<DOG_PATH.length;i++){ const d=DOG_PATH[i].distanceTo(DOG_PATH[i-1]); seg.push(d); L+=d; }
+    dog = { obj:m, head:m.getObjectByName('HEAD'), tail:m.getObjectByName('TAIL'),
+      legs:['FL','FR','BL','BR'].map(n=>m.getObjectByName('LEG_'+n)), seg, L, s:0, dir:1, pause:0, phase:0, yaw:0, t0:performance.now(), last:performance.now() };
+    const p=DOG_PATH[0]; m.position.set(p.x,0,p.y); scene.add(m);
+  } catch(e){ console.warn('Bassotto non caricato', e); }
+}
+function dogAt(s){ let i=0; while(i<dog.seg.length-1 && s>dog.seg[i]){ s-=dog.seg[i]; i++; }
+  const a=DOG_PATH[i], b=DOG_PATH[i+1], k=Math.min(1,s/dog.seg[i]); return { p:a.clone().lerp(b,k), d:b.clone().sub(a).normalize() }; }
+function updateDog(){
+  if(!dog) return;
+  const now=performance.now(), dt=Math.min(.05,(now-dog.last)/1000); dog.last=now;
+  const t=(now-dog.t0)/1000, m=dog.obj, speed=.32;
+  let moving=false;
+  if(dog.pause>0){ dog.pause-=dt; }
+  else { dog.s+=dog.dir*speed*dt; moving=true;
+    if(dog.s>=dog.L){ dog.s=dog.L; dog.dir=-1; dog.pause=1.8; } if(dog.s<=0){ dog.s=0; dog.dir=1; dog.pause=1.8; } }
+  const {p,d}=dogAt(dog.s); const fx=d.x*dog.dir, fz=d.y*dog.dir;
+  m.position.set(p.x,0,p.y);
+  const target=Math.atan2(-fz,fx); let diff=target-m.rotation.y; diff=Math.atan2(Math.sin(diff),Math.cos(diff)); m.rotation.y+=diff*Math.min(1,dt*5);
+  if(moving) dog.phase+=dt*11;
+  const sw=moving? Math.sin(dog.phase)*.55 : 0;
+  if(dog.legs[0]){ dog.legs[0].rotation.z=sw; dog.legs[3].rotation.z=sw; dog.legs[1].rotation.z=-sw; dog.legs[2].rotation.z=-sw; }
+  m.position.y = moving? Math.abs(Math.sin(dog.phase))*.006 : 0;
+  if(dog.tail) dog.tail.rotation.y=Math.sin(t*(moving?9:14))*.6;
+  if(dog.head){
+    let yaw=0, pitch=0;
+    if(moving){ m.updateMatrixWorld(true); const c=m.worldToLocal(camera.position.clone()).sub(dog.head.position);
+      yaw=Math.max(-1.1,Math.min(1.1,Math.atan2(-c.z,c.x))); pitch=Math.max(-.2,Math.min(.6,Math.atan2(c.y,Math.hypot(c.x,c.z)))); }
+    else { pitch=-.35+Math.sin(t*3)*.08; }            // fermo: annusa per terra
+    dog.head.rotation.y+=(yaw-dog.head.rotation.y)*Math.min(1,dt*4);
+    dog.head.rotation.z+=(pitch-dog.head.rotation.z)*Math.min(1,dt*4);
+  }
 }
 
 function snapshot(){
@@ -874,7 +918,7 @@ function snapshot(){
 async function boot(){
   init3D(); resetPrice();
   try{ const r = await fetch('models/catalogo.json'); if(!r.ok) throw new Error('HTTP '+r.status);
-    const cat = await r.json(); CFG.parts = cat.parts; CFG.tires = cat.tires; CFG.tireByType = cat.tireByType; CFG.shop = cat.shop; }
+    const cat = await r.json(); CFG.parts = cat.parts; CFG.tires = cat.tires; CFG.tireByType = cat.tireByType; CFG.shop = cat.shop; CFG.dog = cat.dog; }
   catch(e){ document.getElementById('parts').innerHTML = '<p class="note">Catalogo non disponibile ('+e.message+').</p>'; return; }
   renderTypeCards(); renderPanel(); await rebuild(); document.getElementById('payAmt').textContent = eur(deposit());
   loadShop();
