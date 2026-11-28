@@ -1,14 +1,21 @@
 # Configuratore bici 3D
 
-Sito: **https://micheleciciolla.github.io/darios-bike-lab/**
+Sito: **https://micheleciciolla.github.io/darios-bike-lab/** · versione **v0.0.2**
 
-Sito statico (un solo `index.html`) in cui il cliente sceglie tipo di bici (corsa, gravel, città), telaio, manubrio, pedali, ruote e sellino, con marca, modello e colore. La bici si vede in 3D su una pedana girevole dentro un negozio ricostruito, il prezzo si aggiorna in tempo reale, poi ci sono un pagamento simulato e l'anteprima dell'email di conferma.
+Sito statico (un solo `index.html`) in cui il cliente sceglie tipo di bici (corsa, gravel, città), telaio, manubrio, pedali, ruote e sellino, con marca, modello e colore. La bici si vede in 3D su una pedana girevole dentro un negozio ricostruito, il prezzo si aggiorna in tempo reale, poi ci sono un pagamento simulato (metà ora, metà al ritiro in negozio) e l'email di conferma. Il sito è in sei lingue (italiano, inglese, francese, tedesco, spagnolo, russo) e c'è una pagina Contatti in cui Dario si presenta.
 
 ## Struttura
 
 ```
 index.html                     il sito (Dario's, San Felice Circeo)
+img/
+  legno.jpg                    doghe di cedro della fascia "Scegli la tua bici" (Poly Haven, CC0)
+  dario.jpg                    foto di Dario nella pagina Contatti
+lang/
+  it.json … ru.json            tutti i testi del sito, una chiave per testo (it = originale)
+  barzellette.<lingua>.json    le 100 barzellette tradotte (l'italiano è in models/barzellette.json)
 models/
+  barzellette.json             le 100 barzellette dei link del footer
   catalogo.json                generato da tools/genera-catalogo.py: è ciò che il sito legge
   LEGGIMI.md                   regole per grafico e foto + elenco dei modelli
   <componente>/<modello>/
@@ -19,10 +26,31 @@ models/
   ambiente/negozio/3d/modello.glb
 tools/
   genera-catalogo.py           ricostruisce catalogo.json dai file info.yml
-  rimuovi-sfondo.py            toglie lo sfondo dalle foto in foto/originali/
+  rimuovi-sfondo.py            toglie lo sfondo dalle foto in foto/originali/ (le PNG già trasparenti restano come sono)
+  email-template.html          template da incollare in EmailJS per l'email di conferma
   run.js, gen-*.js, gen.html   generatore dei modelli 3D procedurali attuali
   foto/                        foto del negozio usate come quadri nella stanza 3D
 ```
+
+## Lingue
+
+- Il selettore con le bandiere è in alto a destra; la scelta resta salvata nel browser. Un link con `?lang=en` (o `fr`, `de`, `es`, `ru`) apre il sito direttamente in quella lingua.
+- Ogni testo dell'HTML ha un attributo `data-i18n="chiave"` (o `data-i18n-aria`, `-alt`, `-ph`); i testi generati dal codice usano `t('chiave', {variabili})`. Le traduzioni stanno in `lang/<lingua>.json` con le stesse chiavi di `lang/it.json`.
+- Per aggiungere o cambiare un testo: modificalo in `lang/it.json` e nelle altre cinque lingue, mantenendo i segnaposto `{nome}` e i tag HTML.
+- L'omaggio "se fai la brava / il bravo" si sceglie dal nome di battesimo (regola italiana: -a femminile, con eccezioni); nelle altre lingue la frase è neutra.
+
+## Foto e prezzi
+
+- Ogni componente ha una foto vera del prodotto in `foto/originali/` (da siti dei produttori e rivenditori), scontornata con `tools/rimuovi-sfondo.py`. Sellini dall'alto con il naso a destra, telai e ruote di lato. Manca solo `ruote/base-tassellate`.
+- I prezzi sono i listini italiani (IVA inclusa) di novembre 2026, dai siti ufficiali dei marchi o da rivenditori italiani: telai = kit telaio, ruote = coppia, pedali = coppia. Alcuni modelli sono fuori produzione (3T Superergo Team, Zipp SL-70 Aero, Garmin Rally RS200, Fizik Antares Versus Evo, Specialized Power Pro): il prezzo è l'ultimo noto o quello del successore.
+
+## Crediti
+
+- Bassotto 3D: [“Dachshund Sculpt”](https://sketchfab.com/3d-models/dachshund-sculpt-d3a7b645e89244939ba15c3141cf94d0) di Angelina (@angelinart), CC BY 4.0.
+- Doghe di legno: [Japanese Cedar Planks](https://polyhaven.com/a/japanese_cedar_planks), Poly Haven, CC0.
+- Foto `sellini/base-racing`: [Kontact Bicycle Seat Top](https://commons.wikimedia.org/wiki/File:Kontact_Bicycle_Seat_Top.png) di Rkclx, CC BY-SA 3.0 (ruotata e scontornata).
+- Foto `ruote/base-alto-profilo`: [ATEM 4S Wheel 45, 60 MM](https://commons.wikimedia.org/wiki/File:ATEM_4S_Wheel_45,60_MM.jpg) di NICH_CYCLING, CC BY-SA 4.0 (ritagliata e scontornata).
+- Le altre foto dei prodotti sono dei rispettivi produttori, usate per mostrare i componenti in vendita.
 
 ## Avvio in locale
 
@@ -50,7 +78,7 @@ Attenzione: sovrascrive i `.glb` in `models/`, compresi quelli consegnati dal gr
 
 - I prezzi sono indicativi e vanno verificati con i listini dei fornitori.
 - I modelli 3D riproducono la forma tipica di ogni componente, senza loghi.
-- Nome del negozio, indirizzo e telefono sono segnaposto (`[NOME NEGOZIO]`).
+- Telefono ed email del negozio sono ancora segnaposto (`[TELEFONO]`, `[EMAIL]`).
 
 ## Email di conferma
 
@@ -61,4 +89,4 @@ Attenzione: sovrascrive i `.glb` in `models/`, compresi quelli consegnati dal gr
   2. In **Email Templates** crea un template, incolla in modalità Code il contenuto di [`tools/email-template.html`](tools/email-template.html), metti `{{subject}}` come oggetto e `{{to_email}}` come destinatario: ottieni il **Template ID**.
   3. In **Account → General** copia la **Public Key**; in **Account → Security** limita l'invio al dominio `micheleciciolla.github.io`.
   4. Inserisci le tre chiavi in `EMAILJS` dentro `index.html` (la Public Key è pubblica per scelta di EmailJS, si può committare).
-- Variabili inviate al template: `to_email`, `to_name`, `subject`, `order_number`, `bike_type`, `summary` (testo), `summary_html` (righe della tabella, da usare con tre graffe `{{{summary_html}}}`), `total`, `paid_now`, `due_at_pickup`, `shop_address`.
+- Variabili inviate al template: `to_email`, `to_name`, `subject`, `order_number`, `bike_type`, `lang`, `summary` (testo), `summary_html` (righe della tabella, da usare con tre graffe `{{{summary_html}}}`), `total`, `paid_now`, `due_at_pickup`, `shop_address` e i testi già tradotti nella lingua del cliente `hello_text`, `intro_text`, `paid_text`, `outro_text`, `footer_text`.
