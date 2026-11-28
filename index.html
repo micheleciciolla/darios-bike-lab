@@ -23,12 +23,10 @@ a{color:inherit}
 button,input{font:inherit}
 :focus-visible{outline:3px solid var(--wood-lt);outline-offset:2px}
 .wrap{max-width:1240px;margin:0 auto;padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px))}
-.wood{
+.wood{   /* doghe di cedro vere (Poly Haven, CC0), velate per leggere il testo bianco */
   background-color:#7A4E2B;
-  background-image:
-    repeating-linear-gradient(180deg, rgba(0,0,0,0) 0 62px, rgba(30,15,5,.55) 62px 65px),
-    repeating-linear-gradient(90deg, rgba(255,230,200,.05) 0 2px, rgba(0,0,0,0) 2px 11px),
-    linear-gradient(90deg, #6E4425, #8C5C35 40%, #74492A);
+  background-image:linear-gradient(rgba(40,20,5,.28),rgba(40,20,5,.28)), url('img/legno.jpg');
+  background-size:auto, 640px 640px;
 }
 .disp{font-family:var(--f-display);font-style:italic;letter-spacing:.01em;text-wrap:balance;margin:0;font-weight:400}
 .eyebrow{font-family:var(--f-wide);font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:var(--wood-lt)}
@@ -434,11 +432,11 @@ footer.bot b{font-family:var(--f-display);font-style:italic;font-weight:400;colo
       <span>Viale Tommaso Tittoni<br>04017 San Felice Circeo (LT)</span>
       <span>[TELEFONO] · [EMAIL]</span>
     </div>
-    <nav class="fcol" aria-label="Negozio"><h4>Negozio</h4><a href="#chi-siamo">Chi siamo</a><a href="#dove-siamo">Dove siamo</a><a href="#orari">Orari di apertura</a><a href="#lavora-con-noi">Lavora con noi</a></nav>
-    <nav class="fcol" aria-label="Assistenza"><h4>Assistenza</h4><a href="#contatti">Contatti</a><a href="#spedizioni-resi">Spedizioni e resi</a><a href="#garanzia">Garanzia</a><a href="#faq">Domande frequenti</a></nav>
+    <nav class="fcol" aria-label="Negozio"><h4>Negozio</h4><a href="#chi-siamo">Chi siamo</a><a href="#dove-siamo">Dove siamo</a><a href="#orari">Orari di apertura</a></nav>
+    <nav class="fcol" aria-label="Assistenza"><h4>Assistenza</h4><a href="#contatti">Contatti</a><a href="#garanzia">Garanzia</a><a href="#faq">Domande frequenti</a></nav>
     <nav class="fcol" aria-label="Informazioni legali"><h4>Legale</h4><a href="#privacy">Privacy</a><a href="#cookie">Cookie</a><a href="#termini">Termini e condizioni</a><a href="#note-legali">Note legali</a></nav>
   </div>
-  <div class="wrap fbottom"><span>© Dario's · P. IVA: Dario non vuole rivelarla ;(</span><span>Prezzi indicativi, IVA inclusa. Il divertimento ce lo metti tu.</span><span>Bassotto 3D: <a href="https://sketchfab.com/3d-models/dachshund-sculpt-d3a7b645e89244939ba15c3141cf94d0">“Dachshund Sculpt”</a> di Angelina (@angelinart), <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></span></div>
+  <div class="wrap fbottom"><span>© Dario's · P. IVA: Dario non vuole rivelarla ;( · v0.0.2</span><span>Prezzi indicativi, IVA inclusa. Il divertimento ce lo metti tu.</span><span>Bassotto 3D: <a href="https://sketchfab.com/3d-models/dachshund-sculpt-d3a7b645e89244939ba15c3141cf94d0">“Dachshund Sculpt”</a> di Angelina (@angelinart), <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></span></div>
 </footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -503,9 +501,7 @@ const PAGES = {
   'chi-siamo':['Chi siamo',"Siamo quelli che chiamano i clienti per nome e le bici per soprannome. La Pinarello del signor Aldo, per dire, risponde solo a «Principessa».","Ma se vuoi, intanto ti presentiamo il nostro umorismo:"],
   'dove-siamo':['Dove siamo',"Indizio: se senti odore di catena appena oliata e qualcuno che discute di pressione delle gomme come fosse politica, sei arrivato.","Mentre cerchi parcheggio per la bici, ti racconto una barzelletta:"],
   'orari':['Orari di apertura',"Siamo aperti quasi sempre. Tranne quando c'è vento a favore: lì chiudiamo un attimo e andiamo a pedalare.","Ma se vuoi ti racconto una barzelletta, a qualsiasi ora:"],
-  'lavora-con-noi':['Lavora con noi',"Requisiti: gonfiare una camera d'aria senza farla esplodere, distinguere al buio una brugola da 4 da una da 5 e non piangere davanti a un deragliatore storto.","Primo test del colloquio: ridere a questa barzelletta."],
   'contatti':['Contatti',"Se il telefono squilla a vuoto è perché siamo sotto una bici con le mani nere di grasso. Riprova tra un raggio e l'altro.","Nel frattempo ti racconto una barzelletta, al telefono veniamo male:"],
-  'spedizioni-resi':['Spedizioni e resi',"Le bici le consegniamo in negozio, di persona, con stretta di mano. Il corriere ci ha provato, ma si è fermato al primo bar.","Una barzelletta invece te la spediamo subito:"],
   'garanzia':['Garanzia',"Copre tutto, tranne le cadute fatte per farsi vedere davanti al bar. Quelle le copre solo l'orgoglio.","Garanzia di risata, o la barzelletta te la cambiamo:"],
   'faq':['Domande frequenti',"La domanda più frequente resta «Quanto pesa?». La risposta è sempre la stessa: «Meno di quanto hai mangiato a pranzo».","Domanda meno frequente ma più bella: «Me ne racconti una?»"],
   'privacy':['Privacy',"I tuoi dati li custodiamo meglio delle chiavi del lucchetto. Che, a proposito, non troviamo da martedì.","Una barzelletta invece la raccontiamo a tutti, senza consenso informato:"],
