@@ -69,15 +69,15 @@ Requisiti: `pip install "rembg[cpu]" pillow pyyaml` (al primo avvio scarica il m
 | Alluminio (base) | `telai/base-alluminio/` | 0 € |
 | Carbonio (base) | `telai/base-carbonio/` | 900 € |
 | Bianchi Specialissima RC | `telai/bianchi-specialissima-rc/` | 5200 € |
-| Cannondale SuperSix EVO LAB71 | `telai/cannondale-supersix-evo-lab71/` | 5000 € |
-| Canyon Ultimate CFR | `telai/canyon-ultimate-cfr/` | 3800 € |
-| Cervélo R5 | `telai/cervelo-r5/` | 5500 € |
-| Colnago V4Rs | `telai/colnago-v4rs/` | 5900 € |
-| Giant TCR Advanced SL | `telai/giant-tcr-advanced-sl/` | 3300 € |
-| Pinarello Dogma F | `telai/pinarello-dogma-f/` | 6500 € |
-| Scott Addict RC Ultimate | `telai/scott-addict-rc-ultimate/` | 4800 € |
+| Cannondale SuperSix EVO LAB71 | `telai/cannondale-supersix-evo-lab71/` | 6000 € |
+| Canyon Ultimate CFR | `telai/canyon-ultimate-cfr/` | 4000 € |
+| Cervélo R5 | `telai/cervelo-r5/` | 5700 € |
+| Colnago V4Rs | `telai/colnago-v4rs/` | 5350 € |
+| Giant TCR Advanced SL | `telai/giant-tcr-advanced-sl/` | 3700 € |
+| Pinarello Dogma F | `telai/pinarello-dogma-f/` | 6700 € |
+| Scott Addict RC Ultimate | `telai/scott-addict-rc-ultimate/` | 5000 € |
 | Specialized S-Works Tarmac SL8 | `telai/specialized-s-works-tarmac-sl8/` | 5500 € |
-| Trek Madone SLR Gen 8 | `telai/trek-madone-slr-gen-8/` | 5200 € |
+| Trek Madone SLR Gen 8 | `telai/trek-madone-slr-gen-8/` | 5130 € |
 
 ### Manubrio — `manubri/`
 
@@ -87,14 +87,14 @@ Requisiti: `pip install "rembg[cpu]" pillow pyyaml` (al primo avvio scarica il m
 | Piatto (base) | `manubri/base-piatto/` | 60 € |
 | Rialzato (base) | `manubri/base-rialzato/` | 70 € |
 | 3T Superergo Team | `manubri/3t-superergo-team/` | 280 € |
-| Deda Alanera DCR | `manubri/deda-alanera-dcr/` | 650 € |
+| Deda Alanera DCR | `manubri/deda-alanera-dcr/` | 970 € |
 | Easton EC70 AX | `manubri/easton-ec70-ax/` | 170 € |
-| ENVE SES AR Road Bar | `manubri/enve-ses-ar-road-bar/` | 380 € |
-| FSA K-Force Compact | `manubri/fsa-k-force-compact/` | 300 € |
-| PRO Vibe Carbon | `manubri/pro-vibe-carbon/` | 290 € |
-| Renthal FatBar Carbon 35 | `manubri/renthal-fatbar-carbon-35/` | 170 € |
-| Ritchey WCS VentureMax | `manubri/ritchey-wcs-venturemax/` | 120 € |
-| Vision Metron 5D ACR | `manubri/vision-metron-5d-acr/` | 600 € |
+| ENVE SES AR Road Bar | `manubri/enve-ses-ar-road-bar/` | 500 € |
+| FSA K-Force Compact | `manubri/fsa-k-force-compact/` | 345 € |
+| PRO Vibe Carbon | `manubri/pro-vibe-carbon/` | 345 € |
+| Renthal FatBar Carbon 35 | `manubri/renthal-fatbar-carbon-35/` | 195 € |
+| Ritchey WCS VentureMax | `manubri/ritchey-wcs-venturemax/` | 110 € |
+| Vision Metron 5D ACR | `manubri/vision-metron-5d-acr/` | 700 € |
 | Zipp Service Course SL-70 Aero | `manubri/zipp-service-course-sl-70-aero/` | 330 € |
 
 ### Pedali — `pedali/`
@@ -103,15 +103,15 @@ Requisiti: `pip install "rembg[cpu]" pillow pyyaml` (al primo avvio scarica il m
 |---|---|---|
 | Ad aggancio (base) | `pedali/base-ad-aggancio/` | 90 € |
 | Flat (base) | `pedali/base-flat/` | 40 € |
-| Crankbrothers Candy 7 | `pedali/crankbrothers-candy-7/` | 170 € |
-| DMR Vault | `pedali/dmr-vault/` | 150 € |
-| Favero Assioma Duo (misuratore di potenza) | `pedali/favero-assioma-duo/` | 700 € |
-| Garmin Rally RS200 (misuratore di potenza) | `pedali/garmin-rally-rs200/` | 1050 € |
-| HT Components X2 | `pedali/ht-components-x2/` | 130 € |
+| Crankbrothers Candy 7 | `pedali/crankbrothers-candy-7/` | 180 € |
+| DMR Vault | `pedali/dmr-vault/` | 160 € |
+| Favero Assioma Duo (misuratore di potenza) | `pedali/favero-assioma-duo/` | 475 € |
+| Garmin Rally RS200 (misuratore di potenza) | `pedali/garmin-rally-rs200/` | 800 € |
+| HT Components X2 | `pedali/ht-components-x2/` | 145 € |
 | Look Kéo Blade Carbon | `pedali/look-keo-blade-carbon/` | 150 € |
 | Race Face Chester | `pedali/race-face-chester/` | 60 € |
-| Shimano Dura-Ace PD-R9100 | `pedali/shimano-dura-ace-pd-r9100/` | 230 € |
-| Time Xpro 12 | `pedali/time-xpro-12/` | 250 € |
+| Shimano Dura-Ace PD-R9100 | `pedali/shimano-dura-ace-pd-r9100/` | 240 € |
+| Time Xpro 12 | `pedali/time-xpro-12/` | 335 € |
 | Wahoo Speedplay Zero | `pedali/wahoo-speedplay-zero/` | 200 € |
 
 ### Ruote — `ruote/`
@@ -121,16 +121,16 @@ Requisiti: `pip install "rembg[cpu]" pillow pyyaml` (al primo avvio scarica il m
 | Alto profilo (base) | `ruote/base-alto-profilo/` | 750 € |
 | Cerchio basso (base) | `ruote/base-cerchio-basso/` | 350 € |
 | Tassellate (base) | `ruote/base-tassellate/` | 420 € |
-| Bontrager Aeolus RSL 51 | `ruote/bontrager-aeolus-rsl-51/` | 2400 € |
-| Campagnolo Bora Ultra WTO 45 | `ruote/campagnolo-bora-ultra-wto-45/` | 2900 € |
-| DT Swiss ARC 1100 Dicut 50 | `ruote/dt-swiss-arc-1100-dicut-50/` | 2600 € |
-| ENVE SES 4.5 | `ruote/enve-ses-4-5/` | 2900 € |
-| Fulcrum Racing Zero | `ruote/fulcrum-racing-zero/` | 1100 € |
-| Hunt 44 Aerodynamicist | `ruote/hunt-44-aerodynamicist/` | 1100 € |
-| Mavic Cosmic SLR 45 | `ruote/mavic-cosmic-slr-45/` | 1800 € |
+| Bontrager Aeolus RSL 51 | `ruote/bontrager-aeolus-rsl-51/` | 2600 € |
+| Campagnolo Bora Ultra WTO 45 | `ruote/campagnolo-bora-ultra-wto-45/` | 3690 € |
+| DT Swiss ARC 1100 Dicut 50 | `ruote/dt-swiss-arc-1100-dicut-50/` | 2500 € |
+| ENVE SES 4.5 | `ruote/enve-ses-4-5/` | 3700 € |
+| Fulcrum Racing Zero | `ruote/fulcrum-racing-zero/` | 1110 € |
+| Hunt 44 Aerodynamicist | `ruote/hunt-44-aerodynamicist/` | 1440 € |
+| Mavic Cosmic SLR 45 | `ruote/mavic-cosmic-slr-45/` | 2250 € |
 | Roval Rapide CLX II | `ruote/roval-rapide-clx-ii/` | 2700 € |
-| Shimano Dura-Ace C50 | `ruote/shimano-dura-ace-c50/` | 2400 € |
-| Zipp 404 Firecrest | `ruote/zipp-404-firecrest/` | 2000 € |
+| Shimano Dura-Ace C50 | `ruote/shimano-dura-ace-c50/` | 2620 € |
+| Zipp 404 Firecrest | `ruote/zipp-404-firecrest/` | 1900 € |
 
 ### Sellino — `sellini/`
 
@@ -139,13 +139,13 @@ Requisiti: `pip install "rembg[cpu]" pillow pyyaml` (al primo avvio scarica il m
 | Comfort (base) | `sellini/base-comfort/` | 50 € |
 | Racing (base) | `sellini/base-racing/` | 140 € |
 | Sport (base) | `sellini/base-sport/` | 60 € |
-| Brooks B17 (cuoio) | `sellini/brooks-b17/` | 140 € |
-| Ergon SR Pro | `sellini/ergon-sr-pro/` | 150 € |
+| Brooks B17 (cuoio) | `sellini/brooks-b17/` | 150 € |
+| Ergon SR Pro | `sellini/ergon-sr-pro/` | 135 € |
 | Fabric Scoop | `sellini/fabric-scoop/` | 80 € |
-| Fizik Antares Versus Evo | `sellini/fizik-antares-versus-evo/` | 220 € |
-| Prologo Dimension | `sellini/prologo-dimension/` | 179 € |
-| Selle Italia SLR Boost Superflow | `sellini/selle-italia-slr-boost-superflow/` | 200 € |
-| Selle San Marco Shortfit 2.0 | `sellini/selle-san-marco-shortfit-2-0/` | 150 € |
-| Selle SMP Dynamic | `sellini/selle-smp-dynamic/` | 200 € |
+| Fizik Antares Versus Evo | `sellini/fizik-antares-versus-evo/` | 110 € |
+| Prologo Dimension | `sellini/prologo-dimension/` | 110 € |
+| Selle Italia SLR Boost Superflow | `sellini/selle-italia-slr-boost-superflow/` | 230 € |
+| Selle San Marco Shortfit 2.0 | `sellini/selle-san-marco-shortfit-2-0/` | 165 € |
+| Selle SMP Dynamic | `sellini/selle-smp-dynamic/` | 225 € |
 | Specialized Power Pro | `sellini/specialized-power-pro/` | 170 € |
-| WTB Volt | `sellini/wtb-volt/` | 80 € |
+| WTB Volt | `sellini/wtb-volt/` | 50 € |
