@@ -85,6 +85,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .tcard.dark{background:var(--ink);color:var(--paper)}
 .tcard .t{font-family:var(--f-display);font-style:italic;font-size:30px}
 .tcard .from{font-family:var(--f-wide);font-size:11px;letter-spacing:.2em}
+.tcard .from .eu{font-family:var(--f-display);font-size:14px;letter-spacing:.04em}   /* Michroma non ha un € leggibile */
 .how{padding-block:64px}
 .how ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;counter-reset:s}
 .how li{border-top:2px solid var(--paper);padding-top:14px;counter-increment:s}
@@ -578,7 +579,7 @@ const tc = document.getElementById('typeCards');
 function renderTypeCards(){ tc.innerHTML='';
 Object.entries(CFG.types).forEach(([k,t],i)=>{
   const b=document.createElement('button'); b.className='tcard'+(i===0?' dark':'');
-  b.innerHTML = bikeIcon(i===0?'#FFFFFF':'#111111', k)+`<span class="t">${t.name.toUpperCase()}</span><span>${t.desc}</span><span class="from">DA ${eur(defaultTotal(k))}</span>`;
+  b.innerHTML = bikeIcon(i===0?'#FFFFFF':'#111111', k)+`<span class="t">${t.name.toUpperCase()}</span><span>${t.desc}</span><span class="from">DA <span class="eu">${eur(defaultTotal(k))}</span></span>`;
   b.addEventListener('click',()=>{ setType(k); go('config'); });
   tc.appendChild(b);
 }); }
@@ -926,20 +927,24 @@ async function loadDisplays(){
 const DOG_SPOTS = [ {x:-2.75, z:-2.45, ry:-2.3},    // davanti al frigo, vicino alla vetrina
                     {x:-3.35, z:2.85, ry:-.6} ];     // tra lo scaffale dei caschi e il Chesterfield
 const DOG_PATH = !has3D ? [] : [[-2.85,-2.45],[-2.6,-1.4],[-2.45,.2],[-2.45,1.35],[-2.5,2.5],[-3.15,2.75]].map(([x,z])=>new THREE.Vector2(x,z));
-let dog = null;
+let dog = null, dogStatic = null;
 async function loadDog(){
   // bassotto statico: compare in uno solo dei due posti, scelto a caso a ogni visita
   if(!loader || !CFG.dog) return;
   try{
     const m = (await loadModel(CFG.dog)).clone(true); m.traverse(n=>{ if(n.isMesh){ n.castShadow=true; n.receiveShadow=true; } });
     const spot = DOG_SPOTS[Math.floor(Math.random()*DOG_SPOTS.length)];
-    m.position.set(spot.x,0,spot.z); m.rotation.y = spot.ry; scene.add(m);
+    m.position.set(spot.x,0,spot.z); m.rotation.y = spot.ry; scene.add(m); dogStatic = m;
   } catch(e){ console.warn('Bassotto non caricato', e); }
 }
+// bassotto statico: si gira piano verso la telecamera (muso lungo +X del modello)
+function faceCamera(m){
+  const cy=Math.atan2(-(camera.position.z-m.position.z), camera.position.x-m.position.x);
+  const d=Math.atan2(Math.sin(cy-m.rotation.y),Math.cos(cy-m.rotation.y)); m.rotation.y+=d*.08; }
 function dogAt(s){ let i=0; while(i<dog.seg.length-1 && s>dog.seg[i]){ s-=dog.seg[i]; i++; }
   const a=DOG_PATH[i], b=DOG_PATH[i+1], k=Math.min(1,s/dog.seg[i]); return { p:a.clone().lerp(b,k), d:b.clone().sub(a).normalize() }; }
 function updateDog(){
-  if(!dog) return;
+  if(!dog){ if(dogStatic) faceCamera(dogStatic); return; }
   const now=performance.now(), dt=Math.min(.05,(now-dog.last)/1000); dog.last=now;
   const t=(now-dog.t0)/1000, m=dog.obj, speed=.32;
   let moving=false;

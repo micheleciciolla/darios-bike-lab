@@ -1,5 +1,7 @@
 # Configuratore bici 3D
 
+Sito: **https://micheleciciolla.github.io/darios-bike-lab/**
+
 Sito statico (un solo `index.html`) in cui il cliente sceglie tipo di bici (corsa, gravel, città), telaio, manubrio, pedali, ruote e sellino, con marca, modello e colore. La bici si vede in 3D su una pedana girevole dentro un negozio ricostruito, il prezzo si aggiorna in tempo reale, poi ci sono un pagamento simulato e l'anteprima dell'email di conferma.
 
 ## Struttura
