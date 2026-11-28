@@ -515,8 +515,27 @@ const rules = {
 };
 document.getElementById('fCard').addEventListener('input',e=>{ const d=e.target.value.replace(/\D/g,'').slice(0,16); e.target.value=d.replace(/(.{4})/g,'$1 ').trim(); });
 document.getElementById('fExp').addEventListener('input',e=>{ let d=e.target.value.replace(/\D/g,'').slice(0,4); if(d.length>2) d=d.slice(0,2)+'/'+d.slice(2); e.target.value=d; });
+/* Dati di prova per il pagamento simulato */
+const DEMO = {
+  nomi: ['Dario','Michele','Aldo','Otto','Andrea','Leonardo','Francesco','Alessandro','Lorenzo','Mattia',
+         'Mariasole','Mirella','Sofia','Aurora','Giulia','Ginevra','Vittoria','Beatrice','Alice','Ludovica'],
+  cognomi: ['Rossi','Russo','Ferrari','Esposito','Bianchi','Romano','Colombo','Ricci','Marino','Greco',
+            'Bruno','Gallo','Conti','De Luca','Mancini','Costa','Giordano','Rizzo','Lombardi','Moretti'],
+  // [via, CAP, città]: una via celebre per ciascuna delle 20 città più popolose
+  indirizzi: [
+    ['Via del Corso','00186','Roma'], ['Via Monte Napoleone','20121','Milano'], ['Via Toledo','80134','Napoli'],
+    ['Via Roma','10123','Torino'], ['Via Maqueda','90133','Palermo'], ['Via Garibaldi','16124','Genova'],
+    ["Via dell'Indipendenza",'40121','Bologna'], ["Via de' Tornabuoni",'50123','Firenze'], ['Via Sparano da Bari','70121','Bari'],
+    ['Via Etnea','95124','Catania'], ['Via Mazzini','37121','Verona'], ['Strada Nova','30121','Venezia'],
+    ['Via Garibaldi','98122','Messina'], ['Via Roma','35122','Padova'], ['Corso Italia','34122','Trieste'],
+    ['Strada della Repubblica','43121','Parma'], ['Corso Zanardelli','25121','Brescia'], ['Via Garibaldi','59100','Prato'],
+    ["Via D'Aquino",'74123','Taranto'], ['Via Emilia Centro','41121','Modena']
+  ]
+};
 document.getElementById('fillDemo').addEventListener('click',()=>{
-  const demo={fName:'Giulia Esempio',fEmail:'giulia@esempio.it',fAddr:'Via del Mare 12',fCap:'04017',fCity:'Latina',fCard:'4242 4242 4242 4242',fExp:'12/28',fCvc:'123'};
+  const pick = a => a[Math.floor(Math.random()*a.length)];
+  const [via, cap, citta] = pick(DEMO.indirizzi);
+  const demo={fName:pick(DEMO.nomi)+' '+pick(DEMO.cognomi),fEmail:'prova@prova.it',fAddr:via+' '+(1+Math.floor(Math.random()*120)),fCap:cap,fCity:citta,fCard:'4242 4242 4242 4242',fExp:'12/28',fCvc:'123'};
   Object.entries(demo).forEach(([k,v])=>{ document.getElementById(k).value=v; check(k); });
 });
 function check(id){
