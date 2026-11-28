@@ -520,7 +520,7 @@ let LANG = 'it', L = {};
 const t = (k, v={}) => (L[k] ?? k).replace(/\{(\w+)\}/g, (_, x) => v[x] ?? '');
 async function loadLang(code){
   if(!LANGS[code]) code = 'it';
-  const r = await fetch(`lang/${code}.json`); if(!r.ok) throw new Error('HTTP '+r.status);
+  const r = await fetch(`lang/${code}.json`, {cache:'no-cache'});   // ricontrolla sempre: i testi cambiano spesso if(!r.ok) throw new Error('HTTP '+r.status);
   L = await r.json(); LANG = code; document.documentElement.lang = code;
   document.querySelectorAll('[data-i18n]').forEach(el => { const v = L[el.dataset.i18n]; if(v!=null) el.innerHTML = v; });
   [['aria','aria-label'],['alt','alt'],['ph','placeholder']].forEach(([d,a]) => document.querySelectorAll(`[data-i18n-${d}]`).forEach(el => { const v = L[el.getAttribute('data-i18n-'+d)]; if(v!=null) el.setAttribute(a, v); }));
@@ -576,7 +576,7 @@ function route(){ const k=location.hash.slice(1);
 /* Barzellette: una a caso da models/barzellette.json, senza ripetere l'ultima */
 let jokes = null, lastJoke = -1, jokeOpener = null;
 async function showJoke(){
-  try{ if(!jokes){ const r=await fetch(LANG==='it' ? 'models/barzellette.json' : `lang/barzellette.${LANG}.json`); jokes = await r.json(); } }catch(e){ jokes = [t('joke.missing')]; }
+  try{ if(!jokes){ const r=await fetch(LANG==='it' ? 'models/barzellette.json' : `lang/barzellette.${LANG}.json`, {cache:'no-cache'}); jokes = await r.json(); } }catch(e){ jokes = [t('joke.missing')]; }
   let i; do { i=Math.floor(Math.random()*jokes.length); } while(jokes.length>1 && i===lastJoke);
   lastJoke=i; document.getElementById('jokeText').textContent=jokes[i]; document.getElementById('jokeLabel').textContent=t('joke.label',{n:i+1,tot:jokes.length});
   const m=document.getElementById('jokeModal'); if(m.hidden){ jokeOpener=document.activeElement; m.hidden=false; } document.getElementById('jokeNext').focus();
@@ -1085,7 +1085,7 @@ async function boot(){
   try{ await loadLang(savedLang()); }catch(e){ try{ await loadLang('it'); }catch(e2){} }
   route();   // dopo i testi: le pagine del footer li usano
   init3D(); resetPrice();
-  try{ const r = await fetch('models/catalogo.json'); if(!r.ok) throw new Error('HTTP '+r.status);
+  try{ const r = await fetch('models/catalogo.json', {cache:'no-cache'}); if(!r.ok) throw new Error('HTTP '+r.status);
     const cat = await r.json(); CFG.parts = cat.parts; CFG.tires = cat.tires; CFG.tireByType = cat.tireByType; CFG.shop = cat.shop; CFG.dog = cat.dog; }
   catch(e){ document.getElementById('parts').innerHTML = '<p class="note">'+t('err.catalog',{msg:e.message})+'</p>'; return; }
   renderTypeCards(); renderPanel(); document.getElementById('payAmt').textContent = eur(deposit());
