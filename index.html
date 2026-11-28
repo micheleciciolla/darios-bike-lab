@@ -180,6 +180,8 @@ legend{font-family:var(--f-display);font-style:italic;font-size:22px;margin-bott
 .summary td{padding:8px 0;border-bottom:1px solid #DDD;vertical-align:top}
 .summary td:last-child{text-align:right;white-space:nowrap;padding-left:10px}
 .summary .dep td{background:#F3EBDD;padding:10px 8px}
+.summary .sumstage{margin:0 0 14px}
+.summary .sumstage:empty{display:none}
 .summary .pickup{margin:0 0 12px;font-size:14px;color:#444}
 .summary .tot td{font-family:var(--f-display);font-size:22px;border-bottom:0;padding-top:14px}
 .dot{display:inline-block;width:12px;height:12px;border:1px solid #999;margin-right:6px;vertical-align:-1px}
@@ -362,6 +364,7 @@ footer.bot b{font-family:var(--f-display);font-style:italic;font-weight:400;colo
       </div>
       <aside class="summary" aria-label="Riepilogo ordine">
         <h3 id="sumTitle">LA TUA BICI</h3>
+        <div id="sumStage" class="sumstage"></div>
         <p class="pickup">Ritiro in negozio: Viale Tommaso Tittoni, San Felice Circeo. Paghi metà ora e l'altra metà alla consegna.</p>
         <table id="sumTable"></table>
       </aside>
@@ -486,7 +489,11 @@ function go(v){
   views.forEach(x=>document.getElementById('view-'+x).hidden = x!==v);
   if(v!=='cantiere' && PAGES[location.hash.slice(1)]){ try{ history.replaceState(null,'',location.pathname+location.search); }catch(e){} }
   window.scrollTo({top:0,behavior:'instant'});
-  if(v==='config'){ onResize(); if(!started) updatePrice(); }
+  // il modellino 3D si sposta dal configuratore al riepilogo del pagamento e viceversa
+  if(v==='checkout') document.getElementById('sumStage').appendChild(stage);
+  if(v==='config') stageHome.appendChild(stage);
+  if(v==='config' || v==='checkout') requestAnimationFrame(onResize);
+  if(v==='config'){ if(!started) updatePrice(); }
   if(v==='checkout') renderSummary();
 }
 document.addEventListener('click', e=>{ const b=e.target.closest('[data-go]'); if(b){ e.preventDefault(); go(b.dataset.go); } });
@@ -693,6 +700,7 @@ document.getElementById('again').addEventListener('click',()=>{ form.reset(); up
 
 /* ---------- 3D ---------- */
 const stage = document.getElementById('stage');
+const stageHome = stage.parentNode;
 let renderer, scene, camera, controls, bike, turn, wheels=[], cranks=[], spinning=true, clockHands={};
 const has3D = typeof THREE !== 'undefined';
 const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
