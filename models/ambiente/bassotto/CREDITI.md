@@ -1,7 +1,7 @@
 # Bassotto
 
-"Dachshund Sculpt" di Angelina (@angelinart) — https://sketchfab.com/3d-models/dachshund-sculpt-d3a7b645e89244939ba15c3141cf94d0
-Licenza: Creative Commons Attribution 4.0 (CC BY 4.0) — https://creativecommons.org/licenses/by/4.0/
+Sorgente: `sorgente/bassotto.stl` (modello low-poly fornito da Michele; autore e licenza da indicare qui prima della pubblicazione).
 
-Modifiche: semplificato da ~664.000 a ~28.000 triangoli, ombreggiatura "unlit" rimossa, scalato a 65 cm, ruotato con il muso verso +X e appoggiato a terra
-(tools/proc.mjs e tools/orient.mjs). Il credito è riportato anche nel footer del sito.
+Il file `3d/modello.glb` è generato da `tools/gen-dog.js` (`node tools/run.js models bassotto`):
+vertici saldati, levigatura Taubin, colori da bassotto rosso a pelo corto, scheletro con ossa
+HEAD, TAIL, LEG_FL, LEG_FR, LEG_BL, LEG_BR (skinning), occhi e collare. Scala: 55 cm, muso verso +X.

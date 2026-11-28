@@ -438,12 +438,13 @@ footer.bot b{font-family:var(--f-display);font-style:italic;font-weight:400;colo
     <nav class="fcol" aria-label="Assistenza"><h4>Assistenza</h4><a href="#contatti">Contatti</a><a href="#spedizioni-resi">Spedizioni e resi</a><a href="#garanzia">Garanzia</a><a href="#faq">Domande frequenti</a></nav>
     <nav class="fcol" aria-label="Informazioni legali"><h4>Legale</h4><a href="#privacy">Privacy</a><a href="#cookie">Cookie</a><a href="#termini">Termini e condizioni</a><a href="#note-legali">Note legali</a></nav>
   </div>
-  <div class="wrap fbottom"><span>© Dario's · P. IVA: Dario non vuole rivelarla ;(</span><span>Prezzi indicativi, IVA inclusa. Il divertimento ce lo metti tu.</span><span>Bassotto 3D: <a href="https://sketchfab.com/3d-models/dachshund-sculpt-d3a7b645e89244939ba15c3141cf94d0">“Dachshund Sculpt”</a> di Angelina (@angelinart), <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></span></div>
+  <div class="wrap fbottom"><span>© Dario's · P. IVA: Dario non vuole rivelarla ;(</span><span>Prezzi indicativi, IVA inclusa. Il divertimento ce lo metti tu.</span></div>
 </footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4.4.1/dist/email.min.js"></script>
 <script>
 /* ---------- Catalogo: componenti, prezzi e file 3D stanno in models/catalogo.json ---------- */
 const CFG = {
@@ -692,23 +693,62 @@ Object.keys(rules).forEach(id=>document.getElementById(id).addEventListener('blu
 function updateSumTitle(){ const n=document.getElementById('fName').value.trim().split(/\s+/)[0];
   document.getElementById('sumTitle').textContent = n ? `LA TUA BICI, ${n.toUpperCase()}, COSÌ COME L'HAI PENSATA` : 'LA TUA BICI'; }
 document.getElementById('fName').addEventListener('input', updateSumTitle);
-form.addEventListener('submit',e=>{
+/* ---------- Email ----------
+   1) Se l'email non è quella di prova, si controlla che il dominio esista e riceva posta (record MX via DNS pubblico).
+      Un controllo del genere non può garantire che la singola casella esista: verifica il dominio.
+   2) Dopo il pagamento il riepilogo parte con EmailJS (servizio gratuito per siti statici): servono le tre chiavi qui sotto.
+      Senza chiavi, o dove la rete non lo permette, il sito mostra solo l'anteprima dell'email. */
+const EMAIL_PROVA = 'prova@prova.it';
+const EMAILJS = { publicKey:'', serviceId:'', templateId:'' };   // da https://dashboard.emailjs.com
+async function emailDomainOk(email){
+  const dom = email.split('@')[1];
+  try{
+    const r = await fetch('https://cloudflare-dns.com/dns-query?type=MX&name='+encodeURIComponent(dom), {headers:{accept:'application/dns-json'}});
+    const j = await r.json();
+    if(j.Status===3) return {ok:false, msg:`Il dominio «${dom}» non esiste: controlla di averlo scritto bene.`};
+    const mx = (j.Answer||[]).some(a=>a.type===15);
+    return mx ? {ok:true} : {ok:false, msg:`Il dominio «${dom}» esiste ma non riceve email: controlla l'indirizzo.`};
+  }catch(e){ return {ok:true, unchecked:true}; }   // controllo non disponibile qui: si prosegue
+}
+async function sendSummary(p){
+  if(!EMAILJS.publicKey || !window.emailjs) return 'off';
+  try{ emailjs.init({publicKey:EMAILJS.publicKey}); await emailjs.send(EMAILJS.serviceId, EMAILJS.templateId, p); return 'sent'; }
+  catch(e){ console.warn('Invio email fallito', e); return 'fail'; }
+}
+form.addEventListener('submit',async e=>{
   e.preventDefault();
   const ok = Object.keys(rules).map(check).every(Boolean);
   if(!ok){ form.querySelector('.bad input').focus(); return; }
-  const btn=document.getElementById('payBtn'); btn.disabled=true; btn.innerHTML='<span class="spin"></span> ELABORAZIONE…';
-  setTimeout(()=>{ btn.disabled=false; btn.innerHTML='PAGA METÀ ORA <span id="payAmt">'+eur(deposit())+'</span>'; showDone(); }, 1400);
+  const btn=document.getElementById('payBtn'), email=document.getElementById('fEmail').value.trim().toLowerCase();
+  btn.disabled=true;
+  if(email!==EMAIL_PROVA){
+    btn.innerHTML='<span class="spin"></span> CONTROLLO L\'EMAIL…';
+    const r = await emailDomainOk(email);
+    if(!r.ok){ const f=document.getElementById('fEmail').closest('.field'); f.classList.add('bad'); f.querySelector('.msg').textContent=r.msg;
+      btn.disabled=false; btn.innerHTML='PAGA METÀ ORA <span id="payAmt">'+eur(deposit())+'</span>'; document.getElementById('fEmail').focus(); return; }
+  }
+  btn.innerHTML='<span class="spin"></span> ELABORAZIONE…';
+  setTimeout(async ()=>{ btn.disabled=false; btn.innerHTML='PAGA METÀ ORA <span id="payAmt">'+eur(deposit())+'</span>'; await showDone(); }, 1200);
 });
-function showDone(){
+async function showDone(){
   const name=document.getElementById('fName').value.trim(); const email=document.getElementById('fEmail').value.trim();
   const num='BK-'+Math.floor(10000+Math.random()*90000);
-  document.getElementById('doneText').textContent = `Ordine ${num}: hai pagato metà, ${eur(deposit())}. L'altra metà, ${eur(totalPrice()-deposit())}, la paghi alla consegna in negozio. Riepilogo inviato a ${email}.`;
+  const base = `Ordine ${num}: hai pagato metà, ${eur(deposit())}. L'altra metà, ${eur(totalPrice()-deposit())}, la paghi alla consegna in negozio.`;
+  document.getElementById('doneText').textContent = base;
   document.getElementById('mTo').textContent = email;
   document.getElementById('mSubj').textContent = `Ordine ${num} confermato: la tua ${CFG.types[state.type].name.toLowerCase()} su misura`;
   document.getElementById('mHello').textContent = `Ciao ${name.split(' ')[0]},`;
   document.getElementById('mTable').innerHTML = lines().map(l=>`<tr><td>${l.label}: ${l.detail}</td><td>${eur(l.price)}</td></tr>`).join('')+`<tr><td>Omaggio: un cioccolatino (se fai il bravo)</td><td>${eur(0)}</td></tr><tr><td>Totale bici</td><td>${eur(totalPrice())}</td></tr><tr class="mt"><td>Pagato ora (metà)</td><td>${eur(deposit())}</td></tr><tr><td>Da pagare alla consegna</td><td>${eur(totalPrice()-deposit())}</td></tr>`;
   const img=document.getElementById('mImg'); const shot=snapshot(); if(shot){ img.src=shot; img.hidden=false; } else img.hidden=true;
   go('done');
+  // invio del riepilogo (non per l'email di prova)
+  const dt=document.getElementById('doneText');
+  if(email.toLowerCase()===EMAIL_PROVA){ dt.textContent = base+` Email di prova: il riepilogo lo vedi qui accanto, non parte nessun messaggio.`; return; }
+  dt.textContent = base+` Sto inviando il riepilogo a ${email}…`;
+  const res = await sendSummary({ to_email:email, to_name:name.split(' ')[0], order_number:num, bike_type:CFG.types[state.type].name,
+    summary: lines().map(l=>`${l.label}: ${l.detail} — ${eur(l.price)}`).join('\n')+`\nOmaggio: un cioccolatino — ${eur(0)}`,
+    total:eur(totalPrice()), paid_now:eur(deposit()), due_at_pickup:eur(totalPrice()-deposit()), shop_address:'Viale Tommaso Tittoni, 04017 San Felice Circeo (LT)' });
+  dt.textContent = base + (res==='sent' ? ` Riepilogo inviato a ${email}.` : res==='fail' ? ` Non sono riuscito a inviare l'email a ${email}: il riepilogo è qui accanto, puoi salvarlo.` : ` L'invio delle email non è ancora attivo: il riepilogo per ${email} è qui accanto.`);
 }
 document.getElementById('again').addEventListener('click',()=>{ form.reset(); updateSumTitle(); form.querySelectorAll('.field').forEach(f=>{f.classList.remove('bad');f.querySelector('.msg').textContent='';}); resetPrice(); go('home'); });
 
@@ -866,15 +906,19 @@ async function loadShop(){
       if(/^ATTACH_light_/.test(n.name)){ const k=+n.name.split('_').pop(); const l=new THREE.PointLight(k<=3?0xffd39a:0xfff0dc, k<=3?1.0:.55, k<=3?5:4.5, 2); n.getWorldPosition(l.position); scene.add(l); }
       if(/^CLOCK_/.test(n.name)) clockHands[n.name.slice(6)] = n;
     });
-    for(let i=0;i<DISPLAY.length;i++){
-      const a = shop.getObjectByName('ATTACH_display_'+(i+1)); if(!a) continue;
-      const d = DISPLAY[i], b = await assemble(d.type, d.opt, d.col);
-      b.group.position.set(-.05,0,0);
-      const holder = new THREE.Group(); a.getWorldPosition(holder.position); a.getWorldQuaternion(holder.quaternion);
-      holder.add(b.group); scene.add(holder);
-    }
+    shopRoot = shop;
   } catch(e){ console.warn('Negozio non caricato', e); }
-  loadDog();
+}
+let shopRoot = null;
+// Bici esposte: dopo la stanza, tutte in parallelo
+async function loadDisplays(){
+  if(!shopRoot) return;
+  await Promise.all(DISPLAY.map(async (d,i)=>{
+    const a = shopRoot.getObjectByName('ATTACH_display_'+(i+1)); if(!a) return;
+    try{ const b = await assemble(d.type, d.opt, d.col); b.group.position.set(-.05,0,0);
+      const holder = new THREE.Group(); a.getWorldPosition(holder.position); a.getWorldQuaternion(holder.quaternion);
+      holder.add(b.group); scene.add(holder); } catch(e){ console.warn('Bici esposta non caricata', e); }
+  }));
 }
 
 /* Bassotto: cammina avanti e indietro dal frigo al Chesterfield (girando intorno al tavolino)
@@ -884,7 +928,7 @@ let dog = null;
 async function loadDog(){
   if(!loader || !CFG.dog) return;
   try{
-    const m = (await loadModel(CFG.dog)).clone(true); m.traverse(n=>{ if(n.isMesh){ n.castShadow=true; } });
+    const m = await loadModel(CFG.dog); m.traverse(n=>{ if(n.isMesh){ n.castShadow=true; n.frustumCulled=false; } });
     const seg=[]; let L=0; for(let i=1;i<DOG_PATH.length;i++){ const d=DOG_PATH[i].distanceTo(DOG_PATH[i-1]); seg.push(d); L+=d; }
     dog = { obj:m, head:m.getObjectByName('HEAD'), tail:m.getObjectByName('TAIL'),
       legs:['FL','FR','BL','BR'].map(n=>m.getObjectByName('LEG_'+n)), seg, L, s:0, dir:1, pause:0, phase:0, yaw:0, t0:performance.now(), last:performance.now() };
@@ -939,8 +983,10 @@ async function boot(){
   try{ const r = await fetch('models/catalogo.json'); if(!r.ok) throw new Error('HTTP '+r.status);
     const cat = await r.json(); CFG.parts = cat.parts; CFG.tires = cat.tires; CFG.tireByType = cat.tireByType; CFG.shop = cat.shop; CFG.dog = cat.dog; }
   catch(e){ document.getElementById('parts').innerHTML = '<p class="note">Catalogo non disponibile ('+e.message+').</p>'; return; }
-  renderTypeCards(); renderPanel(); await rebuild(); document.getElementById('payAmt').textContent = eur(deposit());
-  loadShop();
+  renderTypeCards(); renderPanel(); document.getElementById('payAmt').textContent = eur(deposit());
+  // 1) la bici configurata e la stanza, insieme; 2) poi, in parallelo e senza bloccare nulla, bassotto e bici esposte
+  await Promise.all([rebuild(), loadShop()]);
+  loadDog(); loadDisplays();
 }
 boot(); route();
 </script>

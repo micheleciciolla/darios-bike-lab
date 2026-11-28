@@ -49,3 +49,9 @@ Attenzione: sovrascrive i `.glb` in `models/`, compresi quelli consegnati dal gr
 - I prezzi sono indicativi e vanno verificati con i listini dei fornitori.
 - I modelli 3D riproducono la forma tipica di ogni componente, senza loghi.
 - Nome del negozio, indirizzo e telefono sono segnaposto (`[NOME NEGOZIO]`).
+
+## Email di conferma
+
+- Con `prova@prova.it` non parte nessuna email: il sito mostra solo l'anteprima.
+- Con un'altra email il sito controlla prima che il dominio esista e riceva posta (record MX tramite il DNS pubblico di Cloudflare). Non può garantire che la singola casella esista.
+- L'invio vero usa [EmailJS](https://www.emailjs.com) (gratuito fino a 200 email al mese): crea un account, collega la casella del negozio, crea un template che usa le variabili `to_email`, `to_name`, `order_number`, `bike_type`, `summary`, `total`, `paid_now`, `due_at_pickup`, `shop_address`, poi inserisci le tre chiavi in `EMAILJS` dentro `index.html`.
