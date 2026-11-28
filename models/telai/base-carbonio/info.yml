@@ -1,0 +1,12 @@
+marca: "Base"
+modello: "Carbonio"
+prezzo: 900
+colori:
+  - Nero
+  - Bianco
+  - Grigio
+  - Rosso
+  - Blu
+  - Verde bosco
+  - Legno
+  - Sabbia

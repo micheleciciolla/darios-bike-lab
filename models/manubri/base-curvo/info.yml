@@ -1,0 +1,12 @@
+marca: "Base"
+modello: "Curvo"
+prezzo: 120
+colori:
+  - Nero
+  - Bianco
+  - Grigio
+  - Rosso
+  - Blu
+  - Verde bosco
+  - Legno
+  - Sabbia

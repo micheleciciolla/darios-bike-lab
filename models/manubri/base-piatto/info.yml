@@ -1,0 +1,12 @@
+marca: "Base"
+modello: "Piatto"
+prezzo: 60
+colori:
+  - Nero
+  - Bianco
+  - Grigio
+  - Rosso
+  - Blu
+  - Verde bosco
+  - Legno
+  - Sabbia

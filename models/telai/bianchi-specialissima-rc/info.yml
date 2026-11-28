@@ -1,0 +1,12 @@
+marca: "Bianchi"
+modello: "Specialissima RC"
+prezzo: 5200
+colori:
+  - Nero
+  - Bianco
+  - Grigio
+  - Rosso
+  - Blu
+  - Verde bosco
+  - Legno
+  - Sabbia

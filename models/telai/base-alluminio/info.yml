@@ -1,0 +1,12 @@
+marca: "Base"
+modello: "Alluminio"
+prezzo: 0
+colori:
+  - Nero
+  - Bianco
+  - Grigio
+  - Rosso
+  - Blu
+  - Verde bosco
+  - Legno
+  - Sabbia

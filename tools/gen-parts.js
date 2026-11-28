@@ -292,27 +292,27 @@ function toGLB(obj){
     }, {binary:true});
   });
 }
+/* Scrive i modelli nella struttura models/<componente>/<modello>/3d/ e, se manca, il file info.yml */
+const COLORI = ['Nero','Bianco','Grigio','Rosso','Blu','Verde bosco','Legno','Sabbia'];
+function infoYml(o){
+  const marca = o.brand || 'Base', modello = o.model.replace(/\s*\(base\)\s*/,'').trim();
+  return `marca: "${marca}"\nmodello: "${modello}"\nprezzo: ${o.price}\ncolori:\n` + COLORI.map(c=>'  - '+c).join('\n') + '\n' + (o.s.tread ? 'gomma: gravel\n' : '');
+}
 async function exportAll(){
-  const out=[]; const cat={ version:1, unita:'metri', assi:'Y alto, X avanti, Z lato destro', parts:[], tires:{} };
+  const out=[];
   const push=async(path,obj,name)=>{ obj.name=name; out.push({path, b64: await toGLB(obj)}); };
   for(const part of CATALOG){
-    const entry={key:part.key,label:part.label,folder:part.folder,options:[]};
     for(const o of part.options){
-      const sl=slug(o), e={id:o.id,brand:o.brand,model:o.model,name:o.name,price:o.price};
-      if(part.key==='frame'){
-        e.file='telai/{type}/'+sl+'.glb';
-        for(const t of TYPES) await push('telai/'+t+'/'+sl+'.glb', buildFrame(t,o.s), o.name+' ('+t+')');
-      } else {
-        e.file=part.folder+'/'+sl+'.glb';
+      const dir=part.folder+'/'+slug(o);
+      out.push({path:dir+'/info.yml', text:infoYml(o), onlyIfMissing:true});
+      out.push({path:dir+'/foto/originali/.gitkeep', text:'', onlyIfMissing:true});
+      if(part.key==='frame'){ for(const t of TYPES) await push(dir+'/3d/'+t+'.glb', buildFrame(t,o.s), o.name+' ('+t+')'); }
+      else {
         const b = part.key==='bar'? buildBar(o.s) : part.key==='pedals'? buildPedal(o.s) : part.key==='wheels'? buildWheel(o.s) : buildSaddle(o.s);
-        if(part.key==='wheels' && o.s.tread) e.tread=true;
-        await push(e.file, b, o.name);
+        await push(dir+'/3d/modello.glb', b, o.name);
       }
-      entry.options.push(e);
     }
-    cat.parts.push(entry);
   }
-  for(const k of ['strada','gravel','citta']){ await push('gomme/'+k+'.glb', buildTire(k), 'Gomma '+k); cat.tires[k]='gomme/'+k+'.glb'; }
-  cat.tireByType = TIRES;
-  return {files:out, catalog:cat};
+  for(const k of ['strada','gravel','citta']) await push('gomme/'+k+'/3d/modello.glb', buildTire(k), 'Gomma '+k);
+  return out;
 }

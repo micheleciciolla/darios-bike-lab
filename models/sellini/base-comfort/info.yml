@@ -1,0 +1,12 @@
+marca: "Base"
+modello: "Comfort"
+prezzo: 50
+colori:
+  - Nero
+  - Bianco
+  - Grigio
+  - Rosso
+  - Blu
+  - Verde bosco
+  - Legno
+  - Sabbia

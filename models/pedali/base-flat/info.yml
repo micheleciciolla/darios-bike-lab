@@ -1,0 +1,12 @@
+marca: "Base"
+modello: "Flat"
+prezzo: 40
+colori:
+  - Nero
+  - Bianco
+  - Grigio
+  - Rosso
+  - Blu
+  - Verde bosco
+  - Legno
+  - Sabbia

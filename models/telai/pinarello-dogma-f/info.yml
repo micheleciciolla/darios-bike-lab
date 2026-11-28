@@ -1,0 +1,12 @@
+marca: "Pinarello"
+modello: "Dogma F"
+prezzo: 6500
+colori:
+  - Nero
+  - Bianco
+  - Grigio
+  - Rosso
+  - Blu
+  - Verde bosco
+  - Legno
+  - Sabbia

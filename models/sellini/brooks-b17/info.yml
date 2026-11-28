@@ -1,0 +1,12 @@
+marca: "Brooks"
+modello: "B17 (cuoio)"
+prezzo: 140
+colori:
+  - Nero
+  - Bianco
+  - Grigio
+  - Rosso
+  - Blu
+  - Verde bosco
+  - Legno
+  - Sabbia

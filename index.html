@@ -1,4 +1,8 @@
-<title>Configuratore Bici 3D</title>
+<!doctype html>
+<html lang="it">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dario's Bike Lab</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Russo+One&family=Michroma&family=Exo+2:wght@400;600;700&display=swap">
 <style>
@@ -13,7 +17,8 @@
   color-scheme: dark;
 }
 *{box-sizing:border-box}
-body{background:var(--ink);color:var(--paper);font-family:var(--f-body);font-size:16px;line-height:1.5}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--ink);color:var(--paper);font-family:var(--f-body);font-size:16px;line-height:1.5}
 a{color:inherit}
 button,input{font:inherit}
 :focus-visible{outline:3px solid var(--wood-lt);outline-offset:2px}
@@ -44,7 +49,8 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .top nav{display:flex;align-items:center;gap:24px;font-weight:600}
 .top nav button.link{background:none;border:0;color:var(--paper);cursor:pointer;padding:8px 0}
 .top nav button.link:hover{color:var(--wood-lt)}
-.pricepill{font-family:var(--f-display);background:var(--paper);color:var(--ink);padding:10px 16px;border:0;cursor:pointer;font-variant-numeric:tabular-nums}
+.pricepill{font-family:var(--f-display);background:var(--paper);color:var(--ink);padding:0 16px;min-height:44px;border:0;cursor:pointer;font-variant-numeric:tabular-nums;display:inline-flex;align-items:center;gap:10px;font-size:16px;white-space:nowrap}
+.pricepill:hover{background:var(--wood-lt)}
 @media (max-width:760px){ .top nav .link{display:none} .brand .tag{display:none} }
 
 /* Home */
@@ -57,6 +63,12 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .hero .art{display:flex;align-items:center;justify-content:center;padding:40px}
 .hero .card{background:var(--paper);border:4px solid var(--ink);padding:22px;width:100%;max-width:520px;box-shadow:0 20px 40px rgba(0,0,0,.4);color:var(--ink);text-align:center}
 .hero .card .eyebrow{color:var(--ink)}
+.hero-solo{border-bottom:4px solid var(--ink)}
+.hero-solo .copy{display:flex;flex-direction:column;gap:22px;padding-block:clamp(40px,8vw,88px);max-width:820px}
+.hero-solo h1{font-size:clamp(42px,8vw,92px);line-height:.95}
+.hero-solo h1 span{color:var(--wood-lt)}
+.hero-solo p{margin:0;font-size:clamp(17px,2vw,20px);color:#E2E2E2;max-width:34em}
+.hero-solo .ctas{display:flex;gap:14px;flex-wrap:wrap}
 .hero-band{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
 .hero-band > .wood{min-height:100%}
 @media (max-width:860px){
@@ -67,7 +79,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .types .head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:28px}
 .types h2{font-size:clamp(30px,4vw,48px)}
 .types .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
-@media (max-width:860px){ .types .grid{grid-template-columns:minmax(0,1fr)} }
+@media (max-width:640px){ .types .grid{grid-template-columns:minmax(0,1fr)} }
 .tcard{text-align:left;cursor:pointer;background:var(--paper);color:var(--ink);border:3px solid var(--ink);padding:22px;display:flex;flex-direction:column;gap:12px;box-shadow:0 14px 30px rgba(0,0,0,.35);transition:transform .15s}
 .tcard:hover{transform:translateY(-4px)}
 .tcard.dark{background:var(--ink);color:var(--paper)}
@@ -126,6 +138,7 @@ details.part[open]{gap:12px}
 details.part > .optgrid, details.part > .sw{margin-top:12px}
 .optgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;max-height:330px;overflow:auto;padding-right:4px}
 .optc{text-align:left;background:transparent;color:var(--paper);border:1px solid #555;padding:10px 12px;cursor:pointer;display:flex;flex-direction:column;gap:2px;min-height:64px;min-width:0}
+.optc img{width:100%;height:64px;object-fit:contain;margin-bottom:6px;background:rgba(255,255,255,.04)}
 .optc b{font-family:var(--f-wide);font-weight:400;font-size:9px;letter-spacing:.16em;color:var(--wood-lt)}
 .optc span{font-weight:600;font-size:14px;line-height:1.25}
 .optc small{color:var(--mute);font-variant-numeric:tabular-nums}
@@ -192,7 +205,19 @@ legend{font-family:var(--f-display);font-style:italic;font-size:22px;margin-bott
 .mail .small{font-size:12px;color:#666}
 
 footer.bot{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
-footer.bot .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-block:22px}
+footer.bot .fgrid{display:grid;grid-template-columns:1.4fr repeat(4,minmax(0,1fr));gap:28px;padding-block:44px 28px}
+@media (max-width:900px){ footer.bot .fgrid{grid-template-columns:repeat(2,minmax(0,1fr))} footer.bot .fbrand{grid-column:1/-1} }
+footer.bot .fcol{display:flex;flex-direction:column;gap:10px;min-width:0}
+footer.bot h4{margin:0 0 4px;font-family:var(--f-wide);font-weight:400;font-size:11px;letter-spacing:.22em;color:var(--wood-lt);text-transform:uppercase}
+footer.bot a{color:var(--mute);text-decoration:none;padding-block:2px}
+footer.bot a:hover{color:var(--paper);text-decoration:underline}
+footer.bot .fname{font-size:24px}
+footer.bot .fbottom{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-block:16px 24px;border-top:1px solid var(--line);font-size:13px}
+.cantiere{display:flex;flex-direction:column;align-items:flex-start;gap:16px;padding-block:72px 96px;max-width:720px}
+.cantiere svg{background:var(--paper);padding:8px}
+.cantiere h2{font-size:clamp(34px,6vw,60px)}
+.cantiere p{margin:0;color:#E2E2E2;font-size:18px}
+footer.bot .wrap{padding-block:22px}
 footer.bot b{font-family:var(--f-display);font-style:italic;font-weight:400;color:var(--paper)}
 @media (prefers-reduced-motion: reduce){ *{animation:none!important;transition:none!important} }
 </style>
@@ -210,12 +235,12 @@ footer.bot b{font-family:var(--f-display);font-style:italic;font-weight:400;colo
   <div class="wrap">
     <button class="brand" data-go="home" aria-label="Torna alla home">
       <span class="chip"><svg width="44" height="36" role="img" aria-label="Logo pedale"><use href="#pedal"/></svg></span>
-      <span><span class="name">[NOME NEGOZIO]</span><span class="tag">— custom bike lab —</span></span>
+      <span><span class="name">DARIO'S</span><span class="tag">— bike lab · San Felice Circeo —</span></span>
     </button>
     <nav aria-label="Principale">
       <button class="link" data-go="home">Home</button>
       <button class="link" data-go="config">Configuratore</button>
-      <button class="pricepill" data-go="config" id="pill" aria-label="Prezzo attuale, apri configuratore">€ 0</button>
+      <button class="pricepill" data-go="checkout" id="cartBtn" aria-label="Carrello: vai al pagamento"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.6 12.2a1 1 0 0 0 1 .8h9.7a1 1 0 0 0 1-.8L21 7H6"/></svg><span id="pill">€ 0</span></button>
     </nav>
   </div>
 </header>
@@ -223,34 +248,15 @@ footer.bot b{font-family:var(--f-display);font-style:italic;font-weight:400;colo
 <main>
 <!-- HOME -->
 <section id="view-home">
-  <div class="hero-band">
-    <div class="wrap" style="width:100%;max-width:620px;margin-right:0">
-      <div class="hero" style="grid-template-columns:minmax(0,1fr);min-height:0">
-        <div class="copy">
-          <span class="eyebrow">Configuratore 3D</span>
-          <h1 class="disp">ESCI DAL SENTIERO.<br><span>DISEGNA LA TUA.</span></h1>
-          <p>Scegli telaio, manubrio, pedali, ruote e sellino. Ruota la bici in 3D, cambia ogni colore e guarda il prezzo aggiornarsi mentre la costruisci.</p>
-          <div class="ctas">
-            <button class="btn btn-solid" data-go="config">INIZIA A CONFIGURARE</button>
-            <a class="btn btn-ghost" href="#come-funziona">COME FUNZIONA</a>
-          </div>
-        </div>
-      </div>
-    </div>
-    <div class="wood">
-      <div class="hero" style="grid-template-columns:minmax(0,1fr);min-height:100%">
-        <div class="art">
-          <div class="card">
-            <svg viewBox="0 0 420 250" style="width:100%;height:auto" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="90" cy="170" r="70" stroke="#111" stroke-width="9"/>
-              <circle cx="330" cy="170" r="70" stroke="#111" stroke-width="9"/>
-              <path d="M90 170 L200 170 L170 70 Z M170 70 L300 75 L200 170 M300 75 L330 170" stroke="#111" stroke-width="11"/>
-              <path d="M300 75 L308 52 L338 56" stroke="#8C5C35" stroke-width="8"/>
-              <path d="M150 60 L192 60" stroke="#8C5C35" stroke-width="11"/>
-              <circle cx="200" cy="170" r="14" stroke="#111" stroke-width="6"/>
-            </svg>
-            <div class="eyebrow">Trascina per ruotare 360° nel configuratore</div>
-          </div>
+  <div class="hero-solo">
+    <div class="wrap">
+      <div class="copy">
+        <span class="eyebrow">Configuratore 3D · San Felice Circeo</span>
+        <h1 class="disp">ESCI DAL SENTIERO.<br><span>DISEGNA LA TUA.</span></h1>
+        <p>Scegli telaio, manubrio, pedali, ruote e sellino. Ruota la bici in 3D, cambia ogni colore e guarda il prezzo aggiornarsi mentre la costruisci.</p>
+        <div class="ctas">
+          <button class="btn btn-solid" data-go="config">INIZIA A CONFIGURARE</button>
+          <a class="btn btn-ghost" href="#come-funziona">COME FUNZIONA</a>
         </div>
       </div>
     </div>
@@ -313,7 +319,7 @@ footer.bot b{font-family:var(--f-display);font-style:italic;font-weight:400;colo
     <div class="co">
       <div>
         <h2 class="disp">PAGAMENTO</h2>
-        <div class="demo">Pagamento simulato: nessun addebito reale. Non inserire i dati della tua carta vera.</div>
+        <div class="demo">Pagamento simulato: nessun addebito reale. Non inserire i dati della tua carta vera, altrimenti mi ci compro le carte dei Pokémon.</div>
         <form id="payForm" novalidate>
           <fieldset>
             <legend>Spedizione</legend>
@@ -350,6 +356,17 @@ footer.bot b{font-family:var(--f-display);font-style:italic;font-weight:400;colo
   </div>
 </section>
 
+<!-- PAGINE IN COSTRUZIONE (link del footer) -->
+<section id="view-cantiere" hidden>
+  <div class="wrap cantiere">
+    <svg width="72" height="58" role="img" aria-label="Logo pedale"><use href="#pedal"/></svg>
+    <span class="eyebrow">Pagina in costruzione</span>
+    <h2 class="disp" id="cantiereTitle">CHI SIAMO</h2>
+    <p>Stiamo preparando questa pagina. Nel frattempo puoi configurare la tua bici o passare a trovarci in negozio.</p>
+    <div class="actions"><button class="btn btn-solid" data-go="config">VAI AL CONFIGURATORE</button><button class="btn btn-ghost" data-go="home">TORNA ALLA HOME</button></div>
+  </div>
+</section>
+
 <!-- DONE -->
 <section id="view-done" hidden>
   <div class="wrap">
@@ -364,18 +381,18 @@ footer.bot b{font-family:var(--f-display);font-style:italic;font-weight:400;colo
       </div>
       <div class="mail" aria-label="Anteprima email di conferma">
         <div class="mh">
-          <div><b>Da</b> [NOME NEGOZIO] &lt;ordini@[tuodominio].it&gt;</div>
+          <div><b>Da</b> Dario's &lt;ordini@[tuodominio].it&gt;</div>
           <div><b>A</b> <span id="mTo"></span></div>
           <div><b>Oggetto</b> <span id="mSubj"></span></div>
         </div>
         <div class="mb">
-          <div class="mlogo"><span style="background:#fff;display:grid;place-items:center;width:34px;height:34px"><svg width="28" height="22" aria-hidden="true"><use href="#pedal"/></svg></span><span>[NOME NEGOZIO]</span></div>
+          <div class="mlogo"><span style="background:#fff;display:grid;place-items:center;width:34px;height:34px"><svg width="28" height="22" aria-hidden="true"><use href="#pedal"/></svg></span><span>DARIO'S</span></div>
           <p id="mHello"></p>
           <p>Abbiamo ricevuto il tuo ordine. Ecco la bici che hai disegnato:</p>
           <img id="mImg" alt="Anteprima della bici configurata">
           <table id="mTable"></table>
           <p>Ti scriveremo appena la bici è montata e pronta per il ritiro o la spedizione.</p>
-          <p class="small">Pagamento simulato: nessun importo è stato addebitato. [NOME NEGOZIO] · [INDIRIZZO] · [TELEFONO]</p>
+          <p class="small">Pagamento simulato: nessun importo è stato addebitato. Dario's · Viale Tommaso Tittoni, 04017 San Felice Circeo (LT) · [TELEFONO]</p>
         </div>
       </div>
     </div>
@@ -383,7 +400,21 @@ footer.bot b{font-family:var(--f-display);font-style:italic;font-weight:400;colo
 </section>
 </main>
 
-<footer class="bot"><div class="wrap"><b>[NOME NEGOZIO]</b><span>Negozio · Officina · Configuratore</span><span>[INDIRIZZO] · [TELEFONO]</span></div></footer>
+<footer class="bot">
+  <div class="wrap fgrid">
+    <div class="fcol fbrand">
+      <b class="fname">DARIO'S</b>
+      <span>Bike lab · vendita, officina e noleggio</span>
+      <span>Viale Tommaso Tittoni<br>04017 San Felice Circeo (LT)</span>
+      <span>[TELEFONO] · [EMAIL]</span>
+    </div>
+    <nav class="fcol" aria-label="Negozio"><h4>Negozio</h4><a href="#chi-siamo">Chi siamo</a><a href="#dove-siamo">Dove siamo</a><a href="#orari">Orari di apertura</a><a href="#lavora-con-noi">Lavora con noi</a></nav>
+    <nav class="fcol" aria-label="Servizi"><h4>Servizi</h4><a href="#officina">Officina</a><a href="#noleggio">Noleggio bici</a><a href="#escursioni">Escursioni guidate</a><a href="#bike-fitting">Bike fitting</a></nav>
+    <nav class="fcol" aria-label="Assistenza"><h4>Assistenza</h4><a href="#contatti">Contatti</a><a href="#spedizioni-resi">Spedizioni e resi</a><a href="#garanzia">Garanzia</a><a href="#faq">Domande frequenti</a></nav>
+    <nav class="fcol" aria-label="Informazioni legali"><h4>Legale</h4><a href="#privacy">Privacy</a><a href="#cookie">Cookie</a><a href="#termini">Termini e condizioni</a><a href="#note-legali">Note legali</a></nav>
+  </div>
+  <div class="wrap fbottom"><span>© Dario's · P. IVA [PARTITA IVA]</span><span>Prezzi indicativi, IVA inclusa</span></div>
+</footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
@@ -404,9 +435,9 @@ const CFG = {
     {id:'legno',name:'Legno',hex:'#8C5C35',price:39},{id:'sabbia',name:'Sabbia',hex:'#D9B48A',price:39}
   ],
   defaults: {
-    corsa:  { opt:{frame:'alu',bar:'drop', pedals:'clip',wheels:'low',   saddle:'sport'},   col:{frame:'legno', bar:'nero',pedals:'nero',wheels:'nero',saddle:'nero'} },
-    gravel: { opt:{frame:'alu',bar:'drop', pedals:'flat',wheels:'gravel',saddle:'sport'},   col:{frame:'bosco', bar:'nero',pedals:'nero',wheels:'nero',saddle:'sabbia'} },
-    citta:  { opt:{frame:'alu',bar:'riser',pedals:'flat',wheels:'low',   saddle:'comfort'}, col:{frame:'bianco',bar:'nero',pedals:'nero',wheels:'nero',saddle:'legno'} }
+    corsa:  { opt:{frame:'base-alluminio',bar:'base-curvo', pedals:'base-ad-aggancio',wheels:'base-cerchio-basso',saddle:'base-sport'},   col:{frame:'legno', bar:'nero',pedals:'nero',wheels:'nero',saddle:'nero'} },
+    gravel: { opt:{frame:'base-alluminio',bar:'base-curvo', pedals:'base-flat',wheels:'base-tassellate',saddle:'base-sport'},   col:{frame:'bosco', bar:'nero',pedals:'nero',wheels:'nero',saddle:'sabbia'} },
+    citta:  { opt:{frame:'base-alluminio',bar:'base-rialzato',pedals:'base-flat',wheels:'base-cerchio-basso',saddle:'base-comfort'}, col:{frame:'bianco',bar:'nero',pedals:'nero',wheels:'nero',saddle:'legno'} }
   }
 };
 const eur = n => new Intl.NumberFormat('it-IT',{style:'currency',currency:'EUR',maximumFractionDigits:0}).format(n);
@@ -428,14 +459,19 @@ const totalPrice = () => lines().reduce((s,l)=>s+l.price,0);
 function defaultTotal(t){ const d=CFG.defaults[t]; return CFG.types[t].base + CFG.parts.reduce((s,p)=>s+optOf(p.key,d.opt[p.key]).price+colorById(d.col[p.key]).price,0); }
 
 /* ---------- UI ---------- */
-const views = ['home','config','checkout','done'];
+const views = ['home','config','checkout','done','cantiere'];
 function go(v){
   views.forEach(x=>document.getElementById('view-'+x).hidden = x!==v);
+  if(v!=='cantiere' && PAGES[location.hash.slice(1)]){ try{ history.replaceState(null,'',location.pathname+location.search); }catch(e){} }
   window.scrollTo({top:0,behavior:'instant'});
   if(v==='config'){ onResize(); if(!started) updatePrice(); }
   if(v==='checkout') renderSummary();
 }
 document.addEventListener('click', e=>{ const b=e.target.closest('[data-go]'); if(b){ e.preventDefault(); go(b.dataset.go); } });
+/* Link del footer: aprono una pagina "in costruzione" */
+const PAGES = {'chi-siamo':'Chi siamo','dove-siamo':'Dove siamo','orari':'Orari di apertura','lavora-con-noi':'Lavora con noi','officina':'Officina','noleggio':'Noleggio bici','escursioni':'Escursioni guidate','bike-fitting':'Bike fitting','contatti':'Contatti','spedizioni-resi':'Spedizioni e resi','garanzia':'Garanzia','faq':'Domande frequenti','privacy':'Privacy','cookie':'Cookie','termini':'Termini e condizioni','note-legali':'Note legali'};
+function route(){ const k=location.hash.slice(1); if(PAGES[k]){ document.getElementById('cantiereTitle').textContent=PAGES[k].toUpperCase(); go('cantiere'); } }
+window.addEventListener('hashchange', route);
 
 function bikeIcon(fg){ return `<svg viewBox="0 0 420 250" style="width:100%;height:130px" aria-hidden="true" fill="none" stroke="${fg}" stroke-linecap="round" stroke-linejoin="round"><circle cx="90" cy="170" r="70" stroke-width="9"/><circle cx="330" cy="170" r="70" stroke-width="9"/><path d="M90 170 L200 170 L170 70 Z M170 70 L300 75 L200 170 M300 75 L330 170" stroke-width="11"/><path d="M300 75 L308 52 L338 56" stroke-width="8"/><path d="M150 60 L192 60" stroke-width="11"/></svg>`; }
 const tc = document.getElementById('typeCards');
@@ -454,6 +490,9 @@ Object.entries(CFG.types).forEach(([k,t])=>{
 });
 
 let openPart = 'frame';
+// colori disponibili per il modello (campo "colori" di info.yml); se manca, tutti
+const availColors = o => { const l = o && o.colori; return (l && l.length) ? CFG.colors.filter(c => l.includes(c.name)) : CFG.colors; };
+function fixColor(key){ const av = availColors(optOf(key, state.opt[key])); if(!av.some(c=>c.id===state.col[key])) state.col[key] = av[0].id; }
 function renderPanel(){
   seg.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed', b.dataset.type===state.type));
   document.getElementById('vTitle').textContent = CFG.types[state.type].name+' · Anteprima 3D';
@@ -466,12 +505,12 @@ function renderPanel(){
     const ob=document.createElement('div'); ob.className='optgrid'; ob.setAttribute('role','group'); ob.setAttribute('aria-label',p.label+': marca e modello');
     p.options.forEach(op=>{
       const b=document.createElement('button'); b.className='optc'; b.setAttribute('aria-pressed', op.id===state.opt[p.key]);
-      b.innerHTML = `<b>${op.brand ? op.brand.toUpperCase() : 'BASE'}</b><span>${op.model}</span><small>${op.price? '+'+eur(op.price):'incluso'}</small>`;
-      b.addEventListener('click',()=>{ state.opt[p.key]=op.id; const sc=ob.scrollTop; renderPanel(); rebuild(); updatePrice(); const ng=document.querySelector('details[open] .optgrid'); if(ng) ng.scrollTop=sc; });
+      b.innerHTML = (op.foto && op.foto.length ? `<img src="models/${op.foto[0]}" alt="" loading="lazy">` : '') + `<b>${op.brand ? op.brand.toUpperCase() : 'BASE'}</b><span>${op.model}</span><small>${op.price? '+'+eur(op.price):'incluso'}</small>`;
+      b.addEventListener('click',()=>{ state.opt[p.key]=op.id; fixColor(p.key); const sc=ob.scrollTop; renderPanel(); rebuild(); updatePrice(); const ng=document.querySelector('details[open] .optgrid'); if(ng) ng.scrollTop=sc; });
       ob.appendChild(b);
     });
     const sw=document.createElement('div'); sw.className='sw'; sw.setAttribute('role','group'); sw.setAttribute('aria-label',p.label+': colore');
-    CFG.colors.forEach(cl=>{
+    availColors(o).forEach(cl=>{
       const b=document.createElement('button'); b.style.background=cl.hex; if(cl.price) b.classList.add('prem');
       b.setAttribute('aria-label', cl.name+(cl.price?' (+'+eur(cl.price)+')':'')); b.title=b.getAttribute('aria-label');
       b.setAttribute('aria-pressed', cl.id===state.col[p.key]);
@@ -565,7 +604,7 @@ document.getElementById('again').addEventListener('click',()=>{ form.reset(); fo
 
 /* ---------- 3D ---------- */
 const stage = document.getElementById('stage');
-let renderer, scene, camera, controls, bike, turn, wheels=[], cranks=[], spinning=true;
+let renderer, scene, camera, controls, bike, turn, wheels=[], cranks=[], spinning=true, clockHands={};
 const has3D = typeof THREE !== 'undefined';
 const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const TARGET = [0, .62, 0];
@@ -607,6 +646,8 @@ function init3D(){
       wheels.forEach(w=>w.rotation.z -= 0.03);        // ruote
       cranks.forEach(c=>{ c.crank.rotation.z -= 0.012; c.pedals.forEach(p=>p.rotation.z = -c.crank.rotation.z); }); // pedivelle; pedali restano in piano
     }
+    if(clockHands.second){ const d=new Date(), sec=d.getSeconds()+d.getMilliseconds()/1000, min=d.getMinutes()+sec/60, hr=(d.getHours()%12)+min/60, T=Math.PI*2;
+      clockHands.second.rotation.z=-sec/60*T; clockHands.minute.rotation.z=-min/60*T; clockHands.hour.rotation.z=-hr/12*T; }   // orologio all'ora reale
     if(controls) controls.update(); renderer.render(scene,camera); };
   tick();
 }
@@ -697,11 +738,11 @@ function recolor(){
 
 /* Negozio: ambiente, lampade e bici esposte */
 const DISPLAY = [
-  { type:'gravel', opt:{frame:'canyon',bar:'ritchey',pedals:'crank',wheels:'gravel',saddle:'ergon'}, col:{frame:'bosco',bar:'nero',pedals:'nero',wheels:'nero',saddle:'nero'} },
-  { type:'corsa',  opt:{frame:'colnago',bar:'deda',pedals:'look',wheels:'campagnolo',saddle:'selleitalia'}, col:{frame:'rosso',bar:'nero',pedals:'nero',wheels:'nero',saddle:'nero'} },
-  { type:'citta',  opt:{frame:'alu',bar:'riser',pedals:'flat',wheels:'low',saddle:'brooks'}, col:{frame:'bianco',bar:'nero',pedals:'nero',wheels:'grigio',saddle:'legno'} },
-  { type:'corsa',  opt:{frame:'cervelo',bar:'enve',pedals:'shimano',wheels:'zipp',saddle:'fizik'}, col:{frame:'blu',bar:'nero',pedals:'nero',wheels:'nero',saddle:'nero'} },
-  { type:'gravel', opt:{frame:'alu',bar:'easton',pedals:'ht',wheels:'gravel',saddle:'wtb'}, col:{frame:'sabbia',bar:'nero',pedals:'nero',wheels:'nero',saddle:'nero'} }
+  { type:'gravel', opt:{frame:'canyon-ultimate-cfr',bar:'ritchey-wcs-venturemax',pedals:'crankbrothers-candy-7',wheels:'base-tassellate',saddle:'ergon-sr-pro'}, col:{frame:'bosco',bar:'nero',pedals:'nero',wheels:'nero',saddle:'nero'} },
+  { type:'corsa',  opt:{frame:'colnago-v4rs',bar:'deda-alanera-dcr',pedals:'look-keo-blade-carbon',wheels:'campagnolo-bora-ultra-wto-45',saddle:'selle-italia-slr-boost-superflow'}, col:{frame:'rosso',bar:'nero',pedals:'nero',wheels:'nero',saddle:'nero'} },
+  { type:'citta',  opt:{frame:'base-alluminio',bar:'base-rialzato',pedals:'base-flat',wheels:'base-cerchio-basso',saddle:'brooks-b17'}, col:{frame:'bianco',bar:'nero',pedals:'nero',wheels:'grigio',saddle:'legno'} },
+  { type:'corsa',  opt:{frame:'cervelo-r5',bar:'enve-ses-ar-road-bar',pedals:'shimano-dura-ace-pd-r9100',wheels:'zipp-404-firecrest',saddle:'fizik-antares-versus-evo'}, col:{frame:'blu',bar:'nero',pedals:'nero',wheels:'nero',saddle:'nero'} },
+  { type:'gravel', opt:{frame:'base-alluminio',bar:'easton-ec70-ax',pedals:'ht-components-x2',wheels:'base-tassellate',saddle:'wtb-volt'}, col:{frame:'sabbia',bar:'nero',pedals:'nero',wheels:'nero',saddle:'nero'} }
 ];
 async function loadShop(){
   if(!loader || !CFG.shop) return;
@@ -710,7 +751,8 @@ async function loadShop(){
     shop.traverse(n=>{ if(n.isMesh){ n.receiveShadow = true; } });
     scene.add(shop); shop.updateMatrixWorld(true);
     shop.traverse(n=>{
-      if(/^ATTACH_light_/.test(n.name)){ const l=new THREE.PointLight(0xffd9a0, .9, 5, 2); n.getWorldPosition(l.position); scene.add(l); }
+      if(/^ATTACH_light_/.test(n.name)){ const k=+n.name.split('_').pop(); const l=new THREE.PointLight(k<=3?0xffd39a:0xfff0dc, k<=3?1.0:.55, k<=3?5:4.5, 2); n.getWorldPosition(l.position); scene.add(l); }
+      if(/^CLOCK_/.test(n.name)) clockHands[n.name.slice(6)] = n;
     });
     for(let i=0;i<DISPLAY.length;i++){
       const a = shop.getObjectByName('ATTACH_display_'+(i+1)); if(!a) continue;
@@ -740,5 +782,5 @@ async function boot(){
   renderTypeCards(); renderPanel(); await rebuild(); document.getElementById('payAmt').textContent = eur(totalPrice());
   loadShop();
 }
-boot();
+boot(); route();
 </script>

@@ -1,134 +1,151 @@
-# Modelli 3D del configuratore
+# Modelli 3D, foto e schede dei componenti
 
-Ogni componente è un file **glTF binario (.glb)** nella sua cartella. Per aggiornare un modello basta sostituire il file **con lo stesso nome**: il sito lo carica da solo. Nomi, prezzi e percorsi dei file sono in `catalogo.json`.
+## Struttura
 
-## Regole per il grafico
+Ogni modello ha una cartella sua:
 
-- **Formato:** .glb (glTF 2.0 binario), con le texture incluse nel file. Da Blender: File › Export › glTF 2.0, formato *glTF Binary*, con *+Y Up* attivo.
-- **Unità e assi:** metri. Y verso l'alto, X in avanti (senso di marcia), Z verso il lato destro della bici.
-- **Colore scelto dal cliente:** il materiale che deve cambiare colore si chiama esattamente `COLOR`. Gli altri materiali (gomma, metallo, loghi) restano come sono.
-- **Punti di incastro:** oggetti vuoti (Empty) con il nome esatto indicato sotto. Conta la loro posizione (e la rotazione per `ATTACH_display_*`).
-- **Peso:** meglio sotto 1 MB per file, massimo 5 MB.
+```
+models/<componente>/<modello>/
+  info.yml            scheda: marca, modello, prezzo, colori disponibili
+  foto/               foto con sfondo rimosso (PNG trasparenti), usate dal sito
+  foto/originali/     foto originali (2 per modello), da cui si toglie lo sfondo
+  3d/modello.glb      modello 3D  (i telai hanno corsa.glb, gravel.glb, citta.glb)
+```
 
-## Origine e punti di incastro
+Componenti: `telai`, `manubri`, `pedali`, `ruote`, `sellini`. In più ci sono `gomme/<tipo>/3d/modello.glb` e `ambiente/negozio/3d/modello.glb`.
 
-| Cartella | Origine del modello (0,0,0) | Punti e nodi richiesti |
+### info.yml
+
+```yaml
+marca: "Pinarello"        # "Base" per i componenti base del negozio
+modello: "Dogma F"
+prezzo: 6500              # euro, IVA inclusa
+colori:                   # colori offerti per questo modello (nomi della tavolozza del sito)
+  - Nero
+  - Bianco
+  - Grigio
+  - Rosso
+  - Blu
+  - Verde bosco
+  - Legno
+  - Sabbia
+# gomma: gravel           # facoltativo, solo per le ruote: monta la gomma tassellata
+```
+
+Dopo ogni modifica a un `info.yml` o alle foto: `python3 tools/genera-catalogo.py` (aggiorna `catalogo.json`, che è quello che il sito legge).
+
+### Foto
+
+1. Metti 2 foto del prodotto reale in `foto/originali/` (jpg, png o webp), chiamate `foto-1` e `foto-2`.
+2. Esegui `python3 tools/rimuovi-sfondo.py`: toglie lo sfondo, ritaglia e salva `foto/foto-1.png` e `foto/foto-2.png`, poi rigenera il catalogo.
+3. Il sito mostra la prima foto nella scheda di scelta del modello.
+
+Requisiti: `pip install "rembg[cpu]" pillow pyyaml` (al primo avvio scarica il modello di IA, circa 180 MB).
+
+## Regole per il grafico (file .glb)
+
+- **Formato:** glTF 2.0 binario. Da Blender: File › Export › glTF 2.0, *glTF Binary*, con *+Y Up*.
+- **Unità e assi:** metri. Y in alto, X in avanti (senso di marcia), Z verso il lato destro.
+- **Colore scelto dal cliente:** il materiale ricolorabile si chiama esattamente `COLOR`.
+- **Punti di incastro:** oggetti vuoti (Empty) con i nomi esatti qui sotto.
+- **Peso:** meglio sotto 1 MB per file.
+
+| Cartella | Origine (0,0,0) | Punti e nodi richiesti |
 |---|---|---|
-| `telai/<tipo>/` | A terra, sotto il centro della bici, come nei file attuali. Il telaio comprende forcella, reggisella, catena e pignoni. | `ATTACH_wheel_rear`, `ATTACH_wheel_front` (centro dei mozzi), `ATTACH_saddle` (morsetto in cima al reggisella), `ATTACH_stem` (cima del cannotto). Un gruppo **`CRANKSET`** con l'origine sul movimento centrale, che contiene corona e pedivelle e, al suo interno, `ATTACH_pedal_R` e `ATTACH_pedal_L` (foro filettato delle pedivelle). Il sito fa girare `CRANKSET` attorno all'asse Z. |
-| `manubri/` | Morsetto dell'attacco sul cannotto. Comprende attacco, piega e leve. | — |
-| `pedali/` | Foro filettato della pedivella. Si modella solo il pedale **destro** (verso +Z): il sinistro è specchiato in automatico. Il sito lo tiene in piano mentre la pedivella gira. | `ATTACH_cleat` (facoltativo) |
-| `ruote/` | Centro del mozzo, asse di rotazione Z. Cerchio, raggi, mozzo e disco, **senza gomma**. | — |
-| `gomme/` | Centro della ruota. Raggio esterno circa 0,34 m (700c). | — |
-| `sellini/` | Centro del morsetto dei binari, naso verso +X. | — |
-| `ambiente/` | Centro della pedana a terra. Stanza di circa 9 × 7 m, alta 3,2 m. | `ATTACH_turntable` (piano della pedana), `ATTACH_light_1…n` (lampade: il sito ci mette una luce calda), `ATTACH_display_1…5` (bici esposte: posizione e rotazione) |
+| `telai/<modello>/3d/` | A terra, sotto il centro della bici | `ATTACH_wheel_rear`, `ATTACH_wheel_front` (mozzi), `ATTACH_saddle` (cima reggisella), `ATTACH_stem` (cima cannotto). Gruppo **`CRANKSET`** con origine sul movimento centrale (corona e pedivelle) che contiene `ATTACH_pedal_R` e `ATTACH_pedal_L`: il sito lo fa girare sull'asse Z. |
+| `manubri/<modello>/3d/` | Morsetto dell'attacco sul cannotto (attacco + piega + leve) | — |
+| `pedali/<modello>/3d/` | Foro filettato della pedivella. Solo il pedale **destro** (verso +Z): il sinistro è specchiato e resta in piano mentre si pedala. | `ATTACH_cleat` (facoltativo) |
+| `ruote/<modello>/3d/` | Centro del mozzo, asse Z. Senza gomma. | — |
+| `gomme/<tipo>/3d/` | Centro ruota, raggio esterno circa 0,34 m | — |
+| `sellini/<modello>/3d/` | Centro del morsetto dei binari, naso verso +X | — |
+| `ambiente/negozio/3d/` | Centro della pedana a terra | `ATTACH_turntable`, `ATTACH_light_1…n` (luci: 1–3 lampade calde, le altre faretti), `ATTACH_display_1…5` (bici esposte, conta anche la rotazione), `CLOCK_hour`, `CLOCK_minute`, `CLOCK_second` (lancette dell'orologio, ruotano su Z all'ora reale) |
 
-Tipi di telaio: `corsa`, `gravel`, `citta`. Ogni telaio ha un file per ciascun tipo.
-
-## Aggiungere un modello nuovo
-
-1. Metti il file .glb nella cartella giusta.
-2. Aggiungi una voce nella lista `options` del componente in `catalogo.json`, con `id`, `brand`, `model`, `name`, `price` e `file`.
-
-## Elenco dei file
+## Elenco dei modelli
 
 ### Telaio — `telai/`
 
-| Marca e modello | File | Prezzo indicativo |
+| Marca e modello | Cartella | Prezzo indicativo |
 |---|---|---|
-| Alluminio (base) | `telai/{corsa,gravel,citta}/base-alluminio.glb` | 0 € |
-| Carbonio (base) | `telai/{corsa,gravel,citta}/base-carbonio.glb` | 900 € |
-| Pinarello Dogma F | `telai/{corsa,gravel,citta}/pinarello-dogma-f.glb` | 6500 € |
-| Colnago V4Rs | `telai/{corsa,gravel,citta}/colnago-v4rs.glb` | 5900 € |
-| Specialized S-Works Tarmac SL8 | `telai/{corsa,gravel,citta}/specialized-s-works-tarmac-sl8.glb` | 5500 € |
-| Trek Madone SLR Gen 8 | `telai/{corsa,gravel,citta}/trek-madone-slr-gen-8.glb` | 5200 € |
-| Cervélo R5 | `telai/{corsa,gravel,citta}/cervelo-r5.glb` | 5500 € |
-| Canyon Ultimate CFR | `telai/{corsa,gravel,citta}/canyon-ultimate-cfr.glb` | 3800 € |
-| Bianchi Specialissima RC | `telai/{corsa,gravel,citta}/bianchi-specialissima-rc.glb` | 5200 € |
-| Cannondale SuperSix EVO LAB71 | `telai/{corsa,gravel,citta}/cannondale-supersix-evo-lab71.glb` | 5000 € |
-| Giant TCR Advanced SL | `telai/{corsa,gravel,citta}/giant-tcr-advanced-sl.glb` | 3300 € |
-| Scott Addict RC Ultimate | `telai/{corsa,gravel,citta}/scott-addict-rc-ultimate.glb` | 4800 € |
+| Alluminio (base) | `telai/base-alluminio/` | 0 € |
+| Carbonio (base) | `telai/base-carbonio/` | 900 € |
+| Bianchi Specialissima RC | `telai/bianchi-specialissima-rc/` | 5200 € |
+| Cannondale SuperSix EVO LAB71 | `telai/cannondale-supersix-evo-lab71/` | 5000 € |
+| Canyon Ultimate CFR | `telai/canyon-ultimate-cfr/` | 3800 € |
+| Cervélo R5 | `telai/cervelo-r5/` | 5500 € |
+| Colnago V4Rs | `telai/colnago-v4rs/` | 5900 € |
+| Giant TCR Advanced SL | `telai/giant-tcr-advanced-sl/` | 3300 € |
+| Pinarello Dogma F | `telai/pinarello-dogma-f/` | 6500 € |
+| Scott Addict RC Ultimate | `telai/scott-addict-rc-ultimate/` | 4800 € |
+| Specialized S-Works Tarmac SL8 | `telai/specialized-s-works-tarmac-sl8/` | 5500 € |
+| Trek Madone SLR Gen 8 | `telai/trek-madone-slr-gen-8/` | 5200 € |
 
 ### Manubrio — `manubri/`
 
-| Marca e modello | File | Prezzo indicativo |
+| Marca e modello | Cartella | Prezzo indicativo |
 |---|---|---|
-| Curvo (base) | `manubri/base-curvo.glb` | 120 € |
-| Piatto (base) | `manubri/base-piatto.glb` | 60 € |
-| Rialzato (base) | `manubri/base-rialzato.glb` | 70 € |
-| ENVE SES AR Road Bar | `manubri/enve-ses-ar-road-bar.glb` | 380 € |
-| Zipp Service Course SL-70 Aero | `manubri/zipp-service-course-sl-70-aero.glb` | 330 € |
-| Deda Alanera DCR | `manubri/deda-alanera-dcr.glb` | 650 € |
-| Vision Metron 5D ACR | `manubri/vision-metron-5d-acr.glb` | 600 € |
-| PRO Vibe Carbon | `manubri/pro-vibe-carbon.glb` | 290 € |
-| 3T Superergo Team | `manubri/3t-superergo-team.glb` | 280 € |
-| FSA K-Force Compact | `manubri/fsa-k-force-compact.glb` | 300 € |
-| Ritchey WCS VentureMax | `manubri/ritchey-wcs-venturemax.glb` | 120 € |
-| Easton EC70 AX | `manubri/easton-ec70-ax.glb` | 170 € |
-| Renthal FatBar Carbon 35 | `manubri/renthal-fatbar-carbon-35.glb` | 170 € |
+| Curvo (base) | `manubri/base-curvo/` | 120 € |
+| Piatto (base) | `manubri/base-piatto/` | 60 € |
+| Rialzato (base) | `manubri/base-rialzato/` | 70 € |
+| 3T Superergo Team | `manubri/3t-superergo-team/` | 280 € |
+| Deda Alanera DCR | `manubri/deda-alanera-dcr/` | 650 € |
+| Easton EC70 AX | `manubri/easton-ec70-ax/` | 170 € |
+| ENVE SES AR Road Bar | `manubri/enve-ses-ar-road-bar/` | 380 € |
+| FSA K-Force Compact | `manubri/fsa-k-force-compact/` | 300 € |
+| PRO Vibe Carbon | `manubri/pro-vibe-carbon/` | 290 € |
+| Renthal FatBar Carbon 35 | `manubri/renthal-fatbar-carbon-35/` | 170 € |
+| Ritchey WCS VentureMax | `manubri/ritchey-wcs-venturemax/` | 120 € |
+| Vision Metron 5D ACR | `manubri/vision-metron-5d-acr/` | 600 € |
+| Zipp Service Course SL-70 Aero | `manubri/zipp-service-course-sl-70-aero/` | 330 € |
 
 ### Pedali — `pedali/`
 
-| Marca e modello | File | Prezzo indicativo |
+| Marca e modello | Cartella | Prezzo indicativo |
 |---|---|---|
-| Flat (base) | `pedali/base-flat.glb` | 40 € |
-| Ad aggancio (base) | `pedali/base-ad-aggancio.glb` | 90 € |
-| Shimano Dura-Ace PD-R9100 | `pedali/shimano-dura-ace-pd-r9100.glb` | 230 € |
-| Look Kéo Blade Carbon | `pedali/look-keo-blade-carbon.glb` | 150 € |
-| Time Xpro 12 | `pedali/time-xpro-12.glb` | 250 € |
-| Wahoo Speedplay Zero | `pedali/wahoo-speedplay-zero.glb` | 200 € |
-| Favero Assioma Duo (misuratore di potenza) | `pedali/favero-assioma-duo.glb` | 700 € |
-| Garmin Rally RS200 (misuratore di potenza) | `pedali/garmin-rally-rs200.glb` | 1050 € |
-| Crankbrothers Candy 7 | `pedali/crankbrothers-candy-7.glb` | 170 € |
-| HT Components X2 | `pedali/ht-components-x2.glb` | 130 € |
-| DMR Vault | `pedali/dmr-vault.glb` | 150 € |
-| Race Face Chester | `pedali/race-face-chester.glb` | 60 € |
+| Ad aggancio (base) | `pedali/base-ad-aggancio/` | 90 € |
+| Flat (base) | `pedali/base-flat/` | 40 € |
+| Crankbrothers Candy 7 | `pedali/crankbrothers-candy-7/` | 170 € |
+| DMR Vault | `pedali/dmr-vault/` | 150 € |
+| Favero Assioma Duo (misuratore di potenza) | `pedali/favero-assioma-duo/` | 700 € |
+| Garmin Rally RS200 (misuratore di potenza) | `pedali/garmin-rally-rs200/` | 1050 € |
+| HT Components X2 | `pedali/ht-components-x2/` | 130 € |
+| Look Kéo Blade Carbon | `pedali/look-keo-blade-carbon/` | 150 € |
+| Race Face Chester | `pedali/race-face-chester/` | 60 € |
+| Shimano Dura-Ace PD-R9100 | `pedali/shimano-dura-ace-pd-r9100/` | 230 € |
+| Time Xpro 12 | `pedali/time-xpro-12/` | 250 € |
+| Wahoo Speedplay Zero | `pedali/wahoo-speedplay-zero/` | 200 € |
 
 ### Ruote — `ruote/`
 
-| Marca e modello | File | Prezzo indicativo |
+| Marca e modello | Cartella | Prezzo indicativo |
 |---|---|---|
-| Cerchio basso (base) | `ruote/base-cerchio-basso.glb` | 350 € |
-| Alto profilo (base) | `ruote/base-alto-profilo.glb` | 750 € |
-| Tassellate (base) | `ruote/base-tassellate.glb` | 420 € |
-| Zipp 404 Firecrest | `ruote/zipp-404-firecrest.glb` | 2000 € |
-| ENVE SES 4.5 | `ruote/enve-ses-4-5.glb` | 2900 € |
-| Campagnolo Bora Ultra WTO 45 | `ruote/campagnolo-bora-ultra-wto-45.glb` | 2900 € |
-| DT Swiss ARC 1100 Dicut 50 | `ruote/dt-swiss-arc-1100-dicut-50.glb` | 2600 € |
-| Roval Rapide CLX II | `ruote/roval-rapide-clx-ii.glb` | 2700 € |
-| Mavic Cosmic SLR 45 | `ruote/mavic-cosmic-slr-45.glb` | 1800 € |
-| Fulcrum Racing Zero | `ruote/fulcrum-racing-zero.glb` | 1100 € |
-| Shimano Dura-Ace C50 | `ruote/shimano-dura-ace-c50.glb` | 2400 € |
-| Hunt 44 Aerodynamicist | `ruote/hunt-44-aerodynamicist.glb` | 1100 € |
-| Bontrager Aeolus RSL 51 | `ruote/bontrager-aeolus-rsl-51.glb` | 2400 € |
+| Alto profilo (base) | `ruote/base-alto-profilo/` | 750 € |
+| Cerchio basso (base) | `ruote/base-cerchio-basso/` | 350 € |
+| Tassellate (base) | `ruote/base-tassellate/` | 420 € |
+| Bontrager Aeolus RSL 51 | `ruote/bontrager-aeolus-rsl-51/` | 2400 € |
+| Campagnolo Bora Ultra WTO 45 | `ruote/campagnolo-bora-ultra-wto-45/` | 2900 € |
+| DT Swiss ARC 1100 Dicut 50 | `ruote/dt-swiss-arc-1100-dicut-50/` | 2600 € |
+| ENVE SES 4.5 | `ruote/enve-ses-4-5/` | 2900 € |
+| Fulcrum Racing Zero | `ruote/fulcrum-racing-zero/` | 1100 € |
+| Hunt 44 Aerodynamicist | `ruote/hunt-44-aerodynamicist/` | 1100 € |
+| Mavic Cosmic SLR 45 | `ruote/mavic-cosmic-slr-45/` | 1800 € |
+| Roval Rapide CLX II | `ruote/roval-rapide-clx-ii/` | 2700 € |
+| Shimano Dura-Ace C50 | `ruote/shimano-dura-ace-c50/` | 2400 € |
+| Zipp 404 Firecrest | `ruote/zipp-404-firecrest/` | 2000 € |
 
 ### Sellino — `sellini/`
 
-| Marca e modello | File | Prezzo indicativo |
+| Marca e modello | Cartella | Prezzo indicativo |
 |---|---|---|
-| Sport (base) | `sellini/base-sport.glb` | 60 € |
-| Comfort (base) | `sellini/base-comfort.glb` | 50 € |
-| Racing (base) | `sellini/base-racing.glb` | 140 € |
-| Prologo Dimension | `sellini/prologo-dimension.glb` | 179 € |
-| Fizik Antares Versus Evo | `sellini/fizik-antares-versus-evo.glb` | 220 € |
-| Selle Italia SLR Boost Superflow | `sellini/selle-italia-slr-boost-superflow.glb` | 200 € |
-| Specialized Power Pro | `sellini/specialized-power-pro.glb` | 170 € |
-| Selle San Marco Shortfit 2.0 | `sellini/selle-san-marco-shortfit-2-0.glb` | 150 € |
-| Ergon SR Pro | `sellini/ergon-sr-pro.glb` | 150 € |
-| Selle SMP Dynamic | `sellini/selle-smp-dynamic.glb` | 200 € |
-| WTB Volt | `sellini/wtb-volt.glb` | 80 € |
-| Fabric Scoop | `sellini/fabric-scoop.glb` | 80 € |
-| Brooks B17 (cuoio) | `sellini/brooks-b17.glb` | 140 € |
-
-### Gomme — `gomme/`
-
-| Tipo | File |
-|---|---|
-| strada | `gomme/strada.glb` |
-| gravel | `gomme/gravel.glb` |
-| citta | `gomme/citta.glb` |
-
-### Ambiente — `ambiente/`
-
-| Cosa | File |
-|---|---|
-| Negozio con bancone, pareti in legno e pedana | `ambiente/negozio.glb` |
+| Comfort (base) | `sellini/base-comfort/` | 50 € |
+| Racing (base) | `sellini/base-racing/` | 140 € |
+| Sport (base) | `sellini/base-sport/` | 60 € |
+| Brooks B17 (cuoio) | `sellini/brooks-b17/` | 140 € |
+| Ergon SR Pro | `sellini/ergon-sr-pro/` | 150 € |
+| Fabric Scoop | `sellini/fabric-scoop/` | 80 € |
+| Fizik Antares Versus Evo | `sellini/fizik-antares-versus-evo/` | 220 € |
+| Prologo Dimension | `sellini/prologo-dimension/` | 179 € |
+| Selle Italia SLR Boost Superflow | `sellini/selle-italia-slr-boost-superflow/` | 200 € |
+| Selle San Marco Shortfit 2.0 | `sellini/selle-san-marco-shortfit-2-0/` | 150 € |
+| Selle SMP Dynamic | `sellini/selle-smp-dynamic/` | 200 € |
+| Specialized Power Pro | `sellini/specialized-power-pro/` | 170 € |
+| WTB Volt | `sellini/wtb-volt/` | 80 € |

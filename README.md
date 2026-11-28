@@ -5,18 +5,21 @@ Sito statico (un solo `index.html`) in cui il cliente sceglie tipo di bici (cors
 ## Struttura
 
 ```
-index.html            il sito
+index.html                     il sito (Dario's, San Felice Circeo)
 models/
-  catalogo.json       componenti, prezzi indicativi e percorso del file 3D di ognuno
-  LEGGIMI.md          istruzioni per il grafico + elenco completo dei file
-  telai/{corsa,gravel,citta}/*.glb
-  manubri/*.glb
-  pedali/*.glb
-  ruote/*.glb
-  gomme/*.glb
-  sellini/*.glb
-  ambiente/negozio.glb
-tools/                generatore dei modelli attuali (procedurali, three.js)
+  catalogo.json                generato da tools/genera-catalogo.py: è ciò che il sito legge
+  LEGGIMI.md                   regole per grafico e foto + elenco dei modelli
+  <componente>/<modello>/
+    info.yml                   marca, modello, prezzo, colori disponibili
+    foto/                      foto senza sfondo (foto/originali/ = foto di partenza)
+    3d/modello.glb             modello 3D (telai: corsa.glb, gravel.glb, citta.glb)
+  gomme/<tipo>/3d/modello.glb
+  ambiente/negozio/3d/modello.glb
+tools/
+  genera-catalogo.py           ricostruisce catalogo.json dai file info.yml
+  rimuovi-sfondo.py            toglie lo sfondo dalle foto in foto/originali/
+  run.js, gen-*.js, gen.html   generatore dei modelli 3D procedurali attuali
+  foto/                        foto del negozio usate come quadri nella stanza 3D
 ```
 
 ## Avvio in locale
@@ -35,10 +38,11 @@ Il grafico consegna un `.glb` con lo stesso nome e gli stessi punti di incastro 
 
 ```
 npm install
-npm run genera-modelli
+npm run genera-modelli          # tutti i modelli + negozio
+node tools/run.js models negozio   # solo il negozio
 ```
 
-Attenzione: sovrascrive i file in `models/`, compresi quelli consegnati dal grafico.
+Attenzione: sovrascrive i `.glb` in `models/`, compresi quelli consegnati dal grafico. I file `info.yml` esistenti non vengono toccati.
 
 ## Note
 

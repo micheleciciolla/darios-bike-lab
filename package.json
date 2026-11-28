@@ -3,7 +3,7 @@
   "private": true,
   "description": "Configuratore bici 3D: sito statico + modelli glTF dei componenti",
   "scripts": {
-    "genera-modelli": "node tools/run.js models && python3 tools/leggimi.py",
+    "genera-modelli": "node tools/run.js models && python3 tools/genera-catalogo.py",
     "avvia": "python3 -m http.server 8000"
   },
   "devDependencies": { "three": "0.128.0", "playwright": "^1.40.0" }

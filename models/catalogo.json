@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "versione": 2,
   "unita": "metri",
   "assi": "Y alto, X avanti, Z lato destro",
   "parts": [
@@ -9,100 +9,232 @@
       "folder": "telai",
       "options": [
         {
-          "id": "alu",
+          "id": "base-alluminio",
           "brand": "",
-          "model": "Alluminio (base)",
+          "model": "Alluminio",
           "name": "Alluminio (base)",
           "price": 0,
-          "file": "telai/{type}/base-alluminio.glb"
+          "colori": [
+            "Nero",
+            "Bianco",
+            "Grigio",
+            "Rosso",
+            "Blu",
+            "Verde bosco",
+            "Legno",
+            "Sabbia"
+          ],
+          "file": "telai/base-alluminio/3d/{type}.glb",
+          "foto": []
         },
         {
-          "id": "carbon",
+          "id": "base-carbonio",
           "brand": "",
-          "model": "Carbonio (base)",
+          "model": "Carbonio",
           "name": "Carbonio (base)",
           "price": 900,
-          "file": "telai/{type}/base-carbonio.glb"
+          "colori": [
+            "Nero",
+            "Bianco",
+            "Grigio",
+            "Rosso",
+            "Blu",
+            "Verde bosco",
+            "Legno",
+            "Sabbia"
+          ],
+          "file": "telai/base-carbonio/3d/{type}.glb",
+          "foto": []
         },
         {
-          "id": "pinarello",
-          "brand": "Pinarello",
-          "model": "Dogma F",
-          "name": "Pinarello Dogma F",
-          "price": 6500,
-          "file": "telai/{type}/pinarello-dogma-f.glb"
-        },
-        {
-          "id": "colnago",
-          "brand": "Colnago",
-          "model": "V4Rs",
-          "name": "Colnago V4Rs",
-          "price": 5900,
-          "file": "telai/{type}/colnago-v4rs.glb"
-        },
-        {
-          "id": "specialized",
-          "brand": "Specialized",
-          "model": "S-Works Tarmac SL8",
-          "name": "Specialized S-Works Tarmac SL8",
-          "price": 5500,
-          "file": "telai/{type}/specialized-s-works-tarmac-sl8.glb"
-        },
-        {
-          "id": "trek",
-          "brand": "Trek",
-          "model": "Madone SLR Gen 8",
-          "name": "Trek Madone SLR Gen 8",
-          "price": 5200,
-          "file": "telai/{type}/trek-madone-slr-gen-8.glb"
-        },
-        {
-          "id": "cervelo",
-          "brand": "Cervélo",
-          "model": "R5",
-          "name": "Cervélo R5",
-          "price": 5500,
-          "file": "telai/{type}/cervelo-r5.glb"
-        },
-        {
-          "id": "canyon",
-          "brand": "Canyon",
-          "model": "Ultimate CFR",
-          "name": "Canyon Ultimate CFR",
-          "price": 3800,
-          "file": "telai/{type}/canyon-ultimate-cfr.glb"
-        },
-        {
-          "id": "bianchi",
+          "id": "bianchi-specialissima-rc",
           "brand": "Bianchi",
           "model": "Specialissima RC",
           "name": "Bianchi Specialissima RC",
           "price": 5200,
-          "file": "telai/{type}/bianchi-specialissima-rc.glb"
+          "colori": [
+            "Nero",
+            "Bianco",
+            "Grigio",
+            "Rosso",
+            "Blu",
+            "Verde bosco",
+            "Legno",
+            "Sabbia"
+          ],
+          "file": "telai/bianchi-specialissima-rc/3d/{type}.glb",
+          "foto": []
         },
         {
-          "id": "cannondale",
+          "id": "cannondale-supersix-evo-lab71",
           "brand": "Cannondale",
           "model": "SuperSix EVO LAB71",
           "name": "Cannondale SuperSix EVO LAB71",
           "price": 5000,
-          "file": "telai/{type}/cannondale-supersix-evo-lab71.glb"
+          "colori": [
+            "Nero",
+            "Bianco",
+            "Grigio",
+            "Rosso",
+            "Blu",
+            "Verde bosco",
+            "Legno",
+            "Sabbia"
+          ],
+          "file": "telai/cannondale-supersix-evo-lab71/3d/{type}.glb",
+          "foto": []
         },
         {
-          "id": "giant",
+          "id": "canyon-ultimate-cfr",
+          "brand": "Canyon",
+          "model": "Ultimate CFR",
+          "name": "Canyon Ultimate CFR",
+          "price": 3800,
+          "colori": [
+            "Nero",
+            "Bianco",
+            "Grigio",
+            "Rosso",
+            "Blu",
+            "Verde bosco",
+            "Legno",
+            "Sabbia"
+          ],
+          "file": "telai/canyon-ultimate-cfr/3d/{type}.glb",
+          "foto": []
+        },
+        {
+          "id": "cervelo-r5",
+          "brand": "Cervélo",
+          "model": "R5",
+          "name": "Cervélo R5",
+          "price": 5500,
+          "colori": [
+            "Nero",
+            "Bianco",
+            "Grigio",
+            "Rosso",
+            "Blu",
+            "Verde bosco",
+            "Legno",
+            "Sabbia"
+          ],
+          "file": "telai/cervelo-r5/3d/{type}.glb",
+          "foto": []
+        },
+        {
+          "id": "colnago-v4rs",
+          "brand": "Colnago",
+          "model": "V4Rs",
+          "name": "Colnago V4Rs",
+          "price": 5900,
+          "colori": [
+            "Nero",
+            "Bianco",
+            "Grigio",
+            "Rosso",
+            "Blu",
+            "Verde bosco",
+            "Legno",
+            "Sabbia"
+          ],
+          "file": "telai/colnago-v4rs/3d/{type}.glb",
+          "foto": []
+        },
+        {
+          "id": "giant-tcr-advanced-sl",
           "brand": "Giant",
           "model": "TCR Advanced SL",
           "name": "Giant TCR Advanced SL",
           "price": 3300,
-          "file": "telai/{type}/giant-tcr-advanced-sl.glb"
+          "colori": [
+            "Nero",
+            "Bianco",
+            "Grigio",
+            "Rosso",
+            "Blu",
+            "Verde bosco",
+            "Legno",
+            "Sabbia"
+          ],
+          "file": "telai/giant-tcr-advanced-sl/3d/{type}.glb",
+          "foto": []
         },
         {
-          "id": "scott",
+          "id": "pinarello-dogma-f",
+          "brand": "Pinarello",
+          "model": "Dogma F",
+          "name": "Pinarello Dogma F",
+          "price": 6500,
+          "colori": [
+            "Nero",
+            "Bianco",
+            "Grigio",
+            "Rosso",
+            "Blu",
+            "Verde bosco",
+            "Legno",
+            "Sabbia"
+          ],
+          "file": "telai/pinarello-dogma-f/3d/{type}.glb",
+          "foto": []
+        },
+        {
+          "id": "scott-addict-rc-ultimate",
           "brand": "Scott",
           "model": "Addict RC Ultimate",
           "name": "Scott Addict RC Ultimate",
           "price": 4800,
-          "file": "telai/{type}/scott-addict-rc-ultimate.glb"
+          "colori": [
+            "Nero",
+            "Bianco",
+            "Grigio",
+            "Rosso",
+            "Blu",
+            "Verde bosco",
+            "Legno",
+            "Sabbia"
+          ],
+          "file": "telai/scott-addict-rc-ultimate/3d/{type}.glb",
+          "foto": []
+        },
+        {
+          "id": "specialized-s-works-tarmac-sl8",
+          "brand": "Specialized",
+          "model": "S-Works Tarmac SL8",
+          "name": "Specialized S-Works Tarmac SL8",
+          "price": 5500,
+          "colori": [
+            "Nero",
+            "Bianco",
+            "Grigio",
+            "Rosso",
+            "Blu",
+            "Verde bosco",
+            "Legno",
+            "Sabbia"
+          ],
+          "file": "telai/specialized-s-works-tarmac-sl8/3d/{type}.glb",
+          "foto": []
+        },
+        {
+          "id": "trek-madone-slr-gen-8",
+          "brand": "Trek",
+          "model": "Madone SLR Gen 8",
+          "name": "Trek Madone SLR Gen 8",
+          "price": 5200,
+          "colori": [
+            "Nero",
+            "Bianco",
+            "Grigio",
+            "Rosso",
+            "Blu",
+            "Verde bosco",
+            "Legno",
+            "Sabbia"
+          ],
+          "file": "telai/trek-madone-slr-gen-8/3d/{type}.glb",
+          "foto": []
         }
       ]
     },
@@ -112,108 +244,251 @@
       "folder": "manubri",
       "options": [
         {
-          "id": "drop",
+          "id": "base-curvo",
           "brand": "",
-          "model": "Curvo (base)",
+          "model": "Curvo",
           "name": "Curvo (base)",
           "price": 120,
-          "file": "manubri/base-curvo.glb"
+          "colori": [
+            "Nero",
+            "Bianco",
+            "Grigio",
+            "Rosso",
+            "Blu",
+            "Verde bosco",
+            "Legno",
+            "Sabbia"
+          ],
+          "file": "manubri/base-curvo/3d/modello.glb",
+          "foto": []
         },
         {
-          "id": "flat",
+          "id": "base-piatto",
           "brand": "",
-          "model": "Piatto (base)",
+          "model": "Piatto",
           "name": "Piatto (base)",
           "price": 60,
-          "file": "manubri/base-piatto.glb"
+          "colori": [
+            "Nero",
+            "Bianco",
+            "Grigio",
+            "Rosso",
+            "Blu",
+            "Verde bosco",
+            "Legno",
+            "Sabbia"
+          ],
+          "file": "manubri/base-piatto/3d/modello.glb",
+          "foto": []
         },
         {
-          "id": "riser",
+          "id": "base-rialzato",
           "brand": "",
-          "model": "Rialzato (base)",
+          "model": "Rialzato",
           "name": "Rialzato (base)",
           "price": 70,
-          "file": "manubri/base-rialzato.glb"
+          "colori": [
+            "Nero",
+            "Bianco",
+            "Grigio",
+            "Rosso",
+            "Blu",
+            "Verde bosco",
+            "Legno",
+            "Sabbia"
+          ],
+          "file": "manubri/base-rialzato/3d/modello.glb",
+          "foto": []
         },
         {
-          "id": "enve",
-          "brand": "ENVE",
-          "model": "SES AR Road Bar",
-          "name": "ENVE SES AR Road Bar",
-          "price": 380,
-          "file": "manubri/enve-ses-ar-road-bar.glb"
-        },
-        {
-          "id": "zipp",
-          "brand": "Zipp",
-          "model": "Service Course SL-70 Aero",
-          "name": "Zipp Service Course SL-70 Aero",
-          "price": 330,
-          "file": "manubri/zipp-service-course-sl-70-aero.glb"
-        },
-        {
-          "id": "deda",
-          "brand": "Deda",
-          "model": "Alanera DCR",
-          "name": "Deda Alanera DCR",
-          "price": 650,
-          "file": "manubri/deda-alanera-dcr.glb"
-        },
-        {
-          "id": "vision",
-          "brand": "Vision",
-          "model": "Metron 5D ACR",
-          "name": "Vision Metron 5D ACR",
-          "price": 600,
-          "file": "manubri/vision-metron-5d-acr.glb"
-        },
-        {
-          "id": "pro",
-          "brand": "PRO",
-          "model": "Vibe Carbon",
-          "name": "PRO Vibe Carbon",
-          "price": 290,
-          "file": "manubri/pro-vibe-carbon.glb"
-        },
-        {
-          "id": "3t",
+          "id": "3t-superergo-team",
           "brand": "3T",
           "model": "Superergo Team",
           "name": "3T Superergo Team",
           "price": 280,
-          "file": "manubri/3t-superergo-team.glb"
+          "colori": [
+            "Nero",
+            "Bianco",
+            "Grigio",
+            "Rosso",
+            "Blu",
+            "Verde bosco",
+            "Legno",
+            "Sabbia"
+          ],
+          "file": "manubri/3t-superergo-team/3d/modello.glb",
+          "foto": []
         },
         {
-          "id": "fsa",
-          "brand": "FSA",
-          "model": "K-Force Compact",
-          "name": "FSA K-Force Compact",
-          "price": 300,
-          "file": "manubri/fsa-k-force-compact.glb"
+          "id": "deda-alanera-dcr",
+          "brand": "Deda",
+          "model": "Alanera DCR",
+          "name": "Deda Alanera DCR",
+          "price": 650,
+          "colori": [
+            "Nero",
+            "Bianco",
+            "Grigio",
+            "Rosso",
+            "Blu",
+            "Verde bosco",
+            "Legno",
+            "Sabbia"
+          ],
+          "file": "manubri/deda-alanera-dcr/3d/modello.glb",
+          "foto": []
         },
         {
-          "id": "ritchey",
-          "brand": "Ritchey",
-          "model": "WCS VentureMax",
-          "name": "Ritchey WCS VentureMax",
-          "price": 120,
-          "file": "manubri/ritchey-wcs-venturemax.glb"
-        },
-        {
-          "id": "easton",
+          "id": "easton-ec70-ax",
           "brand": "Easton",
           "model": "EC70 AX",
           "name": "Easton EC70 AX",
           "price": 170,
-          "file": "manubri/easton-ec70-ax.glb"
+          "colori": [
+            "Nero",
+            "Bianco",
+            "Grigio",
+            "Rosso",
+            "Blu",
+            "Verde bosco",
+            "Legno",
+            "Sabbia"
+          ],
+          "file": "manubri/easton-ec70-ax/3d/modello.glb",
+          "foto": []
         },
         {
-          "id": "renthal",
+          "id": "enve-ses-ar-road-bar",
+          "brand": "ENVE",
+          "model": "SES AR Road Bar",
+          "name": "ENVE SES AR Road Bar",
+          "price": 380,
+          "colori": [
+            "Nero",
+            "Bianco",
+            "Grigio",
+            "Rosso",
+            "Blu",
+            "Verde bosco",
+            "Legno",
+            "Sabbia"
+          ],
+          "file": "manubri/enve-ses-ar-road-bar/3d/modello.glb",
+          "foto": []
+        },
+        {
+          "id": "fsa-k-force-compact",
+          "brand": "FSA",
+          "model": "K-Force Compact",
+          "name": "FSA K-Force Compact",
+          "price": 300,
+          "colori": [
+            "Nero",
+            "Bianco",
+            "Grigio",
+            "Rosso",
+            "Blu",
+            "Verde bosco",
+            "Legno",
+            "Sabbia"
+          ],
+          "file": "manubri/fsa-k-force-compact/3d/modello.glb",
+          "foto": []
+        },
+        {
+          "id": "pro-vibe-carbon",
+          "brand": "PRO",
+          "model": "Vibe Carbon",
+          "name": "PRO Vibe Carbon",
+          "price": 290,
+          "colori": [
+            "Nero",
+            "Bianco",
+            "Grigio",
+            "Rosso",
+            "Blu",
+            "Verde bosco",
+            "Legno",
+            "Sabbia"
+          ],
+          "file": "manubri/pro-vibe-carbon/3d/modello.glb",
+          "foto": []
+        },
+        {
+          "id": "renthal-fatbar-carbon-35",
           "brand": "Renthal",
           "model": "FatBar Carbon 35",
           "name": "Renthal FatBar Carbon 35",
           "price": 170,
-          "file": "manubri/renthal-fatbar-carbon-35.glb"
+          "colori": [
+            "Nero",
+            "Bianco",
+            "Grigio",
+            "Rosso",
+            "Blu",
+            "Verde bosco",
+            "Legno",
+            "Sabbia"
+          ],
+          "file": "manubri/renthal-fatbar-carbon-35/3d/modello.glb",
+          "foto": []
+        },
+        {
+          "id": "ritchey-wcs-venturemax",
+          "brand": "Ritchey",
+          "model": "WCS VentureMax",
+          "name": "Ritchey WCS VentureMax",
+          "price": 120,
+          "colori": [
+            "Nero",
+            "Bianco",
+            "Grigio",
+            "Rosso",
+            "Blu",
+            "Verde bosco",
+            "Legno",
+            "Sabbia"
+          ],
+          "file": "manubri/ritchey-wcs-venturemax/3d/modello.glb",
+          "foto": []
+        },
+        {
+          "id": "vision-metron-5d-acr",
+          "brand": "Vision",
+          "model": "Metron 5D ACR",
+          "name": "Vision Metron 5D ACR",
+          "price": 600,
+          "colori": [
+            "Nero",
+            "Bianco",
+            "Grigio",
+            "Rosso",
+            "Blu",
+            "Verde bosco",
+            "Legno",
+            "Sabbia"
+          ],
+          "file": "manubri/vision-metron-5d-acr/3d/modello.glb",
+          "foto": []
+        },
+        {
+          "id": "zipp-service-course-sl-70-aero",
+          "brand": "Zipp",
+          "model": "Service Course SL-70 Aero",
+          "name": "Zipp Service Course SL-70 Aero",
+          "price": 330,
+          "colori": [
+            "Nero",
+            "Bianco",
+            "Grigio",
+            "Rosso",
+            "Blu",
+            "Verde bosco",
+            "Legno",
+            "Sabbia"
+          ],
+          "file": "manubri/zipp-service-course-sl-70-aero/3d/modello.glb",
+          "foto": []
         }
       ]
     },
@@ -223,100 +498,232 @@
       "folder": "pedali",
       "options": [
         {
-          "id": "flat",
+          "id": "base-ad-aggancio",
           "brand": "",
-          "model": "Flat (base)",
-          "name": "Flat (base)",
-          "price": 40,
-          "file": "pedali/base-flat.glb"
-        },
-        {
-          "id": "clip",
-          "brand": "",
-          "model": "Ad aggancio (base)",
+          "model": "Ad aggancio",
           "name": "Ad aggancio (base)",
           "price": 90,
-          "file": "pedali/base-ad-aggancio.glb"
+          "colori": [
+            "Nero",
+            "Bianco",
+            "Grigio",
+            "Rosso",
+            "Blu",
+            "Verde bosco",
+            "Legno",
+            "Sabbia"
+          ],
+          "file": "pedali/base-ad-aggancio/3d/modello.glb",
+          "foto": []
         },
         {
-          "id": "shimano",
-          "brand": "Shimano",
-          "model": "Dura-Ace PD-R9100",
-          "name": "Shimano Dura-Ace PD-R9100",
-          "price": 230,
-          "file": "pedali/shimano-dura-ace-pd-r9100.glb"
+          "id": "base-flat",
+          "brand": "",
+          "model": "Flat",
+          "name": "Flat (base)",
+          "price": 40,
+          "colori": [
+            "Nero",
+            "Bianco",
+            "Grigio",
+            "Rosso",
+            "Blu",
+            "Verde bosco",
+            "Legno",
+            "Sabbia"
+          ],
+          "file": "pedali/base-flat/3d/modello.glb",
+          "foto": []
         },
         {
-          "id": "look",
-          "brand": "Look",
-          "model": "Kéo Blade Carbon",
-          "name": "Look Kéo Blade Carbon",
-          "price": 150,
-          "file": "pedali/look-keo-blade-carbon.glb"
-        },
-        {
-          "id": "time",
-          "brand": "Time",
-          "model": "Xpro 12",
-          "name": "Time Xpro 12",
-          "price": 250,
-          "file": "pedali/time-xpro-12.glb"
-        },
-        {
-          "id": "speedplay",
-          "brand": "Wahoo",
-          "model": "Speedplay Zero",
-          "name": "Wahoo Speedplay Zero",
-          "price": 200,
-          "file": "pedali/wahoo-speedplay-zero.glb"
-        },
-        {
-          "id": "favero",
-          "brand": "Favero",
-          "model": "Assioma Duo (misuratore di potenza)",
-          "name": "Favero Assioma Duo (misuratore di potenza)",
-          "price": 700,
-          "file": "pedali/favero-assioma-duo.glb"
-        },
-        {
-          "id": "garmin",
-          "brand": "Garmin",
-          "model": "Rally RS200 (misuratore di potenza)",
-          "name": "Garmin Rally RS200 (misuratore di potenza)",
-          "price": 1050,
-          "file": "pedali/garmin-rally-rs200.glb"
-        },
-        {
-          "id": "crank",
+          "id": "crankbrothers-candy-7",
           "brand": "Crankbrothers",
           "model": "Candy 7",
           "name": "Crankbrothers Candy 7",
           "price": 170,
-          "file": "pedali/crankbrothers-candy-7.glb"
+          "colori": [
+            "Nero",
+            "Bianco",
+            "Grigio",
+            "Rosso",
+            "Blu",
+            "Verde bosco",
+            "Legno",
+            "Sabbia"
+          ],
+          "file": "pedali/crankbrothers-candy-7/3d/modello.glb",
+          "foto": []
         },
         {
-          "id": "ht",
-          "brand": "HT Components",
-          "model": "X2",
-          "name": "HT Components X2",
-          "price": 130,
-          "file": "pedali/ht-components-x2.glb"
-        },
-        {
-          "id": "dmr",
+          "id": "dmr-vault",
           "brand": "DMR",
           "model": "Vault",
           "name": "DMR Vault",
           "price": 150,
-          "file": "pedali/dmr-vault.glb"
+          "colori": [
+            "Nero",
+            "Bianco",
+            "Grigio",
+            "Rosso",
+            "Blu",
+            "Verde bosco",
+            "Legno",
+            "Sabbia"
+          ],
+          "file": "pedali/dmr-vault/3d/modello.glb",
+          "foto": []
         },
         {
-          "id": "raceface",
+          "id": "favero-assioma-duo",
+          "brand": "Favero",
+          "model": "Assioma Duo (misuratore di potenza)",
+          "name": "Favero Assioma Duo (misuratore di potenza)",
+          "price": 700,
+          "colori": [
+            "Nero",
+            "Bianco",
+            "Grigio",
+            "Rosso",
+            "Blu",
+            "Verde bosco",
+            "Legno",
+            "Sabbia"
+          ],
+          "file": "pedali/favero-assioma-duo/3d/modello.glb",
+          "foto": []
+        },
+        {
+          "id": "garmin-rally-rs200",
+          "brand": "Garmin",
+          "model": "Rally RS200 (misuratore di potenza)",
+          "name": "Garmin Rally RS200 (misuratore di potenza)",
+          "price": 1050,
+          "colori": [
+            "Nero",
+            "Bianco",
+            "Grigio",
+            "Rosso",
+            "Blu",
+            "Verde bosco",
+            "Legno",
+            "Sabbia"
+          ],
+          "file": "pedali/garmin-rally-rs200/3d/modello.glb",
+          "foto": []
+        },
+        {
+          "id": "ht-components-x2",
+          "brand": "HT Components",
+          "model": "X2",
+          "name": "HT Components X2",
+          "price": 130,
+          "colori": [
+            "Nero",
+            "Bianco",
+            "Grigio",
+            "Rosso",
+            "Blu",
+            "Verde bosco",
+            "Legno",
+            "Sabbia"
+          ],
+          "file": "pedali/ht-components-x2/3d/modello.glb",
+          "foto": []
+        },
+        {
+          "id": "look-keo-blade-carbon",
+          "brand": "Look",
+          "model": "Kéo Blade Carbon",
+          "name": "Look Kéo Blade Carbon",
+          "price": 150,
+          "colori": [
+            "Nero",
+            "Bianco",
+            "Grigio",
+            "Rosso",
+            "Blu",
+            "Verde bosco",
+            "Legno",
+            "Sabbia"
+          ],
+          "file": "pedali/look-keo-blade-carbon/3d/modello.glb",
+          "foto": []
+        },
+        {
+          "id": "race-face-chester",
           "brand": "Race Face",
           "model": "Chester",
           "name": "Race Face Chester",
           "price": 60,
-          "file": "pedali/race-face-chester.glb"
+          "colori": [
+            "Nero",
+            "Bianco",
+            "Grigio",
+            "Rosso",
+            "Blu",
+            "Verde bosco",
+            "Legno",
+            "Sabbia"
+          ],
+          "file": "pedali/race-face-chester/3d/modello.glb",
+          "foto": []
+        },
+        {
+          "id": "shimano-dura-ace-pd-r9100",
+          "brand": "Shimano",
+          "model": "Dura-Ace PD-R9100",
+          "name": "Shimano Dura-Ace PD-R9100",
+          "price": 230,
+          "colori": [
+            "Nero",
+            "Bianco",
+            "Grigio",
+            "Rosso",
+            "Blu",
+            "Verde bosco",
+            "Legno",
+            "Sabbia"
+          ],
+          "file": "pedali/shimano-dura-ace-pd-r9100/3d/modello.glb",
+          "foto": []
+        },
+        {
+          "id": "time-xpro-12",
+          "brand": "Time",
+          "model": "Xpro 12",
+          "name": "Time Xpro 12",
+          "price": 250,
+          "colori": [
+            "Nero",
+            "Bianco",
+            "Grigio",
+            "Rosso",
+            "Blu",
+            "Verde bosco",
+            "Legno",
+            "Sabbia"
+          ],
+          "file": "pedali/time-xpro-12/3d/modello.glb",
+          "foto": []
+        },
+        {
+          "id": "wahoo-speedplay-zero",
+          "brand": "Wahoo",
+          "model": "Speedplay Zero",
+          "name": "Wahoo Speedplay Zero",
+          "price": 200,
+          "colori": [
+            "Nero",
+            "Bianco",
+            "Grigio",
+            "Rosso",
+            "Blu",
+            "Verde bosco",
+            "Legno",
+            "Sabbia"
+          ],
+          "file": "pedali/wahoo-speedplay-zero/3d/modello.glb",
+          "foto": []
         }
       ]
     },
@@ -326,109 +733,252 @@
       "folder": "ruote",
       "options": [
         {
-          "id": "low",
+          "id": "base-alto-profilo",
           "brand": "",
-          "model": "Cerchio basso (base)",
-          "name": "Cerchio basso (base)",
-          "price": 350,
-          "file": "ruote/base-cerchio-basso.glb"
-        },
-        {
-          "id": "deep",
-          "brand": "",
-          "model": "Alto profilo (base)",
+          "model": "Alto profilo",
           "name": "Alto profilo (base)",
           "price": 750,
-          "file": "ruote/base-alto-profilo.glb"
+          "colori": [
+            "Nero",
+            "Bianco",
+            "Grigio",
+            "Rosso",
+            "Blu",
+            "Verde bosco",
+            "Legno",
+            "Sabbia"
+          ],
+          "file": "ruote/base-alto-profilo/3d/modello.glb",
+          "foto": []
         },
         {
-          "id": "gravel",
+          "id": "base-cerchio-basso",
           "brand": "",
-          "model": "Tassellate (base)",
+          "model": "Cerchio basso",
+          "name": "Cerchio basso (base)",
+          "price": 350,
+          "colori": [
+            "Nero",
+            "Bianco",
+            "Grigio",
+            "Rosso",
+            "Blu",
+            "Verde bosco",
+            "Legno",
+            "Sabbia"
+          ],
+          "file": "ruote/base-cerchio-basso/3d/modello.glb",
+          "foto": []
+        },
+        {
+          "id": "base-tassellate",
+          "brand": "",
+          "model": "Tassellate",
           "name": "Tassellate (base)",
           "price": 420,
-          "file": "ruote/base-tassellate.glb",
+          "colori": [
+            "Nero",
+            "Bianco",
+            "Grigio",
+            "Rosso",
+            "Blu",
+            "Verde bosco",
+            "Legno",
+            "Sabbia"
+          ],
+          "file": "ruote/base-tassellate/3d/modello.glb",
+          "foto": [],
           "tread": true
         },
         {
-          "id": "zipp",
-          "brand": "Zipp",
-          "model": "404 Firecrest",
-          "name": "Zipp 404 Firecrest",
-          "price": 2000,
-          "file": "ruote/zipp-404-firecrest.glb"
-        },
-        {
-          "id": "enve",
-          "brand": "ENVE",
-          "model": "SES 4.5",
-          "name": "ENVE SES 4.5",
-          "price": 2900,
-          "file": "ruote/enve-ses-4-5.glb"
-        },
-        {
-          "id": "campagnolo",
-          "brand": "Campagnolo",
-          "model": "Bora Ultra WTO 45",
-          "name": "Campagnolo Bora Ultra WTO 45",
-          "price": 2900,
-          "file": "ruote/campagnolo-bora-ultra-wto-45.glb"
-        },
-        {
-          "id": "dt",
-          "brand": "DT Swiss",
-          "model": "ARC 1100 Dicut 50",
-          "name": "DT Swiss ARC 1100 Dicut 50",
-          "price": 2600,
-          "file": "ruote/dt-swiss-arc-1100-dicut-50.glb"
-        },
-        {
-          "id": "roval",
-          "brand": "Roval",
-          "model": "Rapide CLX II",
-          "name": "Roval Rapide CLX II",
-          "price": 2700,
-          "file": "ruote/roval-rapide-clx-ii.glb"
-        },
-        {
-          "id": "mavic",
-          "brand": "Mavic",
-          "model": "Cosmic SLR 45",
-          "name": "Mavic Cosmic SLR 45",
-          "price": 1800,
-          "file": "ruote/mavic-cosmic-slr-45.glb"
-        },
-        {
-          "id": "fulcrum",
-          "brand": "Fulcrum",
-          "model": "Racing Zero",
-          "name": "Fulcrum Racing Zero",
-          "price": 1100,
-          "file": "ruote/fulcrum-racing-zero.glb"
-        },
-        {
-          "id": "shimano",
-          "brand": "Shimano",
-          "model": "Dura-Ace C50",
-          "name": "Shimano Dura-Ace C50",
-          "price": 2400,
-          "file": "ruote/shimano-dura-ace-c50.glb"
-        },
-        {
-          "id": "hunt",
-          "brand": "Hunt",
-          "model": "44 Aerodynamicist",
-          "name": "Hunt 44 Aerodynamicist",
-          "price": 1100,
-          "file": "ruote/hunt-44-aerodynamicist.glb"
-        },
-        {
-          "id": "bontrager",
+          "id": "bontrager-aeolus-rsl-51",
           "brand": "Bontrager",
           "model": "Aeolus RSL 51",
           "name": "Bontrager Aeolus RSL 51",
           "price": 2400,
-          "file": "ruote/bontrager-aeolus-rsl-51.glb"
+          "colori": [
+            "Nero",
+            "Bianco",
+            "Grigio",
+            "Rosso",
+            "Blu",
+            "Verde bosco",
+            "Legno",
+            "Sabbia"
+          ],
+          "file": "ruote/bontrager-aeolus-rsl-51/3d/modello.glb",
+          "foto": []
+        },
+        {
+          "id": "campagnolo-bora-ultra-wto-45",
+          "brand": "Campagnolo",
+          "model": "Bora Ultra WTO 45",
+          "name": "Campagnolo Bora Ultra WTO 45",
+          "price": 2900,
+          "colori": [
+            "Nero",
+            "Bianco",
+            "Grigio",
+            "Rosso",
+            "Blu",
+            "Verde bosco",
+            "Legno",
+            "Sabbia"
+          ],
+          "file": "ruote/campagnolo-bora-ultra-wto-45/3d/modello.glb",
+          "foto": []
+        },
+        {
+          "id": "dt-swiss-arc-1100-dicut-50",
+          "brand": "DT Swiss",
+          "model": "ARC 1100 Dicut 50",
+          "name": "DT Swiss ARC 1100 Dicut 50",
+          "price": 2600,
+          "colori": [
+            "Nero",
+            "Bianco",
+            "Grigio",
+            "Rosso",
+            "Blu",
+            "Verde bosco",
+            "Legno",
+            "Sabbia"
+          ],
+          "file": "ruote/dt-swiss-arc-1100-dicut-50/3d/modello.glb",
+          "foto": []
+        },
+        {
+          "id": "enve-ses-4-5",
+          "brand": "ENVE",
+          "model": "SES 4.5",
+          "name": "ENVE SES 4.5",
+          "price": 2900,
+          "colori": [
+            "Nero",
+            "Bianco",
+            "Grigio",
+            "Rosso",
+            "Blu",
+            "Verde bosco",
+            "Legno",
+            "Sabbia"
+          ],
+          "file": "ruote/enve-ses-4-5/3d/modello.glb",
+          "foto": []
+        },
+        {
+          "id": "fulcrum-racing-zero",
+          "brand": "Fulcrum",
+          "model": "Racing Zero",
+          "name": "Fulcrum Racing Zero",
+          "price": 1100,
+          "colori": [
+            "Nero",
+            "Bianco",
+            "Grigio",
+            "Rosso",
+            "Blu",
+            "Verde bosco",
+            "Legno",
+            "Sabbia"
+          ],
+          "file": "ruote/fulcrum-racing-zero/3d/modello.glb",
+          "foto": []
+        },
+        {
+          "id": "hunt-44-aerodynamicist",
+          "brand": "Hunt",
+          "model": "44 Aerodynamicist",
+          "name": "Hunt 44 Aerodynamicist",
+          "price": 1100,
+          "colori": [
+            "Nero",
+            "Bianco",
+            "Grigio",
+            "Rosso",
+            "Blu",
+            "Verde bosco",
+            "Legno",
+            "Sabbia"
+          ],
+          "file": "ruote/hunt-44-aerodynamicist/3d/modello.glb",
+          "foto": []
+        },
+        {
+          "id": "mavic-cosmic-slr-45",
+          "brand": "Mavic",
+          "model": "Cosmic SLR 45",
+          "name": "Mavic Cosmic SLR 45",
+          "price": 1800,
+          "colori": [
+            "Nero",
+            "Bianco",
+            "Grigio",
+            "Rosso",
+            "Blu",
+            "Verde bosco",
+            "Legno",
+            "Sabbia"
+          ],
+          "file": "ruote/mavic-cosmic-slr-45/3d/modello.glb",
+          "foto": []
+        },
+        {
+          "id": "roval-rapide-clx-ii",
+          "brand": "Roval",
+          "model": "Rapide CLX II",
+          "name": "Roval Rapide CLX II",
+          "price": 2700,
+          "colori": [
+            "Nero",
+            "Bianco",
+            "Grigio",
+            "Rosso",
+            "Blu",
+            "Verde bosco",
+            "Legno",
+            "Sabbia"
+          ],
+          "file": "ruote/roval-rapide-clx-ii/3d/modello.glb",
+          "foto": []
+        },
+        {
+          "id": "shimano-dura-ace-c50",
+          "brand": "Shimano",
+          "model": "Dura-Ace C50",
+          "name": "Shimano Dura-Ace C50",
+          "price": 2400,
+          "colori": [
+            "Nero",
+            "Bianco",
+            "Grigio",
+            "Rosso",
+            "Blu",
+            "Verde bosco",
+            "Legno",
+            "Sabbia"
+          ],
+          "file": "ruote/shimano-dura-ace-c50/3d/modello.glb",
+          "foto": []
+        },
+        {
+          "id": "zipp-404-firecrest",
+          "brand": "Zipp",
+          "model": "404 Firecrest",
+          "name": "Zipp 404 Firecrest",
+          "price": 2000,
+          "colori": [
+            "Nero",
+            "Bianco",
+            "Grigio",
+            "Rosso",
+            "Blu",
+            "Verde bosco",
+            "Legno",
+            "Sabbia"
+          ],
+          "file": "ruote/zipp-404-firecrest/3d/modello.glb",
+          "foto": []
         }
       ]
     },
@@ -438,121 +988,266 @@
       "folder": "sellini",
       "options": [
         {
-          "id": "sport",
+          "id": "base-comfort",
           "brand": "",
-          "model": "Sport (base)",
-          "name": "Sport (base)",
-          "price": 60,
-          "file": "sellini/base-sport.glb"
-        },
-        {
-          "id": "comfort",
-          "brand": "",
-          "model": "Comfort (base)",
+          "model": "Comfort",
           "name": "Comfort (base)",
           "price": 50,
-          "file": "sellini/base-comfort.glb"
+          "colori": [
+            "Nero",
+            "Bianco",
+            "Grigio",
+            "Rosso",
+            "Blu",
+            "Verde bosco",
+            "Legno",
+            "Sabbia"
+          ],
+          "file": "sellini/base-comfort/3d/modello.glb",
+          "foto": []
         },
         {
-          "id": "race",
+          "id": "base-racing",
           "brand": "",
-          "model": "Racing (base)",
+          "model": "Racing",
           "name": "Racing (base)",
           "price": 140,
-          "file": "sellini/base-racing.glb"
+          "colori": [
+            "Nero",
+            "Bianco",
+            "Grigio",
+            "Rosso",
+            "Blu",
+            "Verde bosco",
+            "Legno",
+            "Sabbia"
+          ],
+          "file": "sellini/base-racing/3d/modello.glb",
+          "foto": []
         },
         {
-          "id": "prologo",
-          "brand": "Prologo",
-          "model": "Dimension",
-          "name": "Prologo Dimension",
-          "price": 179,
-          "file": "sellini/prologo-dimension.glb"
+          "id": "base-sport",
+          "brand": "",
+          "model": "Sport",
+          "name": "Sport (base)",
+          "price": 60,
+          "colori": [
+            "Nero",
+            "Bianco",
+            "Grigio",
+            "Rosso",
+            "Blu",
+            "Verde bosco",
+            "Legno",
+            "Sabbia"
+          ],
+          "file": "sellini/base-sport/3d/modello.glb",
+          "foto": []
         },
         {
-          "id": "fizik",
-          "brand": "Fizik",
-          "model": "Antares Versus Evo",
-          "name": "Fizik Antares Versus Evo",
-          "price": 220,
-          "file": "sellini/fizik-antares-versus-evo.glb"
-        },
-        {
-          "id": "selleitalia",
-          "brand": "Selle Italia",
-          "model": "SLR Boost Superflow",
-          "name": "Selle Italia SLR Boost Superflow",
-          "price": 200,
-          "file": "sellini/selle-italia-slr-boost-superflow.glb"
-        },
-        {
-          "id": "specialized",
-          "brand": "Specialized",
-          "model": "Power Pro",
-          "name": "Specialized Power Pro",
-          "price": 170,
-          "file": "sellini/specialized-power-pro.glb"
-        },
-        {
-          "id": "sanmarco",
-          "brand": "Selle San Marco",
-          "model": "Shortfit 2.0",
-          "name": "Selle San Marco Shortfit 2.0",
-          "price": 150,
-          "file": "sellini/selle-san-marco-shortfit-2-0.glb"
-        },
-        {
-          "id": "ergon",
-          "brand": "Ergon",
-          "model": "SR Pro",
-          "name": "Ergon SR Pro",
-          "price": 150,
-          "file": "sellini/ergon-sr-pro.glb"
-        },
-        {
-          "id": "smp",
-          "brand": "Selle SMP",
-          "model": "Dynamic",
-          "name": "Selle SMP Dynamic",
-          "price": 200,
-          "file": "sellini/selle-smp-dynamic.glb"
-        },
-        {
-          "id": "wtb",
-          "brand": "WTB",
-          "model": "Volt",
-          "name": "WTB Volt",
-          "price": 80,
-          "file": "sellini/wtb-volt.glb"
-        },
-        {
-          "id": "fabric",
-          "brand": "Fabric",
-          "model": "Scoop",
-          "name": "Fabric Scoop",
-          "price": 80,
-          "file": "sellini/fabric-scoop.glb"
-        },
-        {
-          "id": "brooks",
+          "id": "brooks-b17",
           "brand": "Brooks",
           "model": "B17 (cuoio)",
           "name": "Brooks B17 (cuoio)",
           "price": 140,
-          "file": "sellini/brooks-b17.glb"
+          "colori": [
+            "Nero",
+            "Bianco",
+            "Grigio",
+            "Rosso",
+            "Blu",
+            "Verde bosco",
+            "Legno",
+            "Sabbia"
+          ],
+          "file": "sellini/brooks-b17/3d/modello.glb",
+          "foto": []
+        },
+        {
+          "id": "ergon-sr-pro",
+          "brand": "Ergon",
+          "model": "SR Pro",
+          "name": "Ergon SR Pro",
+          "price": 150,
+          "colori": [
+            "Nero",
+            "Bianco",
+            "Grigio",
+            "Rosso",
+            "Blu",
+            "Verde bosco",
+            "Legno",
+            "Sabbia"
+          ],
+          "file": "sellini/ergon-sr-pro/3d/modello.glb",
+          "foto": []
+        },
+        {
+          "id": "fabric-scoop",
+          "brand": "Fabric",
+          "model": "Scoop",
+          "name": "Fabric Scoop",
+          "price": 80,
+          "colori": [
+            "Nero",
+            "Bianco",
+            "Grigio",
+            "Rosso",
+            "Blu",
+            "Verde bosco",
+            "Legno",
+            "Sabbia"
+          ],
+          "file": "sellini/fabric-scoop/3d/modello.glb",
+          "foto": []
+        },
+        {
+          "id": "fizik-antares-versus-evo",
+          "brand": "Fizik",
+          "model": "Antares Versus Evo",
+          "name": "Fizik Antares Versus Evo",
+          "price": 220,
+          "colori": [
+            "Nero",
+            "Bianco",
+            "Grigio",
+            "Rosso",
+            "Blu",
+            "Verde bosco",
+            "Legno",
+            "Sabbia"
+          ],
+          "file": "sellini/fizik-antares-versus-evo/3d/modello.glb",
+          "foto": []
+        },
+        {
+          "id": "prologo-dimension",
+          "brand": "Prologo",
+          "model": "Dimension",
+          "name": "Prologo Dimension",
+          "price": 179,
+          "colori": [
+            "Nero",
+            "Bianco",
+            "Grigio",
+            "Rosso",
+            "Blu",
+            "Verde bosco",
+            "Legno",
+            "Sabbia"
+          ],
+          "file": "sellini/prologo-dimension/3d/modello.glb",
+          "foto": [
+            "sellini/prologo-dimension/foto/foto-1.png"
+          ]
+        },
+        {
+          "id": "selle-italia-slr-boost-superflow",
+          "brand": "Selle Italia",
+          "model": "SLR Boost Superflow",
+          "name": "Selle Italia SLR Boost Superflow",
+          "price": 200,
+          "colori": [
+            "Nero",
+            "Bianco",
+            "Grigio",
+            "Rosso",
+            "Blu",
+            "Verde bosco",
+            "Legno",
+            "Sabbia"
+          ],
+          "file": "sellini/selle-italia-slr-boost-superflow/3d/modello.glb",
+          "foto": []
+        },
+        {
+          "id": "selle-san-marco-shortfit-2-0",
+          "brand": "Selle San Marco",
+          "model": "Shortfit 2.0",
+          "name": "Selle San Marco Shortfit 2.0",
+          "price": 150,
+          "colori": [
+            "Nero",
+            "Bianco",
+            "Grigio",
+            "Rosso",
+            "Blu",
+            "Verde bosco",
+            "Legno",
+            "Sabbia"
+          ],
+          "file": "sellini/selle-san-marco-shortfit-2-0/3d/modello.glb",
+          "foto": []
+        },
+        {
+          "id": "selle-smp-dynamic",
+          "brand": "Selle SMP",
+          "model": "Dynamic",
+          "name": "Selle SMP Dynamic",
+          "price": 200,
+          "colori": [
+            "Nero",
+            "Bianco",
+            "Grigio",
+            "Rosso",
+            "Blu",
+            "Verde bosco",
+            "Legno",
+            "Sabbia"
+          ],
+          "file": "sellini/selle-smp-dynamic/3d/modello.glb",
+          "foto": []
+        },
+        {
+          "id": "specialized-power-pro",
+          "brand": "Specialized",
+          "model": "Power Pro",
+          "name": "Specialized Power Pro",
+          "price": 170,
+          "colori": [
+            "Nero",
+            "Bianco",
+            "Grigio",
+            "Rosso",
+            "Blu",
+            "Verde bosco",
+            "Legno",
+            "Sabbia"
+          ],
+          "file": "sellini/specialized-power-pro/3d/modello.glb",
+          "foto": []
+        },
+        {
+          "id": "wtb-volt",
+          "brand": "WTB",
+          "model": "Volt",
+          "name": "WTB Volt",
+          "price": 80,
+          "colori": [
+            "Nero",
+            "Bianco",
+            "Grigio",
+            "Rosso",
+            "Blu",
+            "Verde bosco",
+            "Legno",
+            "Sabbia"
+          ],
+          "file": "sellini/wtb-volt/3d/modello.glb",
+          "foto": []
         }
       ]
     }
   ],
   "tires": {
-    "strada": "gomme/strada.glb",
-    "gravel": "gomme/gravel.glb",
-    "citta": "gomme/citta.glb"
+    "strada": "gomme/strada/3d/modello.glb",
+    "gravel": "gomme/gravel/3d/modello.glb",
+    "citta": "gomme/citta/3d/modello.glb"
   },
   "tireByType": {
     "corsa": "strada",
     "gravel": "gravel",
     "citta": "citta"
   },
-  "shop": "ambiente/negozio.glb"
+  "shop": "ambiente/negozio/3d/modello.glb"
 }
