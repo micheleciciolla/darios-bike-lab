@@ -438,7 +438,7 @@ footer.bot b{font-family:var(--f-display);font-style:italic;font-weight:400;colo
     <nav class="fcol" aria-label="Assistenza"><h4>Assistenza</h4><a href="#contatti">Contatti</a><a href="#spedizioni-resi">Spedizioni e resi</a><a href="#garanzia">Garanzia</a><a href="#faq">Domande frequenti</a></nav>
     <nav class="fcol" aria-label="Informazioni legali"><h4>Legale</h4><a href="#privacy">Privacy</a><a href="#cookie">Cookie</a><a href="#termini">Termini e condizioni</a><a href="#note-legali">Note legali</a></nav>
   </div>
-  <div class="wrap fbottom"><span>© Dario's · P. IVA: Dario non vuole rivelarla ;(</span><span>Prezzi indicativi, IVA inclusa. Il divertimento ce lo metti tu.</span></div>
+  <div class="wrap fbottom"><span>© Dario's · P. IVA: Dario non vuole rivelarla ;(</span><span>Prezzi indicativi, IVA inclusa. Il divertimento ce lo metti tu.</span><span>Bassotto 3D: <a href="https://sketchfab.com/3d-models/dachshund-sculpt-d3a7b645e89244939ba15c3141cf94d0">“Dachshund Sculpt”</a> di Angelina (@angelinart), <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></span></div>
 </footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -921,18 +921,19 @@ async function loadDisplays(){
   }));
 }
 
-/* Bassotto: cammina avanti e indietro dal frigo al Chesterfield (girando intorno al tavolino)
-   e mentre cammina gira la testa verso la telecamera. Nodi usati se presenti: HEAD, TAIL, LEG_FL/FR/BL/BR. */
+/* Bassotto: modello statico in uno di due punti del negozio (DOG_SPOTS).
+   Il codice di camminata (DOG_PATH, updateDog) resta per un modello con ossa HEAD, TAIL, LEG_*. */
+const DOG_SPOTS = [ {x:-2.75, z:-2.45, ry:-2.3},    // davanti al frigo, vicino alla vetrina
+                    {x:-3.35, z:2.85, ry:-.6} ];     // tra lo scaffale dei caschi e il Chesterfield
 const DOG_PATH = !has3D ? [] : [[-2.85,-2.45],[-2.6,-1.4],[-2.45,.2],[-2.45,1.35],[-2.5,2.5],[-3.15,2.75]].map(([x,z])=>new THREE.Vector2(x,z));
 let dog = null;
 async function loadDog(){
+  // bassotto statico: compare in uno solo dei due posti, scelto a caso a ogni visita
   if(!loader || !CFG.dog) return;
   try{
-    const m = await loadModel(CFG.dog); m.traverse(n=>{ if(n.isMesh){ n.castShadow=true; n.frustumCulled=false; } });
-    const seg=[]; let L=0; for(let i=1;i<DOG_PATH.length;i++){ const d=DOG_PATH[i].distanceTo(DOG_PATH[i-1]); seg.push(d); L+=d; }
-    dog = { obj:m, head:m.getObjectByName('HEAD'), tail:m.getObjectByName('TAIL'),
-      legs:['FL','FR','BL','BR'].map(n=>m.getObjectByName('LEG_'+n)), seg, L, s:0, dir:1, pause:0, phase:0, yaw:0, t0:performance.now(), last:performance.now() };
-    const p=DOG_PATH[0]; m.position.set(p.x,0,p.y); scene.add(m);
+    const m = (await loadModel(CFG.dog)).clone(true); m.traverse(n=>{ if(n.isMesh){ n.castShadow=true; n.receiveShadow=true; } });
+    const spot = DOG_SPOTS[Math.floor(Math.random()*DOG_SPOTS.length)];
+    m.position.set(spot.x,0,spot.z); m.rotation.y = spot.ry; scene.add(m);
   } catch(e){ console.warn('Bassotto non caricato', e); }
 }
 function dogAt(s){ let i=0; while(i<dog.seg.length-1 && s>dog.seg[i]){ s-=dog.seg[i]; i++; }

@@ -1,6 +1,6 @@
 /* Genera i modelli 3D procedurali.
    Uso: node tools/run.js models            -> tutti i componenti + negozio
-        node tools/run.js models negozio    -> negozio + bassotto
+        node tools/run.js models negozio    -> solo il negozio
         node tools/run.js models bassotto   -> solo il bassotto (dallo STL in models/ambiente/bassotto/sorgente/)
    Le foto per i quadri del negozio sono in tools/foto/*.jpg */
 const { chromium } = require('playwright'); const fs=require('fs'); const path=require('path');
@@ -13,7 +13,7 @@ const { chromium } = require('playwright'); const fs=require('fs'); const path=r
   const b=await chromium.launch(); const p=await b.newPage();
   p.on('pageerror',e=>console.log('ERR',e.message));
   await p.goto('file://'+path.resolve(__dirname,'gen.html'));
-  const files=await p.evaluate(async([solo,photos,stl])=>{ const a = (solo==='negozio'||solo==='bassotto') ? [] : await exportAll(); const shop = solo==='bassotto' ? [] : await exportShop(photos); return a.concat(shop).concat(await exportDog(stl)); },[solo,photos,stl]);
+  const files=await p.evaluate(async([solo,photos,stl])=>{ const a = (solo==='negozio'||solo==='bassotto') ? [] : await exportAll(); const shop = solo==='bassotto' ? [] : await exportShop(photos); return a.concat(shop).concat(solo==='bassotto' ? await exportDog(stl) : []); },[solo,photos,stl]);
   let n=0;
   for(const f of files){ const fp=path.join(out,f.path); fs.mkdirSync(path.dirname(fp),{recursive:true});
     if(f.onlyIfMissing && fs.existsSync(fp)) continue;
