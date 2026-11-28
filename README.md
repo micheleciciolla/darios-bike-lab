@@ -41,7 +41,7 @@ tools/
 
 ## Foto e prezzi
 
-- Ogni componente ha una foto vera del prodotto in `foto/originali/` (da siti dei produttori e rivenditori), scontornata con `tools/rimuovi-sfondo.py`. Sellini dall'alto con il naso a destra, telai e ruote di lato. Manca solo `ruote/base-tassellate`.
+- Ogni componente ha una foto vera del prodotto in `foto/originali/` (da siti dei produttori e rivenditori), scontornata con `tools/rimuovi-sfondo.py`. Sellini dall'alto con il naso a destra, telai e ruote di lato. Manca solo `ruote/base-tassellate`. La lente su ogni scheda apre a schermo intero la foto originale (campo `zoom` del catalogo).
 - I prezzi sono i listini italiani (IVA inclusa) di novembre 2026, dai siti ufficiali dei marchi o da rivenditori italiani: telai = kit telaio, ruote = coppia, pedali = coppia. Alcuni modelli sono fuori produzione (3T Superergo Team, Zipp SL-70 Aero, Garmin Rally RS200, Fizik Antares Versus Evo, Specialized Power Pro): il prezzo è l'ultimo noto o quello del successore.
 
 ## Crediti

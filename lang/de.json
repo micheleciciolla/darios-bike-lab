@@ -40,7 +40,7 @@
  "co.sumAria": "Bestellübersicht",
  "co.pickup": "Abholung im Laden: Viale Tommaso Tittoni, San Felice Circeo. Du zahlst jetzt die Hälfte und die andere Hälfte bei der Übergabe.",
  "c.alt": "Dario lächelnd mit Helm auf dem Rad, vor einer Gruppe Jugendlicher auf Fahrrädern",
- "c.eyebrow": "Kontakt · San Felice Circeo · Italien · Planet Erde",
+ "c.eyebrow": "Kontakt",
  "c.title": "HALLO,<br>ICH BIN<br><span>DARIO.</span>",
  "c.lead": "Für Freunde Dario, für dich Dario.<br>Für alle anderen: Playboy, Milliardär, Philanthrop.",
  "c.info": "<b>Dario's</b> · Viale Tommaso Tittoni, 04017 San Felice Circeo (LT)<br>[TELEFON] · [E-MAIL]",
@@ -52,7 +52,7 @@
  "joke.next": "NOCH EINEN!",
  "joke.close": "SCHLIESSEN",
  "done.eyebrow": "Bestellung bestätigt",
- "done.title": "DANKE!<br><span>DEIN RAD IST IN DER WERKSTATT.</span>",
+ "done.title": "DANKE!<br><span>DEIN RAD IST BALD IN DER WERKSTATT.</span>",
  "done.note": "Das ist ein Prototyp: Die E-Mail rechts ist nur eine Vorschau. Auf einer echten Website würde der Server sie beim Bezahlen verschicken.",
  "done.again": "NOCH EIN RAD BAUEN",
  "mail.aria": "Vorschau der Bestätigungs-E-Mail",
@@ -200,5 +200,6 @@
  "page.note-legali.title": "Impressum",
  "page.note-legali.fun": "Unser Anwalt schreibt es gerade im Sattel. Bisher steht nur da: „vorbehaltlich der Steigung“.",
  "page.note-legali.hook": "Bis dahin ein unanfechtbares Urteil: ein Witz!",
- "hero.text": "Wähle Rahmen, Lenker, Pedale, Laufräder und Sattel.<br>Dreh das Rad in 3D, ändere jede Farbe und sieh zu, wie sich der Preis beim Zusammenbauen aktualisiert.<br>Du zahlst die Hälfte jetzt und die andere bei der Übergabe und holst es fertig montiert und auf dich eingestellt im Laden ab.<br>Und wenn du brav bist, gibt's sogar eine glutenfreie Praline dazu."
+ "hero.text": "Wähle Rahmen, Lenker, Pedale, Laufräder und Sattel.<br>Dreh das Rad in 3D, ändere jede Farbe und sieh zu, wie sich der Preis beim Zusammenbauen aktualisiert.<br>Du zahlst die Hälfte jetzt und die andere bei der Übergabe und holst es fertig montiert und auf dich eingestellt im Laden ab.<br>Und wenn du brav bist, gibt's sogar eine glutenfreie Praline dazu.",
+ "zoom.open": "Foto vergrößern: {name}"
 }

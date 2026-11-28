@@ -40,7 +40,7 @@
  "co.sumAria": "Resumen del pedido",
  "co.pickup": "Recogida en tienda: Viale Tommaso Tittoni, San Felice Circeo. Pagas la mitad ahora y la otra mitad a la entrega.",
  "c.alt": "Dario en bici con casco, sonriente, delante de un grupo de chavales en bici",
- "c.eyebrow": "Contacto · San Felice Circeo · Italia · Planeta Tierra",
+ "c.eyebrow": "Contacto",
  "c.title": "HOLA,<br>SOY<br><span>DARIO.</span>",
  "c.lead": "Para los amigos, Dario; para ti, Dario.<br>Para los demás: playboy, multimillonario, filántropo.",
  "c.info": "<b>Dario's</b> · Viale Tommaso Tittoni, 04017 San Felice Circeo (LT)<br>[TELEFONO] · [EMAIL]",
@@ -52,7 +52,7 @@
  "joke.next": "¡OTRO!",
  "joke.close": "CERRAR",
  "done.eyebrow": "Pedido confirmado",
- "done.title": "¡GRACIAS!<br><span>TU BICI YA ESTÁ EN EL TALLER.</span>",
+ "done.title": "¡GRACIAS!<br><span>TU BICI ESTARÁ PRONTO EN EL TALLER.</span>",
  "done.note": "Esto es un prototipo: el email de la derecha es una vista previa. En una web real lo enviaría el servidor en el momento del pago.",
  "done.again": "CONFIGURA OTRA BICI",
  "mail.aria": "Vista previa del email de confirmación",
@@ -200,5 +200,6 @@
  "page.note-legali.title": "Aviso legal",
  "page.note-legali.fun": "Nuestro abogado lo está redactando sobre el sillín. De momento solo ha escrito «salvo la subida».",
  "page.note-legali.hook": "Mientras tanto, sentencia firme e inapelable: ¡chiste!",
- "hero.text": "Elige cuadro, manillar, pedales, ruedas y sillín.<br>Gira la bici en 3D, cambia cada color y mira cómo se actualiza el precio mientras la montas.<br>Pagas la mitad ahora y la otra mitad a la entrega, y la recoges en la tienda montada y ajustada a tu medida.<br>Y si te portas bien, te regalamos también un bombón sin gluten."
+ "hero.text": "Elige cuadro, manillar, pedales, ruedas y sillín.<br>Gira la bici en 3D, cambia cada color y mira cómo se actualiza el precio mientras la montas.<br>Pagas la mitad ahora y la otra mitad a la entrega, y la recoges en la tienda montada y ajustada a tu medida.<br>Y si te portas bien, te regalamos también un bombón sin gluten.",
+ "zoom.open": "Ampliar la foto: {name}"
 }

@@ -40,7 +40,7 @@
  "co.sumAria": "Récapitulatif de la commande",
  "co.pickup": "Retrait en magasin : Viale Tommaso Tittoni, San Felice Circeo. Tu paies la moitié maintenant et l'autre moitié à la livraison.",
  "c.alt": "Dario à vélo avec son casque, souriant, devant un groupe de jeunes à vélo",
- "c.eyebrow": "Contact · San Felice Circeo · Italie · Planète Terre",
+ "c.eyebrow": "Contact",
  "c.title": "SALUT,<br>MOI C'EST<br><span>DARIO.</span>",
  "c.lead": "Pour les amis, Dario ; pour toi, Dario.<br>Pour les autres : playboy, milliardaire, philanthrope.",
  "c.info": "<b>Dario's</b> · Viale Tommaso Tittoni, 04017 San Felice Circeo (LT)<br>[TÉLÉPHONE] · [EMAIL]",
@@ -52,7 +52,7 @@
  "joke.next": "ENCORE UNE !",
  "joke.close": "FERMER",
  "done.eyebrow": "Commande confirmée",
- "done.title": "MERCI !<br><span>TON VÉLO EST À L'ATELIER.</span>",
+ "done.title": "MERCI !<br><span>TON VÉLO SERA BIENTÔT À L'ATELIER.</span>",
  "done.note": "Ceci est un prototype : l'e-mail à droite est un aperçu. Sur un vrai site, c'est le serveur qui l'enverrait au moment du paiement.",
  "done.again": "CONFIGURE UN AUTRE VÉLO",
  "mail.aria": "Aperçu de l'e-mail de confirmation",
@@ -200,5 +200,6 @@
  "page.note-legali.title": "Mentions légales",
  "page.note-legali.fun": "Notre avocat les rédige en selle. Pour l'instant, il n'a écrit que « sous réserve de la montée ».",
  "page.note-legali.hook": "En attendant, verdict sans appel : une blague !",
- "hero.text": "Choisis le cadre, le cintre, les pédales, les roues et la selle.<br>Fais tourner le vélo en 3D, change chaque couleur et regarde le prix se mettre à jour pendant que tu le construis.<br>Tu paies la moitié maintenant et l'autre moitié à la livraison, et tu le retires en magasin, monté et réglé pour toi.<br>Et si tu es sage, on t'offre en plus un chocolat sans gluten."
+ "hero.text": "Choisis le cadre, le cintre, les pédales, les roues et la selle.<br>Fais tourner le vélo en 3D, change chaque couleur et regarde le prix se mettre à jour pendant que tu le construis.<br>Tu paies la moitié maintenant et l'autre moitié à la livraison, et tu le retires en magasin, monté et réglé pour toi.<br>Et si tu es sage, on t'offre en plus un chocolat sans gluten.",
+ "zoom.open": "Agrandir la photo : {name}"
 }

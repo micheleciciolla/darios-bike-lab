@@ -27,7 +27,8 @@
           "file": "telai/base-alluminio/3d/{type}.glb",
           "foto": [
             "telai/base-alluminio/foto/foto-1.png"
-          ]
+          ],
+          "zoom": "telai/base-alluminio/foto/originali/foto-1.webp"
         },
         {
           "id": "base-carbonio",
@@ -48,7 +49,8 @@
           "file": "telai/base-carbonio/3d/{type}.glb",
           "foto": [
             "telai/base-carbonio/foto/foto-1.png"
-          ]
+          ],
+          "zoom": "telai/base-carbonio/foto/originali/foto-1.jpg"
         },
         {
           "id": "bianchi-specialissima-rc",
@@ -69,7 +71,8 @@
           "file": "telai/bianchi-specialissima-rc/3d/{type}.glb",
           "foto": [
             "telai/bianchi-specialissima-rc/foto/foto-1.png"
-          ]
+          ],
+          "zoom": "telai/bianchi-specialissima-rc/foto/originali/foto-1.jpg"
         },
         {
           "id": "cannondale-supersix-evo-lab71",
@@ -90,7 +93,8 @@
           "file": "telai/cannondale-supersix-evo-lab71/3d/{type}.glb",
           "foto": [
             "telai/cannondale-supersix-evo-lab71/foto/foto-1.png"
-          ]
+          ],
+          "zoom": "telai/cannondale-supersix-evo-lab71/foto/originali/foto-1.png"
         },
         {
           "id": "canyon-ultimate-cfr",
@@ -111,7 +115,8 @@
           "file": "telai/canyon-ultimate-cfr/3d/{type}.glb",
           "foto": [
             "telai/canyon-ultimate-cfr/foto/foto-1.png"
-          ]
+          ],
+          "zoom": "telai/canyon-ultimate-cfr/foto/originali/foto-1.jpg"
         },
         {
           "id": "cervelo-r5",
@@ -132,7 +137,8 @@
           "file": "telai/cervelo-r5/3d/{type}.glb",
           "foto": [
             "telai/cervelo-r5/foto/foto-1.png"
-          ]
+          ],
+          "zoom": "telai/cervelo-r5/foto/originali/foto-1.jpg"
         },
         {
           "id": "colnago-v4rs",
@@ -153,7 +159,8 @@
           "file": "telai/colnago-v4rs/3d/{type}.glb",
           "foto": [
             "telai/colnago-v4rs/foto/foto-1.png"
-          ]
+          ],
+          "zoom": "telai/colnago-v4rs/foto/originali/foto-1.webp"
         },
         {
           "id": "giant-tcr-advanced-sl",
@@ -174,7 +181,8 @@
           "file": "telai/giant-tcr-advanced-sl/3d/{type}.glb",
           "foto": [
             "telai/giant-tcr-advanced-sl/foto/foto-1.png"
-          ]
+          ],
+          "zoom": "telai/giant-tcr-advanced-sl/foto/originali/foto-1.jpg"
         },
         {
           "id": "pinarello-dogma-f",
@@ -195,7 +203,8 @@
           "file": "telai/pinarello-dogma-f/3d/{type}.glb",
           "foto": [
             "telai/pinarello-dogma-f/foto/foto-1.png"
-          ]
+          ],
+          "zoom": "telai/pinarello-dogma-f/foto/originali/foto-1.jpg"
         },
         {
           "id": "scott-addict-rc-ultimate",
@@ -216,7 +225,8 @@
           "file": "telai/scott-addict-rc-ultimate/3d/{type}.glb",
           "foto": [
             "telai/scott-addict-rc-ultimate/foto/foto-1.png"
-          ]
+          ],
+          "zoom": "telai/scott-addict-rc-ultimate/foto/originali/foto-1.webp"
         },
         {
           "id": "specialized-s-works-tarmac-sl8",
@@ -237,7 +247,8 @@
           "file": "telai/specialized-s-works-tarmac-sl8/3d/{type}.glb",
           "foto": [
             "telai/specialized-s-works-tarmac-sl8/foto/foto-1.png"
-          ]
+          ],
+          "zoom": "telai/specialized-s-works-tarmac-sl8/foto/originali/foto-1.jpg"
         },
         {
           "id": "trek-madone-slr-gen-8",
@@ -258,7 +269,8 @@
           "file": "telai/trek-madone-slr-gen-8/3d/{type}.glb",
           "foto": [
             "telai/trek-madone-slr-gen-8/foto/foto-1.png"
-          ]
+          ],
+          "zoom": "telai/trek-madone-slr-gen-8/foto/originali/foto-1.jpg"
         }
       ]
     },
@@ -286,7 +298,8 @@
           "file": "manubri/base-curvo/3d/modello.glb",
           "foto": [
             "manubri/base-curvo/foto/foto-1.png"
-          ]
+          ],
+          "zoom": "manubri/base-curvo/foto/originali/foto-1.jpg"
         },
         {
           "id": "base-piatto",
@@ -307,7 +320,8 @@
           "file": "manubri/base-piatto/3d/modello.glb",
           "foto": [
             "manubri/base-piatto/foto/foto-1.png"
-          ]
+          ],
+          "zoom": "manubri/base-piatto/foto/originali/foto-1.jpg"
         },
         {
           "id": "base-rialzato",
@@ -328,7 +342,8 @@
           "file": "manubri/base-rialzato/3d/modello.glb",
           "foto": [
             "manubri/base-rialzato/foto/foto-1.png"
-          ]
+          ],
+          "zoom": "manubri/base-rialzato/foto/originali/foto-1.jpg"
         },
         {
           "id": "3t-superergo-team",
@@ -349,7 +364,8 @@
           "file": "manubri/3t-superergo-team/3d/modello.glb",
           "foto": [
             "manubri/3t-superergo-team/foto/foto-1.png"
-          ]
+          ],
+          "zoom": "manubri/3t-superergo-team/foto/originali/foto-1.jpg"
         },
         {
           "id": "deda-alanera-dcr",
@@ -370,7 +386,8 @@
           "file": "manubri/deda-alanera-dcr/3d/modello.glb",
           "foto": [
             "manubri/deda-alanera-dcr/foto/foto-1.png"
-          ]
+          ],
+          "zoom": "manubri/deda-alanera-dcr/foto/originali/foto-1.jpg"
         },
         {
           "id": "easton-ec70-ax",
@@ -391,7 +408,8 @@
           "file": "manubri/easton-ec70-ax/3d/modello.glb",
           "foto": [
             "manubri/easton-ec70-ax/foto/foto-1.png"
-          ]
+          ],
+          "zoom": "manubri/easton-ec70-ax/foto/originali/foto-1.jpg"
         },
         {
           "id": "enve-ses-ar-road-bar",
@@ -412,7 +430,8 @@
           "file": "manubri/enve-ses-ar-road-bar/3d/modello.glb",
           "foto": [
             "manubri/enve-ses-ar-road-bar/foto/foto-1.png"
-          ]
+          ],
+          "zoom": "manubri/enve-ses-ar-road-bar/foto/originali/foto-1.jpg"
         },
         {
           "id": "fsa-k-force-compact",
@@ -433,7 +452,8 @@
           "file": "manubri/fsa-k-force-compact/3d/modello.glb",
           "foto": [
             "manubri/fsa-k-force-compact/foto/foto-1.png"
-          ]
+          ],
+          "zoom": "manubri/fsa-k-force-compact/foto/originali/foto-1.jpg"
         },
         {
           "id": "pro-vibe-carbon",
@@ -454,7 +474,8 @@
           "file": "manubri/pro-vibe-carbon/3d/modello.glb",
           "foto": [
             "manubri/pro-vibe-carbon/foto/foto-1.png"
-          ]
+          ],
+          "zoom": "manubri/pro-vibe-carbon/foto/originali/foto-1.jpg"
         },
         {
           "id": "renthal-fatbar-carbon-35",
@@ -475,7 +496,8 @@
           "file": "manubri/renthal-fatbar-carbon-35/3d/modello.glb",
           "foto": [
             "manubri/renthal-fatbar-carbon-35/foto/foto-1.png"
-          ]
+          ],
+          "zoom": "manubri/renthal-fatbar-carbon-35/foto/originali/foto-1.jpg"
         },
         {
           "id": "ritchey-wcs-venturemax",
@@ -496,7 +518,8 @@
           "file": "manubri/ritchey-wcs-venturemax/3d/modello.glb",
           "foto": [
             "manubri/ritchey-wcs-venturemax/foto/foto-1.png"
-          ]
+          ],
+          "zoom": "manubri/ritchey-wcs-venturemax/foto/originali/foto-1.jpg"
         },
         {
           "id": "vision-metron-5d-acr",
@@ -517,7 +540,8 @@
           "file": "manubri/vision-metron-5d-acr/3d/modello.glb",
           "foto": [
             "manubri/vision-metron-5d-acr/foto/foto-1.png"
-          ]
+          ],
+          "zoom": "manubri/vision-metron-5d-acr/foto/originali/foto-1.jpg"
         },
         {
           "id": "zipp-service-course-sl-70-aero",
@@ -538,7 +562,8 @@
           "file": "manubri/zipp-service-course-sl-70-aero/3d/modello.glb",
           "foto": [
             "manubri/zipp-service-course-sl-70-aero/foto/foto-1.png"
-          ]
+          ],
+          "zoom": "manubri/zipp-service-course-sl-70-aero/foto/originali/foto-1.jpg"
         }
       ]
     },
@@ -566,7 +591,8 @@
           "file": "pedali/base-ad-aggancio/3d/modello.glb",
           "foto": [
             "pedali/base-ad-aggancio/foto/foto-1.png"
-          ]
+          ],
+          "zoom": "pedali/base-ad-aggancio/foto/originali/foto-1.jpg"
         },
         {
           "id": "base-flat",
@@ -587,7 +613,8 @@
           "file": "pedali/base-flat/3d/modello.glb",
           "foto": [
             "pedali/base-flat/foto/foto-1.png"
-          ]
+          ],
+          "zoom": "pedali/base-flat/foto/originali/foto-1.jpg"
         },
         {
           "id": "crankbrothers-candy-7",
@@ -608,7 +635,8 @@
           "file": "pedali/crankbrothers-candy-7/3d/modello.glb",
           "foto": [
             "pedali/crankbrothers-candy-7/foto/foto-1.png"
-          ]
+          ],
+          "zoom": "pedali/crankbrothers-candy-7/foto/originali/foto-1.jpg"
         },
         {
           "id": "dmr-vault",
@@ -629,7 +657,8 @@
           "file": "pedali/dmr-vault/3d/modello.glb",
           "foto": [
             "pedali/dmr-vault/foto/foto-1.png"
-          ]
+          ],
+          "zoom": "pedali/dmr-vault/foto/originali/foto-1.jpg"
         },
         {
           "id": "favero-assioma-duo",
@@ -650,7 +679,8 @@
           "file": "pedali/favero-assioma-duo/3d/modello.glb",
           "foto": [
             "pedali/favero-assioma-duo/foto/foto-1.png"
-          ]
+          ],
+          "zoom": "pedali/favero-assioma-duo/foto/originali/foto-1.jpg"
         },
         {
           "id": "garmin-rally-rs200",
@@ -671,7 +701,8 @@
           "file": "pedali/garmin-rally-rs200/3d/modello.glb",
           "foto": [
             "pedali/garmin-rally-rs200/foto/foto-1.png"
-          ]
+          ],
+          "zoom": "pedali/garmin-rally-rs200/foto/originali/foto-1.jpg"
         },
         {
           "id": "ht-components-x2",
@@ -692,7 +723,8 @@
           "file": "pedali/ht-components-x2/3d/modello.glb",
           "foto": [
             "pedali/ht-components-x2/foto/foto-1.png"
-          ]
+          ],
+          "zoom": "pedali/ht-components-x2/foto/originali/foto-1.jpg"
         },
         {
           "id": "look-keo-blade-carbon",
@@ -713,7 +745,8 @@
           "file": "pedali/look-keo-blade-carbon/3d/modello.glb",
           "foto": [
             "pedali/look-keo-blade-carbon/foto/foto-1.png"
-          ]
+          ],
+          "zoom": "pedali/look-keo-blade-carbon/foto/originali/foto-1.jpg"
         },
         {
           "id": "race-face-chester",
@@ -734,7 +767,8 @@
           "file": "pedali/race-face-chester/3d/modello.glb",
           "foto": [
             "pedali/race-face-chester/foto/foto-1.png"
-          ]
+          ],
+          "zoom": "pedali/race-face-chester/foto/originali/foto-1.jpg"
         },
         {
           "id": "shimano-dura-ace-pd-r9100",
@@ -755,7 +789,8 @@
           "file": "pedali/shimano-dura-ace-pd-r9100/3d/modello.glb",
           "foto": [
             "pedali/shimano-dura-ace-pd-r9100/foto/foto-1.png"
-          ]
+          ],
+          "zoom": "pedali/shimano-dura-ace-pd-r9100/foto/originali/foto-1.jpg"
         },
         {
           "id": "time-xpro-12",
@@ -776,7 +811,8 @@
           "file": "pedali/time-xpro-12/3d/modello.glb",
           "foto": [
             "pedali/time-xpro-12/foto/foto-1.png"
-          ]
+          ],
+          "zoom": "pedali/time-xpro-12/foto/originali/foto-1.jpg"
         },
         {
           "id": "wahoo-speedplay-zero",
@@ -797,7 +833,8 @@
           "file": "pedali/wahoo-speedplay-zero/3d/modello.glb",
           "foto": [
             "pedali/wahoo-speedplay-zero/foto/foto-1.png"
-          ]
+          ],
+          "zoom": "pedali/wahoo-speedplay-zero/foto/originali/foto-1.jpg"
         }
       ]
     },
@@ -825,7 +862,8 @@
           "file": "ruote/base-alto-profilo/3d/modello.glb",
           "foto": [
             "ruote/base-alto-profilo/foto/foto-1.png"
-          ]
+          ],
+          "zoom": "ruote/base-alto-profilo/foto/originali/foto-1.jpg"
         },
         {
           "id": "base-cerchio-basso",
@@ -846,7 +884,8 @@
           "file": "ruote/base-cerchio-basso/3d/modello.glb",
           "foto": [
             "ruote/base-cerchio-basso/foto/foto-1.png"
-          ]
+          ],
+          "zoom": "ruote/base-cerchio-basso/foto/originali/foto-1.jpg"
         },
         {
           "id": "base-tassellate",
@@ -887,7 +926,8 @@
           "file": "ruote/bontrager-aeolus-rsl-51/3d/modello.glb",
           "foto": [
             "ruote/bontrager-aeolus-rsl-51/foto/foto-1.png"
-          ]
+          ],
+          "zoom": "ruote/bontrager-aeolus-rsl-51/foto/originali/foto-1.png"
         },
         {
           "id": "campagnolo-bora-ultra-wto-45",
@@ -908,7 +948,8 @@
           "file": "ruote/campagnolo-bora-ultra-wto-45/3d/modello.glb",
           "foto": [
             "ruote/campagnolo-bora-ultra-wto-45/foto/foto-1.png"
-          ]
+          ],
+          "zoom": "ruote/campagnolo-bora-ultra-wto-45/foto/originali/foto-1.jpg"
         },
         {
           "id": "dt-swiss-arc-1100-dicut-50",
@@ -929,7 +970,8 @@
           "file": "ruote/dt-swiss-arc-1100-dicut-50/3d/modello.glb",
           "foto": [
             "ruote/dt-swiss-arc-1100-dicut-50/foto/foto-1.png"
-          ]
+          ],
+          "zoom": "ruote/dt-swiss-arc-1100-dicut-50/foto/originali/foto-1.jpg"
         },
         {
           "id": "enve-ses-4-5",
@@ -950,7 +992,8 @@
           "file": "ruote/enve-ses-4-5/3d/modello.glb",
           "foto": [
             "ruote/enve-ses-4-5/foto/foto-1.png"
-          ]
+          ],
+          "zoom": "ruote/enve-ses-4-5/foto/originali/foto-1.png"
         },
         {
           "id": "fulcrum-racing-zero",
@@ -971,7 +1014,8 @@
           "file": "ruote/fulcrum-racing-zero/3d/modello.glb",
           "foto": [
             "ruote/fulcrum-racing-zero/foto/foto-1.png"
-          ]
+          ],
+          "zoom": "ruote/fulcrum-racing-zero/foto/originali/foto-1.jpg"
         },
         {
           "id": "hunt-44-aerodynamicist",
@@ -992,7 +1036,8 @@
           "file": "ruote/hunt-44-aerodynamicist/3d/modello.glb",
           "foto": [
             "ruote/hunt-44-aerodynamicist/foto/foto-1.png"
-          ]
+          ],
+          "zoom": "ruote/hunt-44-aerodynamicist/foto/originali/foto-1.jpg"
         },
         {
           "id": "mavic-cosmic-slr-45",
@@ -1013,7 +1058,8 @@
           "file": "ruote/mavic-cosmic-slr-45/3d/modello.glb",
           "foto": [
             "ruote/mavic-cosmic-slr-45/foto/foto-1.png"
-          ]
+          ],
+          "zoom": "ruote/mavic-cosmic-slr-45/foto/originali/foto-1.webp"
         },
         {
           "id": "roval-rapide-clx-ii",
@@ -1034,7 +1080,8 @@
           "file": "ruote/roval-rapide-clx-ii/3d/modello.glb",
           "foto": [
             "ruote/roval-rapide-clx-ii/foto/foto-1.png"
-          ]
+          ],
+          "zoom": "ruote/roval-rapide-clx-ii/foto/originali/foto-1.jpg"
         },
         {
           "id": "shimano-dura-ace-c50",
@@ -1055,7 +1102,8 @@
           "file": "ruote/shimano-dura-ace-c50/3d/modello.glb",
           "foto": [
             "ruote/shimano-dura-ace-c50/foto/foto-1.png"
-          ]
+          ],
+          "zoom": "ruote/shimano-dura-ace-c50/foto/originali/foto-1.jpg"
         },
         {
           "id": "zipp-404-firecrest",
@@ -1076,7 +1124,8 @@
           "file": "ruote/zipp-404-firecrest/3d/modello.glb",
           "foto": [
             "ruote/zipp-404-firecrest/foto/foto-1.png"
-          ]
+          ],
+          "zoom": "ruote/zipp-404-firecrest/foto/originali/foto-1.jpg"
         }
       ]
     },
@@ -1104,7 +1153,8 @@
           "file": "sellini/base-comfort/3d/modello.glb",
           "foto": [
             "sellini/base-comfort/foto/foto-1.png"
-          ]
+          ],
+          "zoom": "sellini/base-comfort/foto/originali/foto-1.png"
         },
         {
           "id": "base-racing",
@@ -1125,7 +1175,8 @@
           "file": "sellini/base-racing/3d/modello.glb",
           "foto": [
             "sellini/base-racing/foto/foto-1.png"
-          ]
+          ],
+          "zoom": "sellini/base-racing/foto/originali/foto-1.png"
         },
         {
           "id": "base-sport",
@@ -1146,7 +1197,8 @@
           "file": "sellini/base-sport/3d/modello.glb",
           "foto": [
             "sellini/base-sport/foto/foto-1.png"
-          ]
+          ],
+          "zoom": "sellini/base-sport/foto/originali/foto-1.png"
         },
         {
           "id": "brooks-b17",
@@ -1167,7 +1219,8 @@
           "file": "sellini/brooks-b17/3d/modello.glb",
           "foto": [
             "sellini/brooks-b17/foto/foto-1.png"
-          ]
+          ],
+          "zoom": "sellini/brooks-b17/foto/originali/foto-1.png"
         },
         {
           "id": "ergon-sr-pro",
@@ -1188,7 +1241,8 @@
           "file": "sellini/ergon-sr-pro/3d/modello.glb",
           "foto": [
             "sellini/ergon-sr-pro/foto/foto-1.png"
-          ]
+          ],
+          "zoom": "sellini/ergon-sr-pro/foto/originali/foto-1.jpg"
         },
         {
           "id": "fabric-scoop",
@@ -1209,7 +1263,8 @@
           "file": "sellini/fabric-scoop/3d/modello.glb",
           "foto": [
             "sellini/fabric-scoop/foto/foto-1.png"
-          ]
+          ],
+          "zoom": "sellini/fabric-scoop/foto/originali/foto-1.png"
         },
         {
           "id": "fizik-antares-versus-evo",
@@ -1230,7 +1285,8 @@
           "file": "sellini/fizik-antares-versus-evo/3d/modello.glb",
           "foto": [
             "sellini/fizik-antares-versus-evo/foto/foto-1.png"
-          ]
+          ],
+          "zoom": "sellini/fizik-antares-versus-evo/foto/originali/foto-1.png"
         },
         {
           "id": "prologo-dimension",
@@ -1251,7 +1307,8 @@
           "file": "sellini/prologo-dimension/3d/modello.glb",
           "foto": [
             "sellini/prologo-dimension/foto/foto-1.png"
-          ]
+          ],
+          "zoom": "sellini/prologo-dimension/foto/originali/foto-1.png"
         },
         {
           "id": "selle-italia-slr-boost-superflow",
@@ -1272,7 +1329,8 @@
           "file": "sellini/selle-italia-slr-boost-superflow/3d/modello.glb",
           "foto": [
             "sellini/selle-italia-slr-boost-superflow/foto/foto-1.png"
-          ]
+          ],
+          "zoom": "sellini/selle-italia-slr-boost-superflow/foto/originali/foto-1.jpg"
         },
         {
           "id": "selle-san-marco-shortfit-2-0",
@@ -1293,7 +1351,8 @@
           "file": "sellini/selle-san-marco-shortfit-2-0/3d/modello.glb",
           "foto": [
             "sellini/selle-san-marco-shortfit-2-0/foto/foto-1.png"
-          ]
+          ],
+          "zoom": "sellini/selle-san-marco-shortfit-2-0/foto/originali/foto-1.png"
         },
         {
           "id": "selle-smp-dynamic",
@@ -1314,7 +1373,8 @@
           "file": "sellini/selle-smp-dynamic/3d/modello.glb",
           "foto": [
             "sellini/selle-smp-dynamic/foto/foto-1.png"
-          ]
+          ],
+          "zoom": "sellini/selle-smp-dynamic/foto/originali/foto-1.png"
         },
         {
           "id": "specialized-power-pro",
@@ -1335,7 +1395,8 @@
           "file": "sellini/specialized-power-pro/3d/modello.glb",
           "foto": [
             "sellini/specialized-power-pro/foto/foto-1.png"
-          ]
+          ],
+          "zoom": "sellini/specialized-power-pro/foto/originali/foto-1.jpg"
         },
         {
           "id": "wtb-volt",
@@ -1356,7 +1417,8 @@
           "file": "sellini/wtb-volt/3d/modello.glb",
           "foto": [
             "sellini/wtb-volt/foto/foto-1.png"
-          ]
+          ],
+          "zoom": "sellini/wtb-volt/foto/originali/foto-1.png"
         }
       ]
     }

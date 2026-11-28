@@ -40,7 +40,7 @@
  "co.sumAria": "Order summary",
  "co.pickup": "Collect from the shop: Viale Tommaso Tittoni, San Felice Circeo. Pay half now and the other half on collection.",
  "c.alt": "Dario on his bike wearing a helmet, smiling, in front of a group of kids on bikes",
- "c.eyebrow": "Contact · San Felice Circeo · Italy · Planet Earth",
+ "c.eyebrow": "Contact",
  "c.title": "HI,<br>I'M<br><span>DARIO.</span>",
  "c.lead": "Dario to my friends, and Dario to you too.<br>To everyone else: playboy, billionaire, philanthropist.",
  "c.info": "<b>Dario's</b> · Viale Tommaso Tittoni, 04017 San Felice Circeo (LT)<br>[PHONE] · [EMAIL]",
@@ -52,7 +52,7 @@
  "joke.next": "ANOTHER ONE!",
  "joke.close": "CLOSE",
  "done.eyebrow": "Order confirmed",
- "done.title": "THANK YOU!<br><span>YOUR BIKE IS IN THE WORKSHOP.</span>",
+ "done.title": "THANK YOU!<br><span>YOUR BIKE WILL SOON BE IN THE WORKSHOP.</span>",
  "done.note": "This is a prototype: the email on the right is a preview. On a real site the server would send it when you pay.",
  "done.again": "CONFIGURE ANOTHER BIKE",
  "mail.aria": "Confirmation email preview",
@@ -200,5 +200,6 @@
  "page.note-legali.title": "Legal notice",
  "page.note-legali.fun": "Our lawyer is drafting it in the saddle. So far all he's written is “notwithstanding the hill”.",
  "page.note-legali.hook": "In the meantime, final ruling, no appeal: a joke!",
- "hero.text": "Choose your frame, handlebar, pedals, wheels and saddle.<br>Spin the bike in 3D, change every colour and watch the price update as you build it.<br>Pay half now and half on delivery, then collect it from the shop, assembled and set up just for you.<br>And if you behave, we'll even throw in a gluten-free chocolate."
+ "hero.text": "Choose your frame, handlebar, pedals, wheels and saddle.<br>Spin the bike in 3D, change every colour and watch the price update as you build it.<br>Pay half now and half on delivery, then collect it from the shop, assembled and set up just for you.<br>And if you behave, we'll even throw in a gluten-free chocolate.",
+ "zoom.open": "Enlarge photo: {name}"
 }

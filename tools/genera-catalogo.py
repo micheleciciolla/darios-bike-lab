@@ -22,6 +22,10 @@ for key, label, folder in PARTS:
         fd = os.path.join(d, 'foto')
         if os.path.isdir(fd):
             o['foto'] = [f'{folder}/{mid}/foto/{f}' for f in sorted(os.listdir(fd)) if f.lower().endswith(IMG)]
+            od = os.path.join(fd, 'originali')   # originale in alta risoluzione, per lo schermo intero
+            if os.path.isdir(od):
+                orig = [f'{folder}/{mid}/foto/originali/{f}' for f in sorted(os.listdir(od)) if f.lower().endswith(IMG)]
+                if orig: o['zoom'] = orig[0]
         if info.get('gomma') == 'gravel': o['tread'] = True
         opts.append(o)
     opts.sort(key=lambda o: (o['brand'] != '', o['name'].lower()))

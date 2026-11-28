@@ -40,7 +40,7 @@
  "co.sumAria": "Riepilogo ordine",
  "co.pickup": "Ritiro in negozio: Viale Tommaso Tittoni, San Felice Circeo. Paghi metà ora e l'altra metà alla consegna.",
  "c.alt": "Dario in bici con il casco, sorridente, davanti a un gruppo di ragazzi in bici",
- "c.eyebrow": "Contatti · San Felice Circeo · Italia · Pianeta Terra",
+ "c.eyebrow": "Contatti",
  "c.title": "CIAO,<br>SONO<br><span>DARIO.</span>",
  "c.lead": "Per gli amici Dario, per te Dario.<br>Per gli altri: playboy, miliardario, filantropo.",
  "c.info": "<b>Dario's</b> · Viale Tommaso Tittoni, 04017 San Felice Circeo (LT)<br>[TELEFONO] · [EMAIL]",
@@ -52,7 +52,7 @@
  "joke.next": "UN'ALTRA!",
  "joke.close": "CHIUDI",
  "done.eyebrow": "Ordine confermato",
- "done.title": "GRAZIE!<br><span>LA TUA BICI È IN OFFICINA.</span>",
+ "done.title": "GRAZIE!<br><span>LA TUA BICI SARÀ PRESTO IN OFFICINA.</span>",
  "done.note": "Questo è un prototipo: l'email a destra è un'anteprima. In un sito reale la invierebbe il server al momento del pagamento.",
  "done.again": "CONFIGURA UN'ALTRA BICI",
  "mail.aria": "Anteprima email di conferma",
@@ -200,5 +200,6 @@
  "page.note-legali.title": "Note legali",
  "page.note-legali.fun": "Il nostro avvocato le sta scrivendo in sella. Per ora ha messo giù solo «fatta salva la salita».",
  "page.note-legali.hook": "Nel frattempo, sentenza inappellabile: barzelletta!",
- "hero.text": "Scegli telaio, manubrio, pedali, ruote e sellino.<br>Ruota la bici in 3D, cambia ogni colore e guarda il prezzo aggiornarsi mentre la costruisci.<br>Paghi metà ora e metà alla consegna, e la ritiri in negozio montata e regolata su di te.<br>E se fai la brava o il bravo, ti diamo anche un cioccolatino senza glutine."
+ "hero.text": "Scegli telaio, manubrio, pedali, ruote e sellino.<br>Ruota la bici in 3D, cambia ogni colore e guarda il prezzo aggiornarsi mentre la costruisci.<br>Paghi metà ora e metà alla consegna, e la ritiri in negozio montata e regolata su di te.<br>E se fai la brava o il bravo, ti diamo anche un cioccolatino senza glutine.",
+ "zoom.open": "Ingrandisci la foto: {name}"
 }

@@ -150,6 +150,15 @@ details.part > .optgrid, details.part > .sw{margin-top:12px}
 .optc span{font-weight:600;font-size:14px;line-height:1.25}
 .optc small{color:var(--mute);font-variant-numeric:tabular-nums}
 .optc:hover{border-color:var(--paper)}
+.optw{position:relative;min-width:0;display:grid}
+.optw > .optc{width:100%}
+.zoom{position:absolute;top:14px;right:16px;width:32px;height:32px;display:grid;place-items:center;background:var(--ink);color:var(--paper);border:1px solid #666;cursor:pointer;padding:0}
+.zoom:hover,.zoom:focus-visible{background:var(--wood-lt);color:var(--ink);border-color:var(--wood-lt)}
+.lightbox{position:fixed;inset:0;z-index:60;background:rgba(10,10,10,.92);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:56px 16px 24px}
+.lightbox[hidden]{display:none}
+.lightbox img{max-width:min(1400px,100%);max-height:calc(100vh - 140px);object-fit:contain;background:#FFF;padding:16px;box-sizing:border-box}
+.lightbox p{margin:0;color:var(--paper);font-family:var(--f-display);font-style:italic;font-size:20px;text-align:center}
+.lightbox .close{position:absolute;top:12px;right:16px;min-height:44px;padding:0 16px;background:var(--paper);color:var(--ink);border:0;cursor:pointer;font-family:var(--f-display);font-size:15px}
 .optc[aria-pressed="true"]{background:var(--paper);color:var(--ink);border-color:var(--paper)}
 .optc[aria-pressed="true"] b{color:var(--wood)}
 .optc[aria-pressed="true"] small{color:#555}
@@ -396,7 +405,7 @@ footer.bot b{font-family:var(--f-display);font-style:italic;font-weight:400;colo
   <div class="wrap contatti">
     <img src="img/dario.jpg" alt="Dario in bici con il casco, sorridente, davanti a un gruppo di ragazzi in bici" data-i18n-alt="c.alt" width="387" height="516" loading="lazy">
     <div class="ctext">
-      <span class="eyebrow" data-i18n="c.eyebrow">Contatti · San Felice Circeo · Italia · Pianeta Terra</span>
+      <span class="eyebrow" id="cEyebrow">Contatti</span>
       <h2 class="disp" data-i18n="c.title">CIAO,<br>SONO<br><span>DARIO.</span></h2>
       <p class="lead" data-i18n="c.lead">Per gli amici Dario, per te Dario.<br>Per gli altri: playboy, miliardario, filantropo.</p>
       <p data-i18n="c.bio">Pedalo da quando ho memoria e appena posso scappo in MTB sui sentieri del Promontorio del Circeo, con il mare da una parte e il lago di Paola dall'altra. Quando non sono in negozio alleno gruppi di ragazzi: insegno a cadere bene, a rialzarsi meglio e a rispettare questo territorio, che ci regala le salite più belle che conosca.</p>
@@ -418,6 +427,12 @@ footer.bot b{font-family:var(--f-display);font-style:italic;font-weight:400;colo
   </div>
 </section>
 
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lbCap" hidden>
+  <button type="button" class="close" id="lbClose" data-i18n="joke.close">CHIUDI</button>
+  <img id="lbImg" alt="">
+  <p id="lbCap"></p>
+</div>
+
 <div class="modal" id="jokeModal" hidden>
   <div class="mbox" role="dialog" aria-modal="true" aria-labelledby="jokeLabel">
     <span class="eyebrow" id="jokeLabel"></span>
@@ -433,7 +448,7 @@ footer.bot b{font-family:var(--f-display);font-style:italic;font-weight:400;colo
     <div class="done">
       <div style="display:flex;flex-direction:column;gap:18px">
         <span class="eyebrow" data-i18n="done.eyebrow">Ordine confermato</span>
-        <h2 class="disp" data-i18n="done.title">GRAZIE!<br><span>LA TUA BICI È IN OFFICINA.</span></h2>
+        <h2 class="disp" data-i18n="done.title">GRAZIE!<br><span>LA TUA BICI SARÀ PRESTO IN OFFICINA.</span></h2>
         <p style="margin:0;color:#E2E2E2;font-size:18px" id="doneText"></p>
         <p class="note" data-i18n="done.note">Questo è un prototipo: l'email a destra è un'anteprima. In un sito reale la invierebbe il server al momento del pagamento.</p>
         <div class="actions"><button class="btn btn-solid" id="again" data-i18n="done.again">CONFIGURA UN'ALTRA BICI</button></div>
@@ -553,7 +568,9 @@ function go(v){
 document.addEventListener('click', e=>{ const b=e.target.closest('[data-go]'); if(b){ e.preventDefault(); go(b.dataset.go); } });
 /* Link del footer: aprono una pagina "in costruzione" */
 const PAGES = {'chi-siamo':1, 'dove-siamo':1, 'orari':1, 'contatti':1, 'garanzia':1, 'faq':1, 'privacy':1, 'cookie':1, 'termini':1, 'note-legali':1};   // testi in lang/*.json (page.<chiave>.title/fun/hook)
-function route(){ const k=location.hash.slice(1); if(k==='contatti'){ go('contatti'); return; } if(!PAGES[k]) return;
+function route(){ const k=location.hash.slice(1);
+  if(k==='contatti' || k==='chi-siamo'){   // stessa pagina di Dario, cambia solo l'occhiello
+    document.getElementById('cEyebrow').textContent = k==='contatti' ? t('c.eyebrow') : t('page.chi-siamo.title'); go('contatti'); return; } if(!PAGES[k]) return;
   document.getElementById('cantiereTitle').textContent=t(`page.${k}.title`).toUpperCase();
   document.getElementById('cantiereFun').textContent=t(`page.${k}.fun`); document.getElementById('cantiereHook').textContent=t(`page.${k}.hook`); go('cantiere'); }
 /* Barzellette: una a caso da models/barzellette.json, senza ripetere l'ultima */
@@ -571,6 +588,14 @@ document.getElementById('jokeClose').addEventListener('click', closeJoke);
 document.getElementById('jokeModal').addEventListener('click', e=>{ if(e.target.id==='jokeModal') closeJoke(); });
 document.addEventListener('keydown', e=>{ if(e.key==='Escape' && !document.getElementById('jokeModal').hidden) closeJoke(); });
 window.addEventListener('hashchange', route);
+/* Lente sui prodotti: foto originale a schermo intero */
+let zoomOpener = null;
+function openZoom(src, name){ const lb=document.getElementById('lightbox'), im=document.getElementById('lbImg');
+  im.src=src; im.alt=name; document.getElementById('lbCap').textContent=name; zoomOpener=document.activeElement; lb.hidden=false; document.getElementById('lbClose').focus(); }
+function closeZoom(){ const lb=document.getElementById('lightbox'); if(lb.hidden) return; lb.hidden=true; document.getElementById('lbImg').removeAttribute('src'); if(zoomOpener) zoomOpener.focus(); }
+document.getElementById('lbClose').addEventListener('click', closeZoom);
+document.getElementById('lightbox').addEventListener('click', e=>{ if(e.target.id==='lightbox') closeZoom(); });
+document.addEventListener('keydown', e=>{ if(e.key==='Escape') closeZoom(); });
 
 /* Icone diverse per tipo: corsa (piega da corsa, ruote sottili), gravel (gomme tassellate, piega svasata), città (telaio basso, manubrio alto, parafanghi e cestino) */
 function bikeIcon(fg, type){
@@ -643,7 +668,14 @@ function renderPanel(){
       const b=document.createElement('button'); b.className='optc'; b.setAttribute('aria-pressed', op.id===state.opt[p.key]);
       b.innerHTML = (op.foto && op.foto.length ? `<img src="models/${op.foto[0]}" alt="" loading="lazy">` : '') + `<b>${op.brand ? op.brand.toUpperCase() : t('opt.base')}</b><span>${op.brand ? op.model : t('model.'+op.id)}</span><small>${op.price? '+'+eur(op.price):t('opt.included')}</small>`;
       b.addEventListener('click',()=>{ state.opt[p.key]=op.id; fixColor(p.key); const sc=ob.scrollTop; renderPanel(); rebuild(); updatePrice(); const ng=document.querySelector('details[open] .optgrid'); if(ng) ng.scrollTop=sc; });
-      ob.appendChild(b);
+      if(op.foto && op.foto.length){   // lente: foto a schermo intero (bottone fratello, non dentro la scheda)
+        const w=document.createElement('div'); w.className='optw'; w.appendChild(b);
+        const z=document.createElement('button'); z.type='button'; z.className='zoom'; const nm=op.brand ? `${op.brand} ${op.model}` : t('model.'+op.id);
+        z.setAttribute('aria-label', t('zoom.open',{name:nm})); z.title=z.getAttribute('aria-label');
+        z.innerHTML='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M10.5 7.5v6M7.5 10.5h6"/></svg>';
+        z.addEventListener('click',()=>openZoom('models/'+(op.zoom||op.foto[0]), nm));
+        w.appendChild(z); ob.appendChild(w);
+      } else ob.appendChild(b);
     });
     const sw=document.createElement('div'); sw.className='sw'; sw.setAttribute('role','group'); sw.setAttribute('aria-label',t('aria.color',{part:pl}));
     availColors(o).forEach(cl=>{
@@ -970,8 +1002,8 @@ async function loadDisplays(){
 
 /* Bassotto: modello statico in uno di due punti del negozio (DOG_SPOTS).
    Il codice di camminata (DOG_PATH, updateDog) resta per un modello con ossa HEAD, TAIL, LEG_*. */
-const DOG_SPOTS = [ {x:-2.75, z:-2.45, ry:-2.3},    // davanti al frigo, vicino alla vetrina
-                    {x:-3.35, z:2.85, ry:-.6} ];     // tra lo scaffale dei caschi e il Chesterfield
+const DOG_SPOTS = [ {x:-1.5, z:.4},      // accanto alla pedana, a sinistra della bici
+                    {x:-1.25, z:0} ];
 const DOG_PATH = !has3D ? [] : [[-2.85,-2.45],[-2.6,-1.4],[-2.45,.2],[-2.45,1.35],[-2.5,2.5],[-3.15,2.75]].map(([x,z])=>new THREE.Vector2(x,z));
 let dog = null, dogStatic = null;
 async function loadDog(){
@@ -980,7 +1012,7 @@ async function loadDog(){
   try{
     const m = (await loadModel(CFG.dog)).clone(true); m.traverse(n=>{ if(n.isMesh){ n.castShadow=true; n.receiveShadow=true; } });
     const spot = DOG_SPOTS[Math.floor(Math.random()*DOG_SPOTS.length)];
-    m.position.set(spot.x,0,spot.z); m.rotation.y = spot.ry; scene.add(m); dogStatic = m;
+    m.position.set(spot.x,0,spot.z); m.rotation.y = Math.atan2(-(camera.position.z-spot.z), camera.position.x-spot.x); scene.add(m); dogStatic = m;
   } catch(e){ console.warn('Bassotto non caricato', e); }
 }
 // bassotto statico: si gira piano verso la telecamera (muso lungo +X del modello)
@@ -1040,7 +1072,7 @@ async function setLang(code){
   renderTypeCards(); renderPanel(); renderSummary(); updateSumTitle();
   document.getElementById('total').textContent = eur(shown); document.getElementById('pill').textContent = eur(shown);
   document.getElementById('payBtn').innerHTML = payLabel();
-  if(!document.getElementById('view-cantiere').hidden) route();
+  if(!document.getElementById('view-cantiere').hidden || !document.getElementById('view-contatti').hidden) route();
   if(!document.getElementById('jokeModal').hidden) closeJoke();
 }
 const langBtn = document.getElementById('langBtn'), langMenu = document.getElementById('langMenu');
@@ -1051,6 +1083,7 @@ document.addEventListener('click', e=>{ if(!langMenu.hidden && !e.target.closest
 document.addEventListener('keydown', e=>{ if(e.key==='Escape' && !langMenu.hidden){ toggleLang(false); langBtn.focus(); } });
 async function boot(){
   try{ await loadLang(savedLang()); }catch(e){ try{ await loadLang('it'); }catch(e2){} }
+  route();   // dopo i testi: le pagine del footer li usano
   init3D(); resetPrice();
   try{ const r = await fetch('models/catalogo.json'); if(!r.ok) throw new Error('HTTP '+r.status);
     const cat = await r.json(); CFG.parts = cat.parts; CFG.tires = cat.tires; CFG.tireByType = cat.tireByType; CFG.shop = cat.shop; CFG.dog = cat.dog; }
@@ -1060,5 +1093,5 @@ async function boot(){
   await Promise.all([rebuild(), loadShop()]);
   loadDog(); loadDisplays();
 }
-boot(); route();
+boot();
 </script>
