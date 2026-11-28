@@ -49,7 +49,15 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .top nav button.link:hover{color:var(--wood-lt)}
 .pricepill{font-family:var(--f-display);background:var(--paper);color:var(--ink);padding:0 16px;min-height:44px;border:0;cursor:pointer;font-variant-numeric:tabular-nums;display:inline-flex;align-items:center;gap:10px;font-size:16px;white-space:nowrap}
 .pricepill:hover{background:var(--wood-lt)}
-@media (max-width:760px){ .top nav .link{display:none} .brand .tag{display:none} }
+.langsw{position:relative}
+.langbtn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 12px;background:transparent;color:var(--paper);border:1px solid #555;cursor:pointer;font-family:var(--f-display);font-size:14px}
+.langbtn:hover,.langbtn[aria-expanded="true"]{border-color:var(--paper)}
+.flag{display:block;flex:none;box-shadow:0 0 0 1px rgba(255,255,255,.25)}
+.langmenu{position:absolute;right:0;top:calc(100% + 6px);margin:0;padding:6px;list-style:none;background:var(--ink);border:1px solid #555;min-width:170px;box-shadow:0 14px 30px rgba(0,0,0,.5);z-index:40}
+.langmenu button{display:flex;align-items:center;gap:10px;width:100%;min-height:40px;padding:0 10px;background:none;border:0;color:var(--paper);cursor:pointer;font:inherit;font-weight:600;text-align:left}
+.langmenu button:hover,.langmenu button[aria-checked="true"]{background:#2A2A2A}
+.langmenu button[aria-checked="true"] span{color:var(--wood-lt)}
+@media (max-width:760px){ .top nav .link{display:none} .brand .tag{display:none} .top nav{gap:10px} }
 
 /* Home */
 .hero{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));min-height:560px}
@@ -137,7 +145,7 @@ details.part[open]{gap:12px}
 details.part > .optgrid, details.part > .sw{margin-top:12px}
 .optgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;max-height:330px;overflow:auto;padding-right:4px}
 .optc{text-align:left;background:transparent;color:var(--paper);border:1px solid #555;padding:10px 12px;cursor:pointer;display:flex;flex-direction:column;gap:2px;min-height:64px;min-width:0}
-.optc img{width:100%;height:64px;object-fit:contain;margin-bottom:6px;background:rgba(255,255,255,.04)}
+.optc img{width:100%;height:72px;object-fit:contain;margin-bottom:6px;background:#F4F4F4;padding:6px;box-sizing:border-box}   /* prodotti quasi tutti neri: fondo chiaro */
 .optc b{font-family:var(--f-wide);font-weight:400;font-size:9px;letter-spacing:.16em;color:var(--wood-lt)}
 .optc span{font-weight:600;font-size:14px;line-height:1.25}
 .optc small{color:var(--mute);font-variant-numeric:tabular-nums}
@@ -257,14 +265,15 @@ footer.bot b{font-family:var(--f-display);font-style:italic;font-weight:400;colo
 
 <header class="top">
   <div class="wrap">
-    <button class="brand" data-go="home" aria-label="Torna alla home">
+    <button class="brand" data-go="home" aria-label="Torna alla home" data-i18n-aria="nav.homeAria">
       <span class="chip"><svg width="44" height="36" role="img" aria-label="Logo pedale"><use href="#pedal"/></svg></span>
-      <span><span class="name">DARIO'S</span><span class="tag">— bike lab · San Felice Circeo · Italia · Pianeta Terra —</span></span>
+      <span><span class="name">DARIO'S</span><span class="tag" data-i18n="brand.tag">— bike lab · San Felice Circeo · Italia · Pianeta Terra —</span></span>
     </button>
-    <nav aria-label="Principale">
-      <button class="link" data-go="home">Home</button>
-      <button class="link" data-go="config">Configuratore</button>
-      <button class="pricepill" data-go="checkout" id="cartBtn" aria-label="Carrello: vai al pagamento"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.6 12.2a1 1 0 0 0 1 .8h9.7a1 1 0 0 0 1-.8L21 7H6"/></svg><span id="pill">€ 0</span></button>
+    <nav aria-label="Principale" data-i18n-aria="nav.aria">
+      <button class="link" data-go="home" data-i18n="nav.home">Home</button>
+      <button class="link" data-go="config" data-i18n="nav.config">Configuratore</button>
+      <div class="langsw"><button type="button" class="langbtn" id="langBtn" aria-haspopup="true" aria-expanded="false" aria-controls="langMenu" aria-label="Lingua: Italiano"><span id="langFlag"><svg class="flag" viewBox="0 0 3 2" width="24" height="16" aria-hidden="true"><rect width="3" height="2" fill="#fff"/><rect width="1" height="2" fill="#009246"/><rect x="2" width="1" height="2" fill="#CE2B37"/></svg></span><span id="langCode">IT</span></button><ul class="langmenu" id="langMenu" role="menu" hidden><li><button type="button" role="menuitemradio" data-lang="it" lang="it"><svg class="flag" viewBox="0 0 3 2" width="24" height="16" aria-hidden="true"><rect width="3" height="2" fill="#fff"/><rect width="1" height="2" fill="#009246"/><rect x="2" width="1" height="2" fill="#CE2B37"/></svg><span>Italiano</span></button></li><li><button type="button" role="menuitemradio" data-lang="en" lang="en"><svg class="flag" viewBox="0 0 3 2" width="24" height="16" aria-hidden="true"><clipPath id="ukc"><path d="M0,0 v30 h60 v-30 z"/></clipPath><g clip-path="url(#ukc)" transform="scale(.05)"><path d="M0,0 v30 h60 v-30 z" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#C8102E" stroke-width="2.4"/><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/></g></svg><span>English</span></button></li><li><button type="button" role="menuitemradio" data-lang="fr" lang="fr"><svg class="flag" viewBox="0 0 3 2" width="24" height="16" aria-hidden="true"><rect width="3" height="2" fill="#fff"/><rect width="1" height="2" fill="#0055A4"/><rect x="2" width="1" height="2" fill="#EF4135"/></svg><span>Français</span></button></li><li><button type="button" role="menuitemradio" data-lang="de" lang="de"><svg class="flag" viewBox="0 0 3 2" width="24" height="16" aria-hidden="true"><rect width="3" height="2" fill="#FFCE00"/><rect width="3" height=".667" fill="#000"/><rect y=".667" width="3" height=".667" fill="#DD0000"/></svg><span>Deutsch</span></button></li><li><button type="button" role="menuitemradio" data-lang="es" lang="es"><svg class="flag" viewBox="0 0 3 2" width="24" height="16" aria-hidden="true"><rect width="3" height="2" fill="#AA151B"/><rect y=".5" width="3" height="1" fill="#F1BF00"/></svg><span>Español</span></button></li><li><button type="button" role="menuitemradio" data-lang="ru" lang="ru"><svg class="flag" viewBox="0 0 3 2" width="24" height="16" aria-hidden="true"><rect width="3" height="2" fill="#D52B1E"/><rect width="3" height="1.333" fill="#0039A6"/><rect width="3" height=".667" fill="#fff"/></svg><span>Русский</span></button></li></ul></div>
+      <button class="pricepill" data-go="checkout" id="cartBtn" aria-label="Carrello: vai al pagamento" data-i18n-aria="nav.cart"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.6 12.2a1 1 0 0 0 1 .8h9.7a1 1 0 0 0 1-.8L21 7H6"/></svg><span id="pill">€ 0</span></button>
     </nav>
   </div>
 </header>
@@ -275,12 +284,12 @@ footer.bot b{font-family:var(--f-display);font-style:italic;font-weight:400;colo
   <div class="hero-solo">
     <div class="wrap">
       <div class="copy">
-        <span class="eyebrow">Configuratore 3D · San Felice Circeo · Italia · Pianeta Terra</span>
-        <h1 class="disp">ESCI DAL SENTIERO.<br><span>DISEGNA LA TUA.</span></h1>
-        <p>Scegli telaio, manubrio, pedali, ruote e sellino.<br>Ruota la bici in 3D, cambia ogni colore e guarda il prezzo aggiornarsi mentre la costruisci.<br>Paghi metà ora e metà alla consegna, e la ritiri in negozio montata e regolata su di te.<br>E se fai la brava o il bravo, ti diamo anche un cioccolatino senza glutine.</p>
+        <span class="eyebrow" data-i18n="hero.eyebrow">Configuratore 3D · San Felice Circeo · Italia · Pianeta Terra</span>
+        <h1 class="disp" data-i18n="hero.title">ESCI DAL SENTIERO.<br><span>DISEGNA LA TUA.</span></h1>
+        <p data-i18n="hero.text">Scegli telaio, manubrio, pedali, ruote e sellino.<br>Ruota la bici in 3D, cambia ogni colore e guarda il prezzo aggiornarsi mentre la costruisci.<br>Paghi metà ora e metà alla consegna, e la ritiri in negozio montata e regolata su di te.<br>E se fai la brava o il bravo, ti diamo anche un cioccolatino senza glutine.</p>
         <div class="ctas">
-          <button class="btn btn-solid" data-go="config">INIZIA A CONFIGURARE</button>
-          <a class="btn btn-ghost" href="#come-funziona">COME FUNZIONA</a>
+          <button class="btn btn-solid" data-go="config" data-i18n="hero.cta">INIZIA A CONFIGURARE</button>
+          <a class="btn btn-ghost" href="#come-funziona" data-i18n="hero.how">COME FUNZIONA</a>
         </div>
       </div>
     </div>
@@ -289,8 +298,8 @@ footer.bot b{font-family:var(--f-display);font-style:italic;font-weight:400;colo
   <div class="types wood">
     <div class="wrap">
       <div class="head">
-        <h2 class="disp">SCEGLI LA TUA BICI</h2>
-        <span class="eyebrow" style="color:#F3E3CF">Strada · Sterrato · Città</span>
+        <h2 class="disp" data-i18n="types.title">SCEGLI LA TUA BICI</h2>
+        <span class="eyebrow" style="color:#F3E3CF" data-i18n="types.eyebrow">Strada · Sterrato · Città</span>
       </div>
       <div class="grid" id="typeCards"></div>
     </div>
@@ -298,12 +307,12 @@ footer.bot b{font-family:var(--f-display);font-style:italic;font-weight:400;colo
 
   <div class="how" id="come-funziona">
     <div class="wrap">
-      <h2 class="disp" style="font-size:clamp(28px,4vw,44px);margin-bottom:24px">COME FUNZIONA</h2>
+      <h2 class="disp" style="font-size:clamp(28px,4vw,44px);margin-bottom:24px" data-i18n="how.title">COME FUNZIONA</h2>
       <ol>
-        <li><b>Scegli il tipo</b><span>Corsa, gravel o città: parti dalla base giusta.</span></li>
-        <li><b>Personalizza</b><span>Ogni componente e ogni colore, con la bici in 3D davanti a te.</span></li>
-        <li><b>Paga metà</b><span>Metà ora online, metà al ritiro in negozio.</span></li>
-        <li><b>Ritira in negozio</b><span>Ti scriviamo quando è pronta: la provi, la regoliamo e si parte.</span></li>
+        <li><b data-i18n="how.1t">Scegli il tipo</b><span data-i18n="how.1d">Corsa, gravel o città: parti dalla base giusta.</span></li>
+        <li><b data-i18n="how.2t">Personalizza</b><span data-i18n="how.2d">Ogni componente e ogni colore, con la bici in 3D davanti a te.</span></li>
+        <li><b data-i18n="how.3t">Paga metà</b><span data-i18n="how.3d">Metà ora online, metà al ritiro in negozio.</span></li>
+        <li><b data-i18n="how.4t">Ritira in negozio</b><span data-i18n="how.4d">Ti scriviamo quando è pronta: la provi, la regoliamo e si parte.</span></li>
       </ol>
     </div>
   </div>
@@ -312,25 +321,25 @@ footer.bot b{font-family:var(--f-display);font-style:italic;font-weight:400;colo
 <!-- CONFIG -->
 <section id="view-config" hidden>
   <div class="wrap">
-    <div class="steps" aria-label="Avanzamento"><span class="done">1 · BICI</span><span class="on">2 · PERSONALIZZA</span><span>3 · PAGAMENTO</span><span>4 · CONFERMA</span></div>
+    <div class="steps" aria-label="Avanzamento" data-i18n-aria="steps.aria"><span class="done" data-i18n="step.1">1 · BICI</span><span class="on" data-i18n="step.2">2 · PERSONALIZZA</span><span data-i18n="step.3">3 · PAGAMENTO</span><span data-i18n="step.4">4 · CONFERMA</span></div>
     <div class="cfg">
       <div class="viewer">
-        <div class="bar"><span class="eyebrow" id="vTitle">Corsa · Anteprima 3D</span>
+        <div class="bar"><span class="eyebrow" id="vTitle"></span>
           <div class="vctl">
-            <button id="bSpin" aria-pressed="true">Rotazione auto</button>
-            <button data-view="side">Lato</button>
-            <button data-view="front">Fronte</button>
-            <button data-view="top">Alto</button>
+            <button id="bSpin" aria-pressed="true" data-i18n="view.spin">Rotazione auto</button>
+            <button data-view="side" data-i18n="view.side">Lato</button>
+            <button data-view="front" data-i18n="view.front">Fronte</button>
+            <button data-view="top" data-i18n="view.top">Alto</button>
           </div>
         </div>
-        <div id="stage"><div class="loading" id="loading" hidden><span class="spin"></span> Carico i modelli 3D…</div><span class="hint">Trascina per ruotare · rotella per zoom</span></div>
+        <div id="stage"><div class="loading" id="loading" hidden><span class="spin"></span> <span data-i18n="view.loading">Carico i modelli 3D…</span></div><span class="hint" data-i18n="view.hint">Trascina per ruotare · rotella per zoom</span></div>
       </div>
       <div class="panel">
-        <div class="seg" role="group" aria-label="Tipo di bici" id="seg"></div>
+        <div class="seg" role="group" aria-label="Tipo di bici" data-i18n-aria="cfg.typeAria" id="seg"></div>
         <div id="parts"></div>
-        <div class="total"><span class="lbl">TOTALE</span><span class="val" id="total">€ 0</span></div>
-        <p class="note">Prezzi indicativi di listino, IVA inclusa, da verificare con i fornitori. I colori con il segno + costano un piccolo extra. I modelli 3D riproducono la forma tipica di ogni componente, senza loghi.</p>
-        <div class="actions"><button class="btn btn-solid" data-go="checkout" style="flex:1">VAI AL PAGAMENTO →</button></div>
+        <div class="total"><span class="lbl" data-i18n="cfg.total">TOTALE</span><span class="val" id="total">€ 0</span></div>
+        <p class="note" data-i18n="cfg.note">Prezzi indicativi di listino, IVA inclusa, da verificare con i fornitori. I colori con il segno + costano un piccolo extra. I modelli 3D riproducono la forma tipica di ogni componente, senza loghi.</p>
+        <div class="actions"><button class="btn btn-solid" data-go="checkout" style="flex:1" data-i18n="cfg.checkout">VAI AL PAGAMENTO →</button></div>
       </div>
     </div>
   </div>
@@ -339,43 +348,43 @@ footer.bot b{font-family:var(--f-display);font-style:italic;font-weight:400;colo
 <!-- CHECKOUT -->
 <section id="view-checkout" hidden>
   <div class="wrap">
-    <div class="steps"><span class="done">1 · BICI</span><span class="done">2 · PERSONALIZZA</span><span class="on">3 · PAGAMENTO</span><span>4 · CONFERMA</span></div>
+    <div class="steps"><span class="done" data-i18n="step.1">1 · BICI</span><span class="done" data-i18n="step.2">2 · PERSONALIZZA</span><span class="on" data-i18n="step.3">3 · PAGAMENTO</span><span data-i18n="step.4">4 · CONFERMA</span></div>
     <div class="co">
       <div>
-        <h2 class="disp">PAGAMENTO</h2>
-        <div class="demo">Pagamento simulato: nessun addebito reale. Non inserire i dati della tua carta vera, altrimenti mi ci compro le carte dei Pokémon.</div>
+        <h2 class="disp" data-i18n="co.title">PAGAMENTO</h2>
+        <div class="demo" data-i18n="co.demo">Pagamento simulato: nessun addebito reale. Non inserire i dati della tua carta vera, altrimenti mi ci compro le carte dei Pokémon.</div>
         <form id="payForm" novalidate>
           <fieldset>
-            <legend>I tuoi dati</legend>
+            <legend data-i18n="co.you">I tuoi dati</legend>
             <div class="row">
-              <div class="field"><label for="fName">NOME E COGNOME</label><input id="fName" autocomplete="name" required><span class="msg"></span></div>
-              <div class="field"><label for="fEmail">EMAIL</label><input id="fEmail" type="email" autocomplete="email" required aria-describedby="fEmailHint"><small class="hint" id="fEmailHint">Qui ti arriva il riepilogo dell'ordine, da portare in negozio al ritiro.</small><span class="msg"></span></div>
+              <div class="field"><label for="fName" data-i18n="f.name">NOME E COGNOME</label><input id="fName" autocomplete="name" required><span class="msg"></span></div>
+              <div class="field"><label for="fEmail" data-i18n="f.email">EMAIL</label><input id="fEmail" type="email" autocomplete="email" required aria-describedby="fEmailHint"><small class="hint" id="fEmailHint" data-i18n="f.emailHint">Qui ti arriva il riepilogo dell'ordine, da portare in negozio al ritiro.</small><span class="msg"></span></div>
             </div>
             <div class="row three">
-              <div class="field"><label for="fAddr">INDIRIZZO</label><input id="fAddr" autocomplete="street-address" required><span class="msg"></span></div>
-              <div class="field"><label for="fCap">CAP</label><input id="fCap" inputmode="numeric" autocomplete="postal-code" required><span class="msg"></span></div>
-              <div class="field"><label for="fCity">CITTÀ</label><input id="fCity" autocomplete="address-level2" required><span class="msg"></span></div>
+              <div class="field"><label for="fAddr" data-i18n="f.addr">INDIRIZZO</label><input id="fAddr" autocomplete="street-address" required><span class="msg"></span></div>
+              <div class="field"><label for="fCap" data-i18n="f.cap">CAP</label><input id="fCap" inputmode="numeric" autocomplete="postal-code" required><span class="msg"></span></div>
+              <div class="field"><label for="fCity" data-i18n="f.city">CITTÀ</label><input id="fCity" autocomplete="address-level2" required><span class="msg"></span></div>
             </div>
           </fieldset>
           <fieldset>
-            <legend>Carta (di prova)</legend>
+            <legend data-i18n="co.card">Carta (di prova)</legend>
             <div class="row three">
-              <div class="field"><label for="fCard">NUMERO CARTA</label><input id="fCard" inputmode="numeric" autocomplete="off" placeholder="4242 4242 4242 4242" required><span class="msg"></span></div>
-              <div class="field"><label for="fExp">SCADENZA</label><input id="fExp" placeholder="MM/AA" autocomplete="off" required><span class="msg"></span></div>
-              <div class="field"><label for="fCvc">CVC</label><input id="fCvc" inputmode="numeric" autocomplete="off" placeholder="123" required><span class="msg"></span></div>
+              <div class="field"><label for="fCard" data-i18n="f.card">NUMERO CARTA</label><input id="fCard" inputmode="numeric" autocomplete="off" placeholder="4242 4242 4242 4242" required><span class="msg"></span></div>
+              <div class="field"><label for="fExp" data-i18n="f.exp">SCADENZA</label><input id="fExp" placeholder="MM/AA" data-i18n-ph="f.expPh" autocomplete="off" required><span class="msg"></span></div>
+              <div class="field"><label for="fCvc" data-i18n="f.cvc">CVC</label><input id="fCvc" inputmode="numeric" autocomplete="off" placeholder="123" required><span class="msg"></span></div>
             </div>
           </fieldset>
           <div class="actions">
-            <button type="submit" class="btn btn-solid" id="payBtn">PAGA METÀ ORA <span id="payAmt"></span></button>
-            <button type="button" class="btn btn-ghost" id="fillDemo">COMPILA DATI DI PROVA</button>
-            <button type="button" class="btn btn-ghost" data-go="config">← MODIFICA BICI</button>
+            <button type="submit" class="btn btn-solid" id="payBtn"><span data-i18n="co.pay">PAGA METÀ ORA</span> <span id="payAmt"></span></button>
+            <button type="button" class="btn btn-ghost" id="fillDemo" data-i18n="co.fill">COMPILA DATI DI PROVA</button>
+            <button type="button" class="btn btn-ghost" data-go="config" data-i18n="co.back">← MODIFICA BICI</button>
           </div>
         </form>
       </div>
-      <aside class="summary" aria-label="Riepilogo ordine">
+      <aside class="summary" aria-label="Riepilogo ordine" data-i18n-aria="co.sumAria">
         <h3 id="sumTitle">LA TUA BICI</h3>
         <div id="sumStage" class="sumstage"></div>
-        <p class="pickup">Ritiro in negozio: Viale Tommaso Tittoni, San Felice Circeo. Paghi metà ora e l'altra metà alla consegna.</p>
+        <p class="pickup" data-i18n="co.pickup">Ritiro in negozio: Viale Tommaso Tittoni, San Felice Circeo. Paghi metà ora e l'altra metà alla consegna.</p>
         <table id="sumTable"></table>
       </aside>
     </div>
@@ -385,14 +394,14 @@ footer.bot b{font-family:var(--f-display);font-style:italic;font-weight:400;colo
 <!-- CONTATTI -->
 <section id="view-contatti" hidden>
   <div class="wrap contatti">
-    <img src="img/dario.jpg" alt="Dario in bici con il casco, sorridente, davanti a un gruppo di ragazzi in bici" width="387" height="516" loading="lazy">
+    <img src="img/dario.jpg" alt="Dario in bici con il casco, sorridente, davanti a un gruppo di ragazzi in bici" data-i18n-alt="c.alt" width="387" height="516" loading="lazy">
     <div class="ctext">
-      <span class="eyebrow">Contatti · San Felice Circeo · Italia · Pianeta Terra</span>
-      <h2 class="disp">CIAO,<br>SONO<br><span>DARIO.</span></h2>
-      <p class="lead">Per gli amici Dario, per te Dario.<br>Per gli altri: playboy, miliardario, filantropo.</p>
-      <p>Pedalo da quando ho memoria e appena posso scappo in MTB sui sentieri del Promontorio del Circeo, con il mare da una parte e il lago di Paola dall'altra. Quando non sono in negozio alleno gruppi di ragazzi: insegno a cadere bene, a rialzarsi meglio e a rispettare questo territorio, che ci regala le salite più belle che conosca.</p>
-      <p class="cinfo"><b>Dario's</b> · Viale Tommaso Tittoni, 04017 San Felice Circeo (LT)<br>[TELEFONO] · [EMAIL]</p>
-      <div class="ctas"><button class="btn btn-solid" data-go="config">DISEGNA LA TUA BICI</button><button class="btn btn-ghost" data-go="home">TORNA ALLA HOME</button></div>
+      <span class="eyebrow" data-i18n="c.eyebrow">Contatti · San Felice Circeo · Italia · Pianeta Terra</span>
+      <h2 class="disp" data-i18n="c.title">CIAO,<br>SONO<br><span>DARIO.</span></h2>
+      <p class="lead" data-i18n="c.lead">Per gli amici Dario, per te Dario.<br>Per gli altri: playboy, miliardario, filantropo.</p>
+      <p data-i18n="c.bio">Pedalo da quando ho memoria e appena posso scappo in MTB sui sentieri del Promontorio del Circeo, con il mare da una parte e il lago di Paola dall'altra. Quando non sono in negozio alleno gruppi di ragazzi: insegno a cadere bene, a rialzarsi meglio e a rispettare questo territorio, che ci regala le salite più belle che conosca.</p>
+      <p class="cinfo" data-i18n="c.info"><b>Dario's</b> · Viale Tommaso Tittoni, 04017 San Felice Circeo (LT)<br>[TELEFONO] · [EMAIL]</p>
+      <div class="ctas"><button class="btn btn-solid" data-go="config" data-i18n="c.cta">DISEGNA LA TUA BICI</button><button class="btn btn-ghost" data-go="home">TORNA ALLA HOME</button></div>
     </div>
   </div>
 </section>
@@ -401,48 +410,48 @@ footer.bot b{font-family:var(--f-display);font-style:italic;font-weight:400;colo
 <section id="view-cantiere" hidden>
   <div class="wrap cantiere">
     <svg width="72" height="58" role="img" aria-label="Logo pedale"><use href="#pedal"/></svg>
-    <span class="eyebrow">Pagina in costruzione</span>
+    <span class="eyebrow" data-i18n="cant.eyebrow">Pagina in costruzione</span>
     <h2 class="disp" id="cantiereTitle">CHI SIAMO</h2>
-    <p>Stiamo preparando questa pagina. Nel frattempo puoi configurare la tua bici o passare a trovarci in negozio. <span id="cantiereFun"></span></p>
-    <p class="jokehook"><span id="cantiereHook"></span> <button type="button" class="linkbtn" id="jokeOpen">clicca qui</button></p>
-    <div class="actions"><button class="btn btn-solid" data-go="config">VAI AL CONFIGURATORE</button><button class="btn btn-ghost" data-go="home">TORNA ALLA HOME</button></div>
+    <p><span data-i18n="cant.text">Stiamo preparando questa pagina. Nel frattempo puoi configurare la tua bici o passare a trovarci in negozio.</span> <span id="cantiereFun"></span></p>
+    <p class="jokehook"><span id="cantiereHook"></span> <button type="button" class="linkbtn" id="jokeOpen" data-i18n="cant.click">clicca qui</button></p>
+    <div class="actions"><button class="btn btn-solid" data-go="config" data-i18n="cant.go">VAI AL CONFIGURATORE</button><button class="btn btn-ghost" data-go="home">TORNA ALLA HOME</button></div>
   </div>
 </section>
 
 <div class="modal" id="jokeModal" hidden>
   <div class="mbox" role="dialog" aria-modal="true" aria-labelledby="jokeLabel">
-    <span class="eyebrow" id="jokeLabel">Barzelletta n. <span id="jokeN"></span> di 100</span>
+    <span class="eyebrow" id="jokeLabel"></span>
     <p id="jokeText"></p>
-    <div class="actions"><button type="button" class="btn btn-solid" id="jokeNext">UN'ALTRA!</button><button type="button" class="btn btn-ghost" id="jokeClose">CHIUDI</button></div>
+    <div class="actions"><button type="button" class="btn btn-solid" id="jokeNext" data-i18n="joke.next">UN'ALTRA!</button><button type="button" class="btn btn-ghost" id="jokeClose" data-i18n="joke.close">CHIUDI</button></div>
   </div>
 </div>
 
 <!-- DONE -->
 <section id="view-done" hidden>
   <div class="wrap">
-    <div class="steps"><span class="done">1 · BICI</span><span class="done">2 · PERSONALIZZA</span><span class="done">3 · PAGAMENTO</span><span class="on">4 · CONFERMA</span></div>
+    <div class="steps"><span class="done" data-i18n="step.1">1 · BICI</span><span class="done" data-i18n="step.2">2 · PERSONALIZZA</span><span class="done" data-i18n="step.3">3 · PAGAMENTO</span><span class="on" data-i18n="step.4">4 · CONFERMA</span></div>
     <div class="done">
       <div style="display:flex;flex-direction:column;gap:18px">
-        <span class="eyebrow">Ordine confermato</span>
-        <h2 class="disp">GRAZIE!<br><span>LA TUA BICI È IN OFFICINA.</span></h2>
+        <span class="eyebrow" data-i18n="done.eyebrow">Ordine confermato</span>
+        <h2 class="disp" data-i18n="done.title">GRAZIE!<br><span>LA TUA BICI È IN OFFICINA.</span></h2>
         <p style="margin:0;color:#E2E2E2;font-size:18px" id="doneText"></p>
-        <p class="note">Questo è un prototipo: l'email a destra è un'anteprima. In un sito reale la invierebbe il server al momento del pagamento.</p>
-        <div class="actions"><button class="btn btn-solid" id="again">CONFIGURA UN'ALTRA BICI</button></div>
+        <p class="note" data-i18n="done.note">Questo è un prototipo: l'email a destra è un'anteprima. In un sito reale la invierebbe il server al momento del pagamento.</p>
+        <div class="actions"><button class="btn btn-solid" id="again" data-i18n="done.again">CONFIGURA UN'ALTRA BICI</button></div>
       </div>
-      <div class="mail" aria-label="Anteprima email di conferma">
+      <div class="mail" aria-label="Anteprima email di conferma" data-i18n-aria="mail.aria">
         <div class="mh">
-          <div><b>Da</b> Dario's &lt;ordini@[tuodominio].it&gt;</div>
-          <div><b>A</b> <span id="mTo"></span></div>
-          <div><b>Oggetto</b> <span id="mSubj"></span></div>
+          <div><b data-i18n="mail.from">Da</b> Dario's &lt;ordini@[tuodominio].it&gt;</div>
+          <div><b data-i18n="mail.to">A</b> <span id="mTo"></span></div>
+          <div><b data-i18n="mail.subj">Oggetto</b> <span id="mSubj"></span></div>
         </div>
         <div class="mb">
           <div class="mlogo"><span style="background:#fff;display:grid;place-items:center;width:34px;height:34px"><svg width="28" height="22" aria-hidden="true"><use href="#pedal"/></svg></span><span>DARIO'S</span></div>
           <p id="mHello"></p>
-          <p>Abbiamo ricevuto il tuo ordine. Ecco la bici che hai disegnato:</p>
-          <img id="mImg" alt="Anteprima della bici configurata">
+          <p data-i18n="mail.intro">Abbiamo ricevuto il tuo ordine. Ecco la bici che hai disegnato:</p>
+          <img id="mImg" alt="Anteprima della bici configurata" data-i18n-alt="mail.imgAlt">
           <table id="mTable"></table>
-          <p>Ti scriveremo appena la bici è montata e pronta per il ritiro in negozio, in Viale Tommaso Tittoni a San Felice Circeo. Porta con te questa email: l'altra metà la paghi lì.</p>
-          <p class="small">Pagamento simulato: nessun importo è stato addebitato. Dario's · Viale Tommaso Tittoni, 04017 San Felice Circeo (LT) · [TELEFONO]</p>
+          <p data-i18n="mail.outro">Ti scriveremo appena la bici è montata e pronta per il ritiro in negozio, in Viale Tommaso Tittoni a San Felice Circeo. Porta con te questa email: l'altra metà la paghi lì.</p>
+          <p class="small" data-i18n="mail.small">Pagamento simulato: nessun importo è stato addebitato. Dario's · Viale Tommaso Tittoni, 04017 San Felice Circeo (LT) · [TELEFONO]</p>
         </div>
       </div>
     </div>
@@ -454,15 +463,15 @@ footer.bot b{font-family:var(--f-display);font-style:italic;font-weight:400;colo
   <div class="wrap fgrid">
     <div class="fcol fbrand">
       <b class="fname">DARIO'S</b>
-      <span>Bike lab · bici su misura, da disegnare online e ritirare in negozio</span>
+      <span data-i18n="foot.tag">Bike lab · bici su misura, da disegnare online e ritirare in negozio</span>
       <span>Viale Tommaso Tittoni<br>04017 San Felice Circeo (LT)</span>
-      <span>[TELEFONO] · [EMAIL]</span>
+      <span data-i18n="foot.contact">[TELEFONO] · [EMAIL]</span>
     </div>
-    <nav class="fcol" aria-label="Negozio"><h4>Negozio</h4><a href="#chi-siamo">Chi siamo</a><a href="#dove-siamo">Dove siamo</a><a href="#orari">Orari di apertura</a></nav>
-    <nav class="fcol" aria-label="Assistenza"><h4>Assistenza</h4><a href="#contatti">Contatti</a><a href="#garanzia">Garanzia</a><a href="#faq">Domande frequenti</a></nav>
-    <nav class="fcol" aria-label="Informazioni legali"><h4>Legale</h4><a href="#privacy">Privacy</a><a href="#cookie">Cookie</a><a href="#termini">Termini e condizioni</a><a href="#note-legali">Note legali</a></nav>
+    <nav class="fcol" aria-label="Negozio" data-i18n-aria="foot.shop"><h4 data-i18n="foot.shop">Negozio</h4><a href="#chi-siamo" data-i18n="page.chi-siamo.title">Chi siamo</a><a href="#dove-siamo" data-i18n="page.dove-siamo.title">Dove siamo</a><a href="#orari" data-i18n="page.orari.title">Orari di apertura</a></nav>
+    <nav class="fcol" aria-label="Assistenza" data-i18n-aria="foot.help"><h4 data-i18n="foot.help">Assistenza</h4><a href="#contatti" data-i18n="page.contatti.title">Contatti</a><a href="#garanzia" data-i18n="page.garanzia.title">Garanzia</a><a href="#faq" data-i18n="page.faq.title">Domande frequenti</a></nav>
+    <nav class="fcol" aria-label="Informazioni legali" data-i18n-aria="foot.legalAria"><h4 data-i18n="foot.legal">Legale</h4><a href="#privacy" data-i18n="page.privacy.title">Privacy</a><a href="#cookie" data-i18n="page.cookie.title">Cookie</a><a href="#termini" data-i18n="page.termini.title">Termini e condizioni</a><a href="#note-legali" data-i18n="page.note-legali.title">Note legali</a></nav>
   </div>
-  <div class="wrap fbottom"><span>© Dario's · P. IVA: Dario non vuole rivelarla ;( · v0.0.2</span><span>Prezzi indicativi, IVA inclusa. Il divertimento ce lo metti tu.</span><span>Bassotto 3D: <a href="https://sketchfab.com/3d-models/dachshund-sculpt-d3a7b645e89244939ba15c3141cf94d0">“Dachshund Sculpt”</a> di Angelina (@angelinart), <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></span></div>
+  <div class="wrap fbottom"><span><span data-i18n="foot.copy">© Dario's · P. IVA: Dario non vuole rivelarla ;(</span> · v0.0.2</span><span data-i18n="foot.prices">Prezzi indicativi, IVA inclusa. Il divertimento ce lo metti tu.</span><span><span data-i18n="foot.dog">Bassotto 3D:</span> <a href="https://sketchfab.com/3d-models/dachshund-sculpt-d3a7b645e89244939ba15c3141cf94d0">“Dachshund Sculpt”</a> <span data-i18n="foot.by">di</span> Angelina (@angelinart), <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></span><span><span data-i18n="foot.photos">Foto</span>: <a href="https://commons.wikimedia.org/wiki/File:Kontact_Bicycle_Seat_Top.png">Kontact Bicycle Seat Top</a> (Rkclx, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>) · <a href="https://commons.wikimedia.org/wiki/File:ATEM_4S_Wheel_45,60_MM.jpg">ATEM 4S Wheel</a> (NICH_CYCLING, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>) · <a href="https://polyhaven.com/a/japanese_cedar_planks">Poly Haven</a> (CC0)</span></div>
 </footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -473,9 +482,9 @@ footer.bot b{font-family:var(--f-display);font-style:italic;font-weight:400;colo
 /* ---------- Catalogo: componenti, prezzi e file 3D stanno in models/catalogo.json ---------- */
 const CFG = {
   types: {
-    corsa:  { name:'Corsa',  base:990,  desc:'Leggera e veloce, per macinare chilometri su strada.' },
-    gravel: { name:'Gravel', base:1090, desc:"Dall'asfalto allo sterrato, senza fermarti." },
-    citta:  { name:'Città',  base:690,  desc:'Comoda ed elegante, con parafanghi, per ogni giorno.' }
+    corsa:  { base:990 },   // nome e descrizione: type.<chiave>.name/desc in lang/*.json
+    gravel: { base:1090 },
+    citta:  { base:690 }
   },
   parts: [], tires: {}, tireByType: {},  /* caricati da models/catalogo.json */
   colors: [
@@ -490,7 +499,27 @@ const CFG = {
     citta:  { opt:{frame:'base-alluminio',bar:'base-rialzato',pedals:'base-flat',wheels:'base-cerchio-basso',saddle:'base-comfort'}, col:{frame:'bianco',bar:'nero',pedals:'nero',wheels:'nero',saddle:'legno'} }
   }
 };
-const eur = n => new Intl.NumberFormat('it-IT',{style:'currency',currency:'EUR',maximumFractionDigits:0}).format(n);
+/* ---------- Lingue: testi in lang/<codice>.json, barzellette in lang/barzellette.<codice>.json (italiano: models/barzellette.json) ---------- */
+const LANGS = { it:'it-IT', en:'en-GB', fr:'fr-FR', de:'de-DE', es:'es-ES', ru:'ru-RU' };
+let LANG = 'it', L = {};
+const t = (k, v={}) => (L[k] ?? k).replace(/\{(\w+)\}/g, (_, x) => v[x] ?? '');
+async function loadLang(code){
+  if(!LANGS[code]) code = 'it';
+  const r = await fetch(`lang/${code}.json`); if(!r.ok) throw new Error('HTTP '+r.status);
+  L = await r.json(); LANG = code; document.documentElement.lang = code;
+  document.querySelectorAll('[data-i18n]').forEach(el => { const v = L[el.dataset.i18n]; if(v!=null) el.innerHTML = v; });
+  [['aria','aria-label'],['alt','alt'],['ph','placeholder']].forEach(([d,a]) => document.querySelectorAll(`[data-i18n-${d}]`).forEach(el => { const v = L[el.getAttribute('data-i18n-'+d)]; if(v!=null) el.setAttribute(a, v); }));
+  const btn = document.getElementById('langBtn'); const cur = document.querySelector(`.langmenu [data-lang="${code}"]`);
+  document.getElementById('langFlag').innerHTML = cur.querySelector('svg').outerHTML; document.getElementById('langCode').textContent = code.toUpperCase();
+  btn.setAttribute('aria-label', t('lang.label')+': '+cur.textContent);
+  document.querySelectorAll('.langmenu [data-lang]').forEach(b => b.setAttribute('aria-checked', b.dataset.lang===code));
+  jokes = null;
+}
+const eur = n => new Intl.NumberFormat(LANGS[LANG],{style:'currency',currency:'EUR',maximumFractionDigits:0}).format(n);
+const typeName = k => t(`type.${k}.name`);
+const lcFirst = x => LANG==='de' ? x : x.charAt(0).toLowerCase()+x.slice(1);   // in tedesco i nomi restano maiuscoli
+const colName = c => t('color.'+c.id);
+const optName = o => o.brand ? `${o.brand} ${o.model}` : `${t('model.'+o.id)} ${t('opt.baseSuffix')}`;
 const colorById = id => CFG.colors.find(c=>c.id===id);
 const optOf = (key,id) => CFG.parts.find(p=>p.key===key).options.find(o=>o.id===id);
 
@@ -498,10 +527,10 @@ let state = { type:'corsa', opt:{...CFG.defaults.corsa.opt}, col:{...CFG.default
 function setType(t){ state = { type:t, opt:{...CFG.defaults[t].opt}, col:{...CFG.defaults[t].col} }; renderPanel(); rebuild(); updatePrice(); }
 
 function lines(){
-  const out = [{label:'Bici '+CFG.types[state.type].name, detail:'Base', price:CFG.types[state.type].base, hex:null}];
+  const out = [{label:t('line.bike',{type:typeName(state.type)}), detail:t('line.base'), price:CFG.types[state.type].base, hex:null}];
   CFG.parts.forEach(p=>{
     const o = optOf(p.key,state.opt[p.key]); const c = colorById(state.col[p.key]);
-    out.push({label:p.label, detail:o.name+' · '+c.name, price:o.price + c.price, hex:c.hex});
+    out.push({label:t('part.'+p.key), detail:optName(o)+' · '+colName(c), price:o.price + c.price, hex:c.hex});
   });
   return out;
 }
@@ -519,31 +548,20 @@ function go(v){
   if(v==='config') stageHome.appendChild(stage);
   if(v==='config' || v==='checkout') requestAnimationFrame(onResize);
   if(v==='config'){ if(!started) updatePrice(); }
-  if(v==='checkout') renderSummary();
+  if(v==='checkout'){ if(!started) updatePrice(); renderSummary(); }
 }
 document.addEventListener('click', e=>{ const b=e.target.closest('[data-go]'); if(b){ e.preventDefault(); go(b.dataset.go); } });
 /* Link del footer: aprono una pagina "in costruzione" */
-const PAGES = {
-  'chi-siamo':['Chi siamo',"Siamo quelli che chiamano i clienti per nome e le bici per soprannome. La Pinarello del signor Aldo, per dire, risponde solo a «Principessa».","Ma se vuoi, intanto ti presentiamo il nostro umorismo:"],
-  'dove-siamo':['Dove siamo',"Indizio: se senti odore di catena appena oliata e qualcuno che discute di pressione delle gomme come fosse politica, sei arrivato.","Mentre cerchi parcheggio per la bici, ti racconto una barzelletta:"],
-  'orari':['Orari di apertura',"Siamo aperti quasi sempre. Tranne quando c'è vento a favore: lì chiudiamo un attimo e andiamo a pedalare.","Ma se vuoi ti racconto una barzelletta, a qualsiasi ora:"],
-  'contatti':['Contatti',"Se il telefono squilla a vuoto è perché siamo sotto una bici con le mani nere di grasso. Riprova tra un raggio e l'altro.","Nel frattempo ti racconto una barzelletta, al telefono veniamo male:"],
-  'garanzia':['Garanzia',"Copre tutto, tranne le cadute fatte per farsi vedere davanti al bar. Quelle le copre solo l'orgoglio.","Garanzia di risata, o la barzelletta te la cambiamo:"],
-  'faq':['Domande frequenti',"La domanda più frequente resta «Quanto pesa?». La risposta è sempre la stessa: «Meno di quanto hai mangiato a pranzo».","Domanda meno frequente ma più bella: «Me ne racconti una?»"],
-  'privacy':['Privacy',"I tuoi dati li custodiamo meglio delle chiavi del lucchetto. Che, a proposito, non troviamo da martedì.","Una barzelletta invece la raccontiamo a tutti, senza consenso informato:"],
-  'cookie':['Cookie',"Usiamo solo i cookie tecnici necessari. Quelli al cioccolato li ha finiti Dario stamattina.","Al posto dei biscotti, ti offriamo una barzelletta:"],
-  'termini':['Termini e condizioni',"Art. 1: chi rompe paga. Art. 2: chi buca ripara. Art. 3: chi arriva primo in cima offre il caffè a tutti.","Art. 4: chi legge fin qui ha diritto a una barzelletta."],
-  'note-legali':['Note legali',"Il nostro avvocato le sta scrivendo in sella. Per ora ha messo giù solo «fatta salva la salita».","Nel frattempo, sentenza inappellabile: barzelletta!"]
-};
-function route(){ const k=location.hash.slice(1); if(k==='contatti'){ go('contatti'); return; } if(!PAGES[k]) return; const [t,fun,hook]=PAGES[k];
-  document.getElementById('cantiereTitle').textContent=t.toUpperCase();
-  document.getElementById('cantiereFun').textContent=fun; document.getElementById('cantiereHook').textContent=hook; go('cantiere'); }
+const PAGES = {'chi-siamo':1, 'dove-siamo':1, 'orari':1, 'contatti':1, 'garanzia':1, 'faq':1, 'privacy':1, 'cookie':1, 'termini':1, 'note-legali':1};   // testi in lang/*.json (page.<chiave>.title/fun/hook)
+function route(){ const k=location.hash.slice(1); if(k==='contatti'){ go('contatti'); return; } if(!PAGES[k]) return;
+  document.getElementById('cantiereTitle').textContent=t(`page.${k}.title`).toUpperCase();
+  document.getElementById('cantiereFun').textContent=t(`page.${k}.fun`); document.getElementById('cantiereHook').textContent=t(`page.${k}.hook`); go('cantiere'); }
 /* Barzellette: una a caso da models/barzellette.json, senza ripetere l'ultima */
 let jokes = null, lastJoke = -1, jokeOpener = null;
 async function showJoke(){
-  try{ if(!jokes){ const r=await fetch('models/barzellette.json'); jokes = await r.json(); } }catch(e){ jokes = ["Il file delle barzellette è in officina. Questa era la barzelletta."]; }
+  try{ if(!jokes){ const r=await fetch(LANG==='it' ? 'models/barzellette.json' : `lang/barzellette.${LANG}.json`); jokes = await r.json(); } }catch(e){ jokes = [t('joke.missing')]; }
   let i; do { i=Math.floor(Math.random()*jokes.length); } while(jokes.length>1 && i===lastJoke);
-  lastJoke=i; document.getElementById('jokeText').textContent=jokes[i]; document.getElementById('jokeN').textContent=i+1;
+  lastJoke=i; document.getElementById('jokeText').textContent=jokes[i]; document.getElementById('jokeLabel').textContent=t('joke.label',{n:i+1,tot:jokes.length});
   const m=document.getElementById('jokeModal'); if(m.hidden){ jokeOpener=document.activeElement; m.hidden=false; } document.getElementById('jokeNext').focus();
 }
 function closeJoke(){ document.getElementById('jokeModal').hidden=true; if(jokeOpener) jokeOpener.focus(); }
@@ -594,16 +612,16 @@ function bikeIcon(fg, type){
 }
 const tc = document.getElementById('typeCards');
 function renderTypeCards(){ tc.innerHTML='';
-Object.entries(CFG.types).forEach(([k,t],i)=>{
+Object.keys(CFG.types).forEach((k,i)=>{
   const b=document.createElement('button'); b.className='tcard'+(i===0?' dark':'');
-  b.innerHTML = bikeIcon(i===0?'#FFFFFF':'#111111', k)+`<span class="t">${t.name.toUpperCase()}</span><span>${t.desc}</span><span class="from">DA <span class="eu">${eur(defaultTotal(k))}</span></span>`;
+  b.innerHTML = bikeIcon(i===0?'#FFFFFF':'#111111', k)+`<span class="t">${typeName(k).toUpperCase()}</span><span>${t(`type.${k}.desc`)}</span><span class="from">${t('types.from')} <span class="eu">${eur(defaultTotal(k))}</span></span>`;
   b.addEventListener('click',()=>{ setType(k); go('config'); });
   tc.appendChild(b);
 }); }
 
 const seg = document.getElementById('seg');
-Object.entries(CFG.types).forEach(([k,t])=>{
-  const b=document.createElement('button'); b.textContent=t.name; b.dataset.type=k;
+Object.keys(CFG.types).forEach(k=>{
+  const b=document.createElement('button'); b.textContent=typeName(k); b.dataset.type=k;
   b.addEventListener('click',()=>setType(k)); seg.appendChild(b);
 });
 
@@ -612,25 +630,25 @@ let openPart = 'frame';
 const availColors = o => { const l = o && o.colori; return (l && l.length) ? CFG.colors.filter(c => l.includes(c.name)) : CFG.colors; };
 function fixColor(key){ const av = availColors(optOf(key, state.opt[key])); if(!av.some(c=>c.id===state.col[key])) state.col[key] = av[0].id; }
 function renderPanel(){
-  seg.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed', b.dataset.type===state.type));
-  document.getElementById('vTitle').textContent = CFG.types[state.type].name+' · Anteprima 3D';
+  seg.querySelectorAll('button').forEach(b=>{ b.setAttribute('aria-pressed', b.dataset.type===state.type); b.textContent=typeName(b.dataset.type); });
+  document.getElementById('vTitle').textContent = t('viewer.title',{type:typeName(state.type)});
   const wrap = document.getElementById('parts'); wrap.innerHTML='';
   CFG.parts.forEach(p=>{
     const d=document.createElement('details'); d.className='part'; d.open = openPart===p.key;
     d.addEventListener('toggle',()=>{ if(d.open){ openPart=p.key; wrap.querySelectorAll('details').forEach(x=>{ if(x!==d) x.open=false; }); } });
     const o=optOf(p.key,state.opt[p.key]); const c=colorById(state.col[p.key]);
-    d.innerHTML = `<summary><span class="ph"><h3>${p.label.toUpperCase()}</h3><span class="sub">${o.name} · ${c.name} · ${eur(o.price+c.price)}</span></span></summary>`;
-    const ob=document.createElement('div'); ob.className='optgrid'; ob.setAttribute('role','group'); ob.setAttribute('aria-label',p.label+': marca e modello');
+    const pl=t('part.'+p.key); d.innerHTML = `<summary><span class="ph"><h3>${pl.toUpperCase()}</h3><span class="sub">${optName(o)} · ${colName(c)} · ${eur(o.price+c.price)}</span></span></summary>`;
+    const ob=document.createElement('div'); ob.className='optgrid'; ob.setAttribute('role','group'); ob.setAttribute('aria-label',t('aria.brandModel',{part:pl}));
     p.options.forEach(op=>{
       const b=document.createElement('button'); b.className='optc'; b.setAttribute('aria-pressed', op.id===state.opt[p.key]);
-      b.innerHTML = (op.foto && op.foto.length ? `<img src="models/${op.foto[0]}" alt="" loading="lazy">` : '') + `<b>${op.brand ? op.brand.toUpperCase() : 'BASE'}</b><span>${op.model}</span><small>${op.price? '+'+eur(op.price):'incluso'}</small>`;
+      b.innerHTML = (op.foto && op.foto.length ? `<img src="models/${op.foto[0]}" alt="" loading="lazy">` : '') + `<b>${op.brand ? op.brand.toUpperCase() : t('opt.base')}</b><span>${op.brand ? op.model : t('model.'+op.id)}</span><small>${op.price? '+'+eur(op.price):t('opt.included')}</small>`;
       b.addEventListener('click',()=>{ state.opt[p.key]=op.id; fixColor(p.key); const sc=ob.scrollTop; renderPanel(); rebuild(); updatePrice(); const ng=document.querySelector('details[open] .optgrid'); if(ng) ng.scrollTop=sc; });
       ob.appendChild(b);
     });
-    const sw=document.createElement('div'); sw.className='sw'; sw.setAttribute('role','group'); sw.setAttribute('aria-label',p.label+': colore');
+    const sw=document.createElement('div'); sw.className='sw'; sw.setAttribute('role','group'); sw.setAttribute('aria-label',t('aria.color',{part:pl}));
     availColors(o).forEach(cl=>{
       const b=document.createElement('button'); b.style.background=cl.hex; if(cl.price) b.classList.add('prem');
-      b.setAttribute('aria-label', cl.name+(cl.price?' (+'+eur(cl.price)+')':'')); b.title=b.getAttribute('aria-label');
+      b.setAttribute('aria-label', colName(cl)+(cl.price?' (+'+eur(cl.price)+')':'')); b.title=b.getAttribute('aria-label');
       b.setAttribute('aria-pressed', cl.id===state.col[p.key]);
       b.addEventListener('click',()=>{ state.col[p.key]=cl.id; renderPanel(); recolor(); updatePrice(); });
       sw.appendChild(b);
@@ -645,7 +663,7 @@ function updatePrice(){
   started = true;
   const target = totalPrice(); const from = shown; const t0 = performance.now(); const dur = from===0 ? 1100 : 400;
   const el = document.getElementById('total'); el.classList.remove('bump'); void el.offsetWidth; el.classList.add('bump');
-  const step = now => { const k=Math.min(1,(now-t0)/dur); shown = Math.round(from+(target-from)*(1-Math.pow(1-k,3)));
+  const step = () => { const k=Math.max(0,Math.min(1,(performance.now()-t0)/dur)); shown = Math.round(from+(target-from)*(1-Math.pow(1-k,3)));
     el.textContent = eur(shown); document.getElementById('pill').textContent = eur(shown);
     if(k<1) requestAnimationFrame(step); };
   requestAnimationFrame(step);
@@ -661,27 +679,27 @@ const NOMI_F = new Set(['beatrice','alice','irene','agnese','carmen','rachele','
 function giftHTML(){ const n=(document.getElementById('fName').value.trim().split(/\s+/)[0]||'').toLowerCase();
   if(!n) return '';
   const f = NOMI_F.has(n) || (n.endsWith('a') && !NOMI_M_A.has(n));
-  return `Un cioccolatino senza glutine, se fai ${f?'la brava':'il bravo'}`; }
+  return t(f ? 'gift.f' : 'gift.m'); }
 function tableHTML(){
   return lines().map(l=>`<tr><td>${l.hex?`<span class="dot" style="background:${l.hex}"></span>`:''}<b>${l.label}</b><br><span style="color:#666">${l.detail}</span></td><td>${eur(l.price)}</td></tr>`).join('')
-    + (giftHTML() ? `<tr><td><b>Omaggio</b><br><span style="color:#666">${giftHTML()}</span></td><td>${eur(0)}</td></tr>` : '')
-    + `<tr class="tot"><td>Totale</td><td>${eur(totalPrice())}</td></tr>`
-    + `<tr class="dep"><td><b>Metà ora (acconto ${Math.round(ACCONTO*100)}%)</b></td><td><b>${eur(deposit())}</b></td></tr>`
-    + `<tr><td>Metà alla consegna in negozio</td><td>${eur(totalPrice()-deposit())}</td></tr>`;
+    + (giftHTML() ? `<tr><td><b>${t('sum.gift')}</b><br><span style="color:#666">${giftHTML()}</span></td><td>${eur(0)}</td></tr>` : '')
+    + `<tr class="tot"><td>${t('sum.total')}</td><td>${eur(totalPrice())}</td></tr>`
+    + `<tr class="dep"><td><b>${t('sum.deposit',{pct:Math.round(ACCONTO*100)})}</b></td><td><b>${eur(deposit())}</b></td></tr>`
+    + `<tr><td>${t('sum.balance')}</td><td>${eur(totalPrice()-deposit())}</td></tr>`;
 }
 function renderSummary(){ document.getElementById('sumTable').innerHTML = tableHTML(); document.getElementById('payAmt').textContent = eur(deposit()); }
 
 /* ---------- Checkout ---------- */
 const form = document.getElementById('payForm');
 const rules = {
-  fName: v=>v.trim().length>=3 || 'Scrivi nome e cognome.',
-  fEmail: v=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) || "Controlla l'email, ad esempio nome@esempio.it.",
-  fAddr: v=>v.trim().length>=4 || "Scrivi l'indirizzo con il numero civico.",
-  fCap: v=>/^\d{4,5}$/.test(v.trim()) || 'Il CAP ha 4 o 5 cifre.',
-  fCity: v=>v.trim().length>=2 || 'Scrivi la città.',
-  fCard: v=>v.replace(/\s/g,'').length===16 && /^\d+$/.test(v.replace(/\s/g,'')) || 'Servono 16 cifre: usa 4242 4242 4242 4242.',
-  fExp: v=>/^(0[1-9]|1[0-2])\/\d{2}$/.test(v.trim()) || 'Formato MM/AA, ad esempio 12/28.',
-  fCvc: v=>/^\d{3}$/.test(v.trim()) || 'Il CVC ha 3 cifre.'
+  fName: v=>v.trim().length>=3 || t('v.name'),
+  fEmail: v=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) || t('v.email'),
+  fAddr: v=>v.trim().length>=4 || t('v.addr'),
+  fCap: v=>/^[A-Za-z0-9][A-Za-z0-9 -]{2,9}$/.test(v.trim()) || t('v.cap'),   // anche CAP esteri
+  fCity: v=>v.trim().length>=2 || t('v.city'),
+  fCard: v=>v.replace(/\s/g,'').length===16 && /^\d+$/.test(v.replace(/\s/g,'')) || t('v.card'),
+  fExp: v=>/^(0[1-9]|1[0-2])\/\d{2}$/.test(v.trim()) || t('v.exp'),
+  fCvc: v=>/^\d{3}$/.test(v.trim()) || t('v.cvc')
 };
 document.getElementById('fCard').addEventListener('input',e=>{ const d=e.target.value.replace(/\D/g,'').slice(0,16); e.target.value=d.replace(/(.{4})/g,'$1 ').trim(); });
 document.getElementById('fExp').addEventListener('input',e=>{ let d=e.target.value.replace(/\D/g,'').slice(0,4); if(d.length>2) d=d.slice(0,2)+'/'+d.slice(2); e.target.value=d; });
@@ -716,7 +734,7 @@ function check(id){
 Object.keys(rules).forEach(id=>document.getElementById(id).addEventListener('blur',()=>check(id)));
 // Titolo del riepilogo personalizzato con il nome del cliente
 function updateSumTitle(){ const n=document.getElementById('fName').value.trim().split(/\s+/)[0];
-  document.getElementById('sumTitle').textContent = n ? `LA TUA BICI, ${n.toUpperCase()}, COSÌ COME L'HAI PENSATA` : 'LA TUA BICI';
+  document.getElementById('sumTitle').textContent = n ? t('sum.titleName',{name:n.toUpperCase()}) : t('sum.title');
   document.getElementById('sumTable').innerHTML = tableHTML(); }   // l'omaggio dipende dal nome
 document.getElementById('fName').addEventListener('input', updateSumTitle);
 /* ---------- Email ----------
@@ -731,9 +749,9 @@ async function emailDomainOk(email){
   try{
     const r = await fetch('https://cloudflare-dns.com/dns-query?type=MX&name='+encodeURIComponent(dom), {headers:{accept:'application/dns-json'}});
     const j = await r.json();
-    if(j.Status===3) return {ok:false, msg:`Il dominio «${dom}» non esiste: controlla di averlo scritto bene.`};
+    if(j.Status===3) return {ok:false, msg:t('mail.noDomain',{d:dom})};
     const mx = (j.Answer||[]).some(a=>a.type===15);
-    return mx ? {ok:true} : {ok:false, msg:`Il dominio «${dom}» esiste ma non riceve email: controlla l'indirizzo.`};
+    return mx ? {ok:true} : {ok:false, msg:t('mail.noMx',{d:dom})};
   }catch(e){ return {ok:true, unchecked:true}; }   // controllo non disponibile qui: si prosegue
 }
 async function sendSummary(p){
@@ -748,34 +766,36 @@ form.addEventListener('submit',async e=>{
   const btn=document.getElementById('payBtn'), email=document.getElementById('fEmail').value.trim().toLowerCase();
   btn.disabled=true;
   if(email!==EMAIL_PROVA){
-    btn.innerHTML='<span class="spin"></span> CONTROLLO L\'EMAIL…';
+    btn.innerHTML='<span class="spin"></span> '+t('co.checking');
     const r = await emailDomainOk(email);
     if(!r.ok){ const f=document.getElementById('fEmail').closest('.field'); f.classList.add('bad'); f.querySelector('.msg').textContent=r.msg;
-      btn.disabled=false; btn.innerHTML='PAGA METÀ ORA <span id="payAmt">'+eur(deposit())+'</span>'; document.getElementById('fEmail').focus(); return; }
+      btn.disabled=false; btn.innerHTML=payLabel(); document.getElementById('fEmail').focus(); return; }
   }
-  btn.innerHTML='<span class="spin"></span> ELABORAZIONE…';
-  setTimeout(async ()=>{ btn.disabled=false; btn.innerHTML='PAGA METÀ ORA <span id="payAmt">'+eur(deposit())+'</span>'; await showDone(); }, 1200);
+  btn.innerHTML='<span class="spin"></span> '+t('co.processing');
+  setTimeout(async ()=>{ btn.disabled=false; btn.innerHTML=payLabel(); await showDone(); }, 1200);
 });
+const payLabel = () => `<span data-i18n="co.pay">${t('co.pay')}</span> <span id="payAmt">${eur(deposit())}</span>`;
 async function showDone(){
   const name=document.getElementById('fName').value.trim(); const email=document.getElementById('fEmail').value.trim();
   const num='BK-'+Math.floor(10000+Math.random()*90000);
-  const base = `Ordine ${num}: hai pagato metà, ${eur(deposit())}. L'altra metà, ${eur(totalPrice()-deposit())}, la paghi alla consegna in negozio.`;
+  const base = t('done.base',{num, paid:eur(deposit()), due:eur(totalPrice()-deposit())});
   document.getElementById('doneText').textContent = base;
   document.getElementById('mTo').textContent = email;
-  document.getElementById('mSubj').textContent = `Ordine ${num} confermato: la tua ${CFG.types[state.type].name.toLowerCase()} su misura`;
-  document.getElementById('mHello').textContent = `Ciao ${name.split(' ')[0]},`;
-  document.getElementById('mTable').innerHTML = lines().map(l=>`<tr><td>${l.label}: ${l.detail}</td><td>${eur(l.price)}</td></tr>`).join('')+(giftHTML() ? `<tr><td>Omaggio: ${giftHTML().toLowerCase()}</td><td>${eur(0)}</td></tr>` : '')+`<tr><td>Totale bici</td><td>${eur(totalPrice())}</td></tr><tr class="mt"><td>Pagato ora (metà)</td><td>${eur(deposit())}</td></tr><tr><td>Da pagare alla consegna</td><td>${eur(totalPrice()-deposit())}</td></tr>`;
+  document.getElementById('mSubj').textContent = t('mail.subject',{num, type:lcFirst(typeName(state.type))});
+  document.getElementById('mHello').textContent = t('mail.hello',{name:name.split(' ')[0]});
+  document.getElementById('mTable').innerHTML = lines().map(l=>`<tr><td>${l.label}: ${l.detail}</td><td>${eur(l.price)}</td></tr>`).join('')+(giftHTML() ? `<tr><td>${t('mail.gift',{gift:lcFirst(giftHTML())})}</td><td>${eur(0)}</td></tr>` : '')+`<tr><td>${t('mail.totalBike')}</td><td>${eur(totalPrice())}</td></tr><tr class="mt"><td>${t('mail.paidNow')}</td><td>${eur(deposit())}</td></tr><tr><td>${t('mail.due')}</td><td>${eur(totalPrice()-deposit())}</td></tr>`;
   const img=document.getElementById('mImg'); const shot=snapshot(); if(shot){ img.src=shot; img.hidden=false; } else img.hidden=true;
   go('done');
   // invio del riepilogo (non per l'email di prova)
   const dt=document.getElementById('doneText');
-  if(email.toLowerCase()===EMAIL_PROVA){ dt.textContent = base+` Email di prova: il riepilogo lo vedi qui accanto, non parte nessun messaggio.`; return; }
-  dt.textContent = base+` Sto inviando il riepilogo a ${email}…`;
-  const res = await sendSummary({ to_email:email, to_name:name.split(' ')[0], order_number:num, bike_type:CFG.types[state.type].name,
+  if(email.toLowerCase()===EMAIL_PROVA){ dt.textContent = base+t('done.test'); return; }
+  dt.textContent = base+t('done.sending',{email});
+  const res = await sendSummary({ to_email:email, to_name:name.split(' ')[0], order_number:num, bike_type:typeName(state.type), lang:LANG,
     subject:document.getElementById('mSubj').textContent, summary_html:document.getElementById('mTable').innerHTML,
-    summary: lines().map(l=>`${l.label}: ${l.detail} — ${eur(l.price)}`).join('\n')+(giftHTML() ? `\nOmaggio: ${giftHTML().toLowerCase()} — ${eur(0)}` : ''),
+    summary: lines().map(l=>`${l.label}: ${l.detail} — ${eur(l.price)}`).join('\n')+(giftHTML() ? `\n${t('mail.gift',{gift:lcFirst(giftHTML())})} — ${eur(0)}` : ''),
+    hello_text:t('mail.hello',{name:name.split(' ')[0]}), intro_text:t('mail.intro'), paid_text:t('mail.paidLine',{paid:eur(deposit()), due:eur(totalPrice()-deposit())}), outro_text:t('mail.outro'), footer_text:t('mail.small'),
     total:eur(totalPrice()), paid_now:eur(deposit()), due_at_pickup:eur(totalPrice()-deposit()), shop_address:'Viale Tommaso Tittoni, 04017 San Felice Circeo (LT)' });
-  dt.textContent = base + (res==='sent' ? ` Riepilogo inviato a ${email}.` : res==='fail' ? ` Non sono riuscito a inviare l'email a ${email}: il riepilogo è qui accanto, puoi salvarlo.` : ` L'invio delle email non è ancora attivo: il riepilogo per ${email} è qui accanto.`);
+  dt.textContent = base + t(res==='sent' ? 'done.sent' : res==='fail' ? 'done.fail' : 'done.off', {email});
 }
 document.getElementById('again').addEventListener('click',()=>{ form.reset(); updateSumTitle(); form.querySelectorAll('.field').forEach(f=>{f.classList.remove('bad');f.querySelector('.msg').textContent='';}); resetPrice(); go('home'); });
 
@@ -788,7 +808,7 @@ const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const TARGET = [0, .62, 0];
 
 function init3D(){
-  if(!has3D){ stage.insertAdjacentHTML('beforeend','<div class="fallback">Anteprima 3D non disponibile in questo browser. Puoi comunque configurare la bici e vedere il prezzo.</div>'); return; }
+  if(!has3D){ stage.insertAdjacentHTML('beforeend','<div class="fallback">'+t('err.no3d')+'</div>'); return; }
   renderer = new THREE.WebGLRenderer({antialias:true, preserveDrawingBuffer:true});
   renderer.setPixelRatio(Math.min(window.devicePixelRatio,2));
   renderer.setClearColor(0x2a2018);
@@ -907,7 +927,7 @@ async function rebuild(){
     if(bike) turn.remove(bike);   // le geometrie restano in cache, non vanno eliminate
     bike = b.group; turn.add(bike); current = b; wheels = b.wheels; cranks = b.crank ? [b.crank] : [];
     const f = stage.querySelector('.fallback'); if(f) f.remove();
-  } catch(e){ console.error(e); showStageMsg('Non riesco a caricare un modello 3D ('+e.message+').'); }
+  } catch(e){ console.error(e); showStageMsg(t('err.model',{msg:e.message})); }
   finally{ if(seq===buildSeq) setLoading(false); }
 }
 function recolor(){
@@ -1010,11 +1030,31 @@ function snapshot(){
   return url;
 }
 
+const LANG_KEY = 'darios-lang';
+function savedLang(){ const q=new URLSearchParams(location.search).get('lang'); if(q && LANGS[q]) return q;   // ?lang=en per i link diretti
+  try{ return localStorage.getItem(LANG_KEY) || 'it'; }catch(e){ return 'it'; } }
+// cambio lingua: ritraduce i testi fissi e ridisegna le parti generate dal codice
+async function setLang(code){
+  try{ await loadLang(code); try{ localStorage.setItem(LANG_KEY, LANG); }catch(e){} }catch(e){ console.warn('Lingua non caricata', e); return; }
+  if(!CFG.parts.length) return;
+  renderTypeCards(); renderPanel(); renderSummary(); updateSumTitle();
+  document.getElementById('total').textContent = eur(shown); document.getElementById('pill').textContent = eur(shown);
+  document.getElementById('payBtn').innerHTML = payLabel();
+  if(!document.getElementById('view-cantiere').hidden) route();
+  if(!document.getElementById('jokeModal').hidden) closeJoke();
+}
+const langBtn = document.getElementById('langBtn'), langMenu = document.getElementById('langMenu');
+function toggleLang(open){ langMenu.hidden = !open; langBtn.setAttribute('aria-expanded', open); if(open) (langMenu.querySelector('[aria-checked="true"]')||langMenu.querySelector('button')).focus(); }
+langBtn.addEventListener('click', e=>{ e.stopPropagation(); toggleLang(langMenu.hidden); });
+langMenu.addEventListener('click', e=>{ const b=e.target.closest('[data-lang]'); if(!b) return; toggleLang(false); langBtn.focus(); setLang(b.dataset.lang); });
+document.addEventListener('click', e=>{ if(!langMenu.hidden && !e.target.closest('.langsw')) toggleLang(false); });
+document.addEventListener('keydown', e=>{ if(e.key==='Escape' && !langMenu.hidden){ toggleLang(false); langBtn.focus(); } });
 async function boot(){
+  try{ await loadLang(savedLang()); }catch(e){ try{ await loadLang('it'); }catch(e2){} }
   init3D(); resetPrice();
   try{ const r = await fetch('models/catalogo.json'); if(!r.ok) throw new Error('HTTP '+r.status);
     const cat = await r.json(); CFG.parts = cat.parts; CFG.tires = cat.tires; CFG.tireByType = cat.tireByType; CFG.shop = cat.shop; CFG.dog = cat.dog; }
-  catch(e){ document.getElementById('parts').innerHTML = '<p class="note">Catalogo non disponibile ('+e.message+').</p>'; return; }
+  catch(e){ document.getElementById('parts').innerHTML = '<p class="note">'+t('err.catalog',{msg:e.message})+'</p>'; return; }
   renderTypeCards(); renderPanel(); document.getElementById('payAmt').textContent = eur(deposit());
   // 1) la bici configurata e la stanza, insieme; 2) poi, in parallelo e senza bloccare nulla, bassotto e bici esposte
   await Promise.all([rebuild(), loadShop()]);
