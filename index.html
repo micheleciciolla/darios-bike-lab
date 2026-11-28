@@ -438,7 +438,7 @@ footer.bot b{font-family:var(--f-display);font-style:italic;font-weight:400;colo
     <nav class="fcol" aria-label="Assistenza"><h4>Assistenza</h4><a href="#contatti">Contatti</a><a href="#spedizioni-resi">Spedizioni e resi</a><a href="#garanzia">Garanzia</a><a href="#faq">Domande frequenti</a></nav>
     <nav class="fcol" aria-label="Informazioni legali"><h4>Legale</h4><a href="#privacy">Privacy</a><a href="#cookie">Cookie</a><a href="#termini">Termini e condizioni</a><a href="#note-legali">Note legali</a></nav>
   </div>
-  <div class="wrap fbottom"><span>© Dario's · P. IVA: Dario non vuole rivelarla ;(</span><span>Prezzi indicativi, IVA inclusa. Il divertimento ce lo metti tu.</span></div>
+  <div class="wrap fbottom"><span>© Dario's · P. IVA: Dario non vuole rivelarla ;(</span><span>Prezzi indicativi, IVA inclusa. Il divertimento ce lo metti tu.</span><span>Bassotto 3D: <a href="https://sketchfab.com/3d-models/dachshund-sculpt-d3a7b645e89244939ba15c3141cf94d0">“Dachshund Sculpt”</a> di Angelina (@angelinart), <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></span></div>
 </footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -537,6 +537,7 @@ window.addEventListener('hashchange', route);
 
 /* Icone diverse per tipo: corsa (piega da corsa, ruote sottili), gravel (gomme tassellate, piega svasata), città (telaio basso, manubrio alto, parafanghi e cestino) */
 function bikeIcon(fg, type){
+  const ped=(x,y)=>`<path d="M${x} ${y} L${x+24} ${y+32}" stroke-width="8"/><rect x="${x+5}" y="${y+27}" width="40" height="12" rx="3" fill="${fg}" stroke="none"/><path d="M${x} ${y} L${x-24} ${y-32}" stroke-width="8"/><rect x="${x-45}" y="${y-39}" width="40" height="12" rx="3" fill="${fg}" stroke="none"/>`;
   const open = `<svg viewBox="0 0 420 250" style="width:100%;height:130px" aria-hidden="true" fill="none" stroke="${fg}" stroke-linecap="round" stroke-linejoin="round">`;
   if(type==='gravel') return open+`
     <circle cx="90" cy="172" r="66" stroke-width="16" stroke-dasharray="7 6"/><circle cx="90" cy="172" r="54" stroke-width="5"/>
@@ -546,7 +547,7 @@ function bikeIcon(fg, type){
     <path d="M300 104 L334 172" stroke-width="10"/><path d="M292 100 L310 106" stroke-width="7"/>
     <path d="M286 62 L302 52" stroke-width="8"/><path d="M302 52 Q330 46 334 62 Q336 80 352 92 M330 60 L344 54" stroke-width="7"/>
     <path d="M160 72 L204 74" stroke-width="10"/><path d="M182 74 L184 82" stroke-width="7"/>
-    <path d="M236 142 L262 122" stroke-width="13"/><circle cx="200" cy="178" r="13" stroke-width="6"/></svg>`;
+    <path d="M236 142 L262 122" stroke-width="13"/>${ped(200,178)}<circle cx="200" cy="178" r="13" stroke-width="6"/></svg>`;
   if(type==='citta'){  // bici olandese: telaio basso curvo, manubrio alto all'indietro, carter, portapacchi, cestino con i fiori
     const fl=(x,y,c)=>`<g stroke="none"><circle cx="${x}" cy="${y-9}" r="8" fill="${c}"/><circle cx="${x+9}" cy="${y}" r="8" fill="${c}"/><circle cx="${x}" cy="${y+9}" r="8" fill="${c}"/><circle cx="${x-9}" cy="${y}" r="8" fill="${c}"/><circle cx="${x}" cy="${y}" r="6" fill="#F2C200"/></g>`;
     return open+`
@@ -561,7 +562,7 @@ function bikeIcon(fg, type){
     <path d="M312 70 L380 70 L370 116 L322 116 Z" stroke-width="6"/><path d="M318 86 L376 86 M321 101 L373 101 M334 70 L332 116 M350 70 L350 116 M366 70 L364 116" stroke-width="2.5"/>
     <path d="M330 70 Q326 52 334 40 M350 70 Q352 48 346 34 M368 70 Q374 54 370 44" stroke="#3B7A3A" stroke-width="3"/>
     ${fl(334,38,'#E8559A')}${fl(346,30,'#F2F2F2')}${fl(371,42,'#E84A3C')}
-    <circle cx="196" cy="176" r="14" stroke-width="6"/></svg>`;
+    ${ped(196,176)}<circle cx="196" cy="176" r="14" stroke-width="6"/></svg>`;
   }
   return open+`
     <circle cx="90" cy="170" r="70" stroke-width="5"/><circle cx="330" cy="170" r="70" stroke-width="5"/>
@@ -570,7 +571,7 @@ function bikeIcon(fg, type){
     <path d="M205 175 L306 98" stroke-width="15"/><path d="M306 98 L330 170" stroke-width="9"/>
     <path d="M298 70 L318 66" stroke-width="8"/><path d="M318 66 Q340 64 340 80 Q340 96 322 96 L314 90" stroke-width="7"/>
     <path d="M178 62 L174 52" stroke-width="9"/><path d="M150 50 Q172 46 198 52" stroke-width="9"/>
-    <circle cx="205" cy="175" r="14" stroke-width="6"/></svg>`;
+    ${ped(205,175)}<circle cx="205" cy="175" r="14" stroke-width="6"/></svg>`;
 }
 const tc = document.getElementById('typeCards');
 function renderTypeCards(){ tc.innerHTML='';
@@ -902,11 +903,16 @@ function updateDog(){
     if(dog.s>=dog.L){ dog.s=dog.L; dog.dir=-1; dog.pause=1.8; } if(dog.s<=0){ dog.s=0; dog.dir=1; dog.pause=1.8; } }
   const {p,d}=dogAt(dog.s); const fx=d.x*dog.dir, fz=d.y*dog.dir;
   m.position.set(p.x,0,p.y);
-  const target=Math.atan2(-fz,fx); let diff=target-m.rotation.y; diff=Math.atan2(Math.sin(diff),Math.cos(diff)); m.rotation.y+=diff*Math.min(1,dt*5);
+  let target=Math.atan2(-fz,fx);
+  if(!dog.head){   // modello senza testa separata: il bassotto si gira con tutto il corpo verso la telecamera
+    const cy=Math.atan2(-(camera.position.z-p.y), camera.position.x-p.x); let dd=Math.atan2(Math.sin(cy-target),Math.cos(cy-target));
+    target = moving ? target+Math.max(-.4,Math.min(.4,dd)) : cy; }
+  let diff=target-m.rotation.y; diff=Math.atan2(Math.sin(diff),Math.cos(diff)); m.rotation.y+=diff*Math.min(1,dt*5);
   if(moving) dog.phase+=dt*11;
   const sw=moving? Math.sin(dog.phase)*.55 : 0;
   if(dog.legs[0]){ dog.legs[0].rotation.z=sw; dog.legs[3].rotation.z=sw; dog.legs[1].rotation.z=-sw; dog.legs[2].rotation.z=-sw; }
   m.position.y = moving? Math.abs(Math.sin(dog.phase))*.006 : 0;
+  if(!dog.legs[0]) m.rotation.x = moving? Math.sin(dog.phase)*.035 : 0;   // andatura a papera del bassotto
   if(dog.tail) dog.tail.rotation.y=Math.sin(t*(moving?9:14))*.6;
   if(dog.head){
     let yaw=0, pitch=0;
