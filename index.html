@@ -166,6 +166,7 @@ form .row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 form .row.three{grid-template-columns:2fr 1fr 1fr}
 @media (max-width:560px){ form .row, form .row.three{grid-template-columns:minmax(0,1fr)} }
 .field{display:flex;flex-direction:column;gap:6px;margin-bottom:14px;min-width:0}
+.field .hint{font-size:13px;color:var(--mute)}
 .field label{font-family:var(--f-wide);font-size:10px;letter-spacing:.2em;color:var(--mute)}
 .field input{min-height:48px;padding:0 14px;background:var(--ink-2);color:var(--paper);border:1px solid #555;width:100%}
 .field input:focus{border-color:var(--paper)}
@@ -348,7 +349,7 @@ footer.bot b{font-family:var(--f-display);font-style:italic;font-weight:400;colo
             <legend>I tuoi dati</legend>
             <div class="row">
               <div class="field"><label for="fName">NOME E COGNOME</label><input id="fName" autocomplete="name" required><span class="msg"></span></div>
-              <div class="field"><label for="fEmail">EMAIL</label><input id="fEmail" type="email" autocomplete="email" required><span class="msg"></span></div>
+              <div class="field"><label for="fEmail">EMAIL</label><input id="fEmail" type="email" autocomplete="email" required aria-describedby="fEmailHint"><small class="hint" id="fEmailHint">Qui ti arriva il riepilogo dell'ordine, da portare in negozio al ritiro.</small><span class="msg"></span></div>
             </div>
             <div class="row three">
               <div class="field"><label for="fAddr">INDIRIZZO</label><input id="fAddr" autocomplete="street-address" required><span class="msg"></span></div>
@@ -771,6 +772,7 @@ async function showDone(){
   if(email.toLowerCase()===EMAIL_PROVA){ dt.textContent = base+` Email di prova: il riepilogo lo vedi qui accanto, non parte nessun messaggio.`; return; }
   dt.textContent = base+` Sto inviando il riepilogo a ${email}…`;
   const res = await sendSummary({ to_email:email, to_name:name.split(' ')[0], order_number:num, bike_type:CFG.types[state.type].name,
+    subject:document.getElementById('mSubj').textContent, summary_html:document.getElementById('mTable').innerHTML,
     summary: lines().map(l=>`${l.label}: ${l.detail} — ${eur(l.price)}`).join('\n')+(giftHTML() ? `\nOmaggio: ${giftHTML().toLowerCase()} — ${eur(0)}` : ''),
     total:eur(totalPrice()), paid_now:eur(deposit()), due_at_pickup:eur(totalPrice()-deposit()), shop_address:'Viale Tommaso Tittoni, 04017 San Felice Circeo (LT)' });
   dt.textContent = base + (res==='sent' ? ` Riepilogo inviato a ${email}.` : res==='fail' ? ` Non sono riuscito a inviare l'email a ${email}: il riepilogo è qui accanto, puoi salvarlo.` : ` L'invio delle email non è ancora attivo: il riepilogo per ${email} è qui accanto.`);

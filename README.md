@@ -56,4 +56,9 @@ Attenzione: sovrascrive i `.glb` in `models/`, compresi quelli consegnati dal gr
 
 - Con `prova@prova.it` non parte nessuna email: il sito mostra solo l'anteprima.
 - Con un'altra email il sito controlla prima che il dominio esista e riceva posta (record MX tramite il DNS pubblico di Cloudflare). Non può garantire che la singola casella esista.
-- L'invio vero usa [EmailJS](https://www.emailjs.com) (gratuito fino a 200 email al mese): crea un account, collega la casella del negozio, crea un template che usa le variabili `to_email`, `to_name`, `order_number`, `bike_type`, `summary`, `total`, `paid_now`, `due_at_pickup`, `shop_address`, poi inserisci le tre chiavi in `EMAILJS` dentro `index.html`.
+- L'invio vero usa [EmailJS](https://www.emailjs.com) (gratuito fino a 200 email al mese). Per attivarlo:
+  1. Crea un account su EmailJS e in **Email Services** collega la casella del negozio (es. Gmail): ottieni il **Service ID**.
+  2. In **Email Templates** crea un template, incolla in modalità Code il contenuto di [`tools/email-template.html`](tools/email-template.html), metti `{{subject}}` come oggetto e `{{to_email}}` come destinatario: ottieni il **Template ID**.
+  3. In **Account → General** copia la **Public Key**; in **Account → Security** limita l'invio al dominio `micheleciciolla.github.io`.
+  4. Inserisci le tre chiavi in `EMAILJS` dentro `index.html` (la Public Key è pubblica per scelta di EmailJS, si può committare).
+- Variabili inviate al template: `to_email`, `to_name`, `subject`, `order_number`, `bike_type`, `summary` (testo), `summary_html` (righe della tabella, da usare con tre graffe `{{{summary_html}}}`), `total`, `paid_now`, `due_at_pickup`, `shop_address`.
