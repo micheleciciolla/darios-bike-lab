@@ -638,9 +638,16 @@ function updatePrice(){
 /* Acconto pagato online; il saldo si paga al ritiro in negozio */
 const ACCONTO = 0.50;
 const deposit = (t = totalPrice()) => Math.round(t * ACCONTO);
+// Omaggio solo con il nome compilato; brava/bravo stimato dal nome (italiano: -a femminile, salvo eccezioni)
+const NOMI_M_A = new Set(['andrea','luca','nicola','mattia','elia','tobia','enea','battista','gianluca','giosuè','giona','geremia','isaia','zaccaria']);
+const NOMI_F = new Set(['beatrice','alice','irene','agnese','carmen','rachele','noemi','ester','matilde','adele','ines','miriam','nicole','chloe','denise','desirée','desiree','jasmine','gabrielle','arianne','consuelo','margot','rosy','sharon','swami','zoe','zoé','ruth','isabel','raquel','dafne','iris','lucrezia','béatrice','eleonor','eleonore','penelope','clio','beatriz','abigail','jennifer','vivien','vivienne','yasmine','annabel','michelle','rachel','esther']);
+function giftHTML(){ const n=(document.getElementById('fName').value.trim().split(/\s+/)[0]||'').toLowerCase();
+  if(!n) return '';
+  const f = NOMI_F.has(n) || (n.endsWith('a') && !NOMI_M_A.has(n));
+  return `Un cioccolatino, se fai ${f?'la brava':'il bravo'}`; }
 function tableHTML(){
   return lines().map(l=>`<tr><td>${l.hex?`<span class="dot" style="background:${l.hex}"></span>`:''}<b>${l.label}</b><br><span style="color:#666">${l.detail}</span></td><td>${eur(l.price)}</td></tr>`).join('')
-    + `<tr><td><b>Omaggio</b><br><span style="color:#666">Un cioccolatino, se fai il bravo</span></td><td>${eur(0)}</td></tr>`
+    + (giftHTML() ? `<tr><td><b>Omaggio</b><br><span style="color:#666">${giftHTML()}</span></td><td>${eur(0)}</td></tr>` : '')
     + `<tr class="tot"><td>Totale</td><td>${eur(totalPrice())}</td></tr>`
     + `<tr class="dep"><td><b>Metà ora (acconto ${Math.round(ACCONTO*100)}%)</b></td><td><b>${eur(deposit())}</b></td></tr>`
     + `<tr><td>Metà alla consegna in negozio</td><td>${eur(totalPrice()-deposit())}</td></tr>`;
@@ -692,7 +699,8 @@ function check(id){
 Object.keys(rules).forEach(id=>document.getElementById(id).addEventListener('blur',()=>check(id)));
 // Titolo del riepilogo personalizzato con il nome del cliente
 function updateSumTitle(){ const n=document.getElementById('fName').value.trim().split(/\s+/)[0];
-  document.getElementById('sumTitle').textContent = n ? `LA TUA BICI, ${n.toUpperCase()}, COSÌ COME L'HAI PENSATA` : 'LA TUA BICI'; }
+  document.getElementById('sumTitle').textContent = n ? `LA TUA BICI, ${n.toUpperCase()}, COSÌ COME L'HAI PENSATA` : 'LA TUA BICI';
+  document.getElementById('sumTable').innerHTML = tableHTML(); }   // l'omaggio dipende dal nome
 document.getElementById('fName').addEventListener('input', updateSumTitle);
 /* ---------- Email ----------
    1) Se l'email non è quella di prova, si controlla che il dominio esista e riceva posta (record MX via DNS pubblico).
@@ -739,7 +747,7 @@ async function showDone(){
   document.getElementById('mTo').textContent = email;
   document.getElementById('mSubj').textContent = `Ordine ${num} confermato: la tua ${CFG.types[state.type].name.toLowerCase()} su misura`;
   document.getElementById('mHello').textContent = `Ciao ${name.split(' ')[0]},`;
-  document.getElementById('mTable').innerHTML = lines().map(l=>`<tr><td>${l.label}: ${l.detail}</td><td>${eur(l.price)}</td></tr>`).join('')+`<tr><td>Omaggio: un cioccolatino (se fai il bravo)</td><td>${eur(0)}</td></tr><tr><td>Totale bici</td><td>${eur(totalPrice())}</td></tr><tr class="mt"><td>Pagato ora (metà)</td><td>${eur(deposit())}</td></tr><tr><td>Da pagare alla consegna</td><td>${eur(totalPrice()-deposit())}</td></tr>`;
+  document.getElementById('mTable').innerHTML = lines().map(l=>`<tr><td>${l.label}: ${l.detail}</td><td>${eur(l.price)}</td></tr>`).join('')+(giftHTML() ? `<tr><td>Omaggio: ${giftHTML().toLowerCase()}</td><td>${eur(0)}</td></tr>` : '')+`<tr><td>Totale bici</td><td>${eur(totalPrice())}</td></tr><tr class="mt"><td>Pagato ora (metà)</td><td>${eur(deposit())}</td></tr><tr><td>Da pagare alla consegna</td><td>${eur(totalPrice()-deposit())}</td></tr>`;
   const img=document.getElementById('mImg'); const shot=snapshot(); if(shot){ img.src=shot; img.hidden=false; } else img.hidden=true;
   go('done');
   // invio del riepilogo (non per l'email di prova)
@@ -747,7 +755,7 @@ async function showDone(){
   if(email.toLowerCase()===EMAIL_PROVA){ dt.textContent = base+` Email di prova: il riepilogo lo vedi qui accanto, non parte nessun messaggio.`; return; }
   dt.textContent = base+` Sto inviando il riepilogo a ${email}…`;
   const res = await sendSummary({ to_email:email, to_name:name.split(' ')[0], order_number:num, bike_type:CFG.types[state.type].name,
-    summary: lines().map(l=>`${l.label}: ${l.detail} — ${eur(l.price)}`).join('\n')+`\nOmaggio: un cioccolatino — ${eur(0)}`,
+    summary: lines().map(l=>`${l.label}: ${l.detail} — ${eur(l.price)}`).join('\n')+(giftHTML() ? `\nOmaggio: ${giftHTML().toLowerCase()} — ${eur(0)}` : ''),
     total:eur(totalPrice()), paid_now:eur(deposit()), due_at_pickup:eur(totalPrice()-deposit()), shop_address:'Viale Tommaso Tittoni, 04017 San Felice Circeo (LT)' });
   dt.textContent = base + (res==='sent' ? ` Riepilogo inviato a ${email}.` : res==='fail' ? ` Non sono riuscito a inviare l'email a ${email}: il riepilogo è qui accanto, puoi salvarlo.` : ` L'invio delle email non è ancora attivo: il riepilogo per ${email} è qui accanto.`);
 }
