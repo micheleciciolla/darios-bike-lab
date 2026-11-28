@@ -1,0 +1,44 @@
+<!doctype html><meta charset="utf-8">
+<body style="margin:0;background:#fff">
+<script src="../node_modules/three/build/three.min.js"></script>
+<script src="../node_modules/three/examples/js/loaders/GLTFLoader.js"></script>
+<script>
+/* Rendering dei modelli per il confronto con le foto: stessa inquadratura della foto (vista principale) + una vista 3/4.
+   Il materiale COLOR viene reso grigio scuro, come la maggior parte dei prodotti fotografati. */
+const W=900, H=600;
+const renderer=new THREE.WebGLRenderer({antialias:true, preserveDrawingBuffer:true}); renderer.setSize(W,H); renderer.setClearColor(0xffffff,1);
+renderer.outputEncoding=THREE.sRGBEncoding; document.body.appendChild(renderer.domElement);
+// vista principale per cartella: direzione da cui guarda la camera e vettore "su"
+const VIEWS={ telai:{dir:[0,0,1],up:[0,1,0]}, ruote:{dir:[0,0,1],up:[0,1,0]}, sellini:{dir:[0,1,0],up:[0,0,-1]},
+  pedali:{dir:[0,1,0],up:[0,0,1]}, manubri:{dir:[1,.35,0],up:[0,1,0]} };
+function scene(){ const s=new THREE.Scene(); s.add(new THREE.HemisphereLight(0xffffff,0x888888,.9));
+  const d=new THREE.DirectionalLight(0xffffff,.9); d.position.set(2,3,2); s.add(d); const d2=new THREE.DirectionalLight(0xffffff,.4); d2.position.set(-2,1,-1); s.add(d2); return s; }
+async function shot(url, folder, color){
+  const gltf=await new Promise((res,rej)=>new THREE.GLTFLoader().load(url,res,undefined,rej));
+  const obj=gltf.scene; obj.traverse(n=>{ if(n.isMesh && n.material && n.material.name==='COLOR'){ n.material=n.material.clone(); n.material.color.set(color||'#2b2b2b'); } });
+  const box=new THREE.Box3().setFromObject(obj), c=box.getCenter(new THREE.Vector3()), size=box.getSize(new THREE.Vector3()), R=size.length()/2;
+  const out=[];
+  for(const v of [VIEWS[folder], {dir:[.8,.55,1.1],up:[0,1,0]}]){
+    const s=scene(); s.add(obj);
+    const dir=new THREE.Vector3(...v.dir).normalize();
+    const cam=new THREE.OrthographicCamera(-1,1,1,-1,.001,100); cam.up.set(...v.up); cam.position.copy(c).addScaledVector(dir,R*4); cam.lookAt(c);
+    // adatta il riquadro all'oggetto visto da questa direzione
+    cam.updateMatrixWorld(); const inv=cam.matrixWorldInverse; const pts=[]; for(const x of [box.min.x,box.max.x]) for(const y of [box.min.y,box.max.y]) for(const z of [box.min.z,box.max.z]) pts.push(new THREE.Vector3(x,y,z).applyMatrix4(inv));
+    const xs=pts.map(p=>p.x), ys=pts.map(p=>p.y); let hw=(Math.max(...xs)-Math.min(...xs))/2*1.08, hh=(Math.max(...ys)-Math.min(...ys))/2*1.08;
+    const cx=(Math.max(...xs)+Math.min(...xs))/2, cy=(Math.max(...ys)+Math.min(...ys))/2;
+    if(hw/hh < W/H) hw=hh*W/H; else hh=hw*H/W;
+    cam.left=cx-hw; cam.right=cx+hw; cam.top=cy+hh; cam.bottom=cy-hh; cam.updateProjectionMatrix();
+    renderer.render(s,cam); out.push(renderer.domElement.toDataURL('image/png'));
+  }
+  return out;
+}
+// Stanza del negozio: viste in prospettiva come le foto del negozio vero (cams = [[pos, target, fov], ...])
+async function shotRoom(url, cams){
+  const gltf=await new Promise((res,rej)=>new THREE.GLTFLoader().load(url,res,undefined,rej)); const obj=gltf.scene;
+  const s=new THREE.Scene(); s.background=new THREE.Color(0x111111); s.add(obj); s.add(new THREE.HemisphereLight(0xfff4e6,0x3a2a1e,.55));
+  obj.traverse(n=>{ if(/^ATTACH_light_/.test(n.name)){ const l=new THREE.PointLight(0xffe2b8,.55,7,1.6); n.getWorldPosition(l.position); s.add(l); } });
+  const out=[];
+  for(const [pos,tgt,fov] of cams){ const cam=new THREE.PerspectiveCamera(fov||68,W/H,.05,50); cam.position.set(...pos); cam.lookAt(...tgt); renderer.render(s,cam); out.push(renderer.domElement.toDataURL('image/png')); }
+  return out;
+}
+</script>

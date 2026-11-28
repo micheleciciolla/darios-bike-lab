@@ -298,21 +298,29 @@ function infoYml(o){
   const marca = o.brand || 'Base', modello = o.model.replace(/\s*\(base\)\s*/,'').trim();
   return `marca: "${marca}"\nmodello: "${modello}"\nprezzo: ${o.price}\ncolori:\n` + COLORI.map(c=>'  - '+c).join('\n') + '\n' + (o.s.tread ? 'gomma: gravel\n' : '');
 }
-async function exportAll(){
+/* Modelli su misura: tools/custom/<cartella>/<modello>.js registra CUSTOM['<cartella>/<modello>'] = { build(type) }.
+   Se esiste, sostituisce il costruttore generico (per i telai build riceve 'corsa' | 'gravel' | 'citta'). */
+const CUSTOM = window.CUSTOM || (window.CUSTOM = {});
+function buildPart(part, o, t){
+  const c = CUSTOM[part.folder+'/'+slug(o)];
+  if(c) return c.build(t, o.s);
+  if(part.key==='frame') return buildFrame(t, o.s);
+  return part.key==='bar'? buildBar(o.s) : part.key==='pedals'? buildPedal(o.s) : part.key==='wheels'? buildWheel(o.s) : buildSaddle(o.s);
+}
+// only = '<cartella>/<modello>' per rigenerare un solo prodotto (niente info.yml né gomme)
+async function exportAll(only){
   const out=[];
   const push=async(path,obj,name)=>{ obj.name=name; out.push({path, b64: await toGLB(obj)}); };
   for(const part of CATALOG){
     for(const o of part.options){
       const dir=part.folder+'/'+slug(o);
-      out.push({path:dir+'/info.yml', text:infoYml(o), onlyIfMissing:true});
-      out.push({path:dir+'/foto/originali/.gitkeep', text:'', onlyIfMissing:true});
-      if(part.key==='frame'){ for(const t of TYPES) await push(dir+'/3d/'+t+'.glb', buildFrame(t,o.s), o.name+' ('+t+')'); }
-      else {
-        const b = part.key==='bar'? buildBar(o.s) : part.key==='pedals'? buildPedal(o.s) : part.key==='wheels'? buildWheel(o.s) : buildSaddle(o.s);
-        await push(dir+'/3d/modello.glb', b, o.name);
-      }
+      if(only && only!==dir) continue;
+      if(!only){ out.push({path:dir+'/info.yml', text:infoYml(o), onlyIfMissing:true});
+        out.push({path:dir+'/foto/originali/.gitkeep', text:'', onlyIfMissing:true}); }
+      if(part.key==='frame'){ for(const t of TYPES) await push(dir+'/3d/'+t+'.glb', buildPart(part,o,t), o.name+' ('+t+')'); }
+      else await push(dir+'/3d/modello.glb', buildPart(part,o), o.name);
     }
   }
-  for(const k of ['strada','gravel','citta']) await push('gomme/'+k+'/3d/modello.glb', buildTire(k), 'Gomma '+k);
+  if(!only) for(const k of ['strada','gravel','citta']) await push('gomme/'+k+'/3d/modello.glb', buildTire(k), 'Gomma '+k);
   return out;
 }
