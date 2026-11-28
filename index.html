@@ -545,14 +545,22 @@ function bikeIcon(fg, type){
     <path d="M292 70 L300 48 L326 50 Q342 54 336 74 L326 86" stroke-width="8"/>
     <path d="M160 66 L198 66" stroke-width="11"/><path d="M172 66 L178 78" stroke-width="7"/>
     <circle cx="200" cy="172" r="14" stroke-width="6"/><path d="M238 120 L262 116" stroke-width="8"/></svg>`;
-  if(type==='citta') return open+`
-    <circle cx="90" cy="172" r="68" stroke-width="10"/><circle cx="330" cy="172" r="68" stroke-width="10"/>
-    <path d="M18 160 A74 74 0 0 1 150 120" stroke-width="7"/><path d="M270 120 A74 74 0 0 1 402 160" stroke-width="7"/>
-    <path d="M90 172 L200 172 L172 72 M200 172 Q236 160 248 130 Q262 100 296 92 L330 172 M90 172 L172 80" stroke-width="11"/>
-    <path d="M296 92 L286 52 M262 50 Q286 46 304 58" stroke-width="8"/>
-    <path d="M150 64 Q170 56 192 64" stroke-width="13"/>
-    <path d="M318 70 L372 70 L364 108 L326 108 Z" stroke-width="7"/><path d="M328 82 L362 82 M330 95 L360 95" stroke-width="3"/>
-    <circle cx="200" cy="172" r="14" stroke-width="6"/></svg>`;
+  if(type==='citta'){  // bici olandese: telaio basso curvo, manubrio alto all'indietro, carter, portapacchi, cestino con i fiori
+    const fl=(x,y,c)=>`<g stroke="none"><circle cx="${x}" cy="${y-9}" r="8" fill="${c}"/><circle cx="${x+9}" cy="${y}" r="8" fill="${c}"/><circle cx="${x}" cy="${y+9}" r="8" fill="${c}"/><circle cx="${x-9}" cy="${y}" r="8" fill="${c}"/><circle cx="${x}" cy="${y}" r="6" fill="#F2C200"/></g>`;
+    return open+`
+    <circle cx="88" cy="176" r="64" stroke-width="9"/><circle cx="338" cy="176" r="64" stroke-width="9"/>
+    <circle cx="88" cy="176" r="6" stroke-width="4"/><circle cx="338" cy="176" r="6" stroke-width="4"/>
+    <path d="M14 166 A76 76 0 0 1 150 118" stroke-width="7"/><path d="M276 116 A76 76 0 0 1 412 168" stroke-width="7"/>
+    <path d="M88 176 L196 176 M196 176 L168 76 M196 176 Q232 168 250 128 Q268 90 300 86 L338 176 M88 176 L166 92" stroke-width="11"/>
+    <path d="M52 116 L150 104 M66 116 L88 176" stroke-width="6"/>
+    <path d="M150 176 Q196 196 222 170 L196 160 Z" stroke-width="5"/>
+    <path d="M300 86 L294 44" stroke-width="8"/><path d="M252 30 Q276 26 294 44 Q300 52 286 60" stroke-width="7"/>
+    <path d="M144 64 Q168 54 194 64 Q190 76 168 74 Q148 76 144 64 Z" stroke-width="7"/><path d="M168 74 L168 80" stroke-width="7"/>
+    <path d="M312 70 L380 70 L370 116 L322 116 Z" stroke-width="6"/><path d="M318 86 L376 86 M321 101 L373 101 M334 70 L332 116 M350 70 L350 116 M366 70 L364 116" stroke-width="2.5"/>
+    <path d="M330 70 Q326 52 334 40 M350 70 Q352 48 346 34 M368 70 Q374 54 370 44" stroke="#3B7A3A" stroke-width="3"/>
+    ${fl(334,38,'#E8559A')}${fl(346,30,'#F2F2F2')}${fl(371,42,'#E84A3C')}
+    <circle cx="196" cy="176" r="14" stroke-width="6"/></svg>`;
+  }
   return open+`
     <circle cx="90" cy="170" r="70" stroke-width="6"/><circle cx="330" cy="170" r="70" stroke-width="6"/>
     <circle cx="90" cy="170" r="54" stroke-width="12"/><circle cx="330" cy="170" r="54" stroke-width="12"/>
