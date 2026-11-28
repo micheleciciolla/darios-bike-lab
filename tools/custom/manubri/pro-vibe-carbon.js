@@ -1,33 +1,55 @@
-/* PRO Vibe Carbon: piega in carbonio con top ovalizzato, spalle ad ampio raggio, drop compatto 125 mm,
-   reach 80 mm, leggero flare in basso e passaggio cavi interno. Origine = morsetto dell'attacco sul cannotto. */
+/* PRO Vibe Carbon: piega nuda in carbonio, top dritti ovalizzati, spalla morbida, drop compatto 128 mm,
+   reach 80 mm, drop con leggero flare e code finali che rientrano. Origine = morsetto dell'attacco sul cannotto. */
 CUSTOM['manubri/pro-vibe-carbon'] = {
   build(type, s){
     const g = new THREE.Group(), m = mats(), B = colorMat({metalness:.25, roughness:.42});
-    const c = V(.1, -.005), w = .2;
-    // attacco
-    g.add(tube(V(0,0), c, .014, m.dark));
-
-    // linea d'asse di metà piega (lato +Z), relativa al morsetto
-    const half = [
-      V(0,0,0), V(0,0,.05), V(.002,0,.1), V(.006,0,.135), V(.012,-.001,.16),
-      V(.026,-.008,.182), V(.045,-.022,.196), V(.063,-.04,.2015), V(.077,-.062,.203),
-      V(.08,-.083,.205), V(.068,-.103,.207), V(.042,-.118,.208), V(.008,-.124,.206),
-      V(-.028,-.126,.2), V(-.056,-.129,.189), V(-.076,-.131,.181)
-    ];
-    const pts = half.slice(1).reverse().map(p=>V(p.x,p.y,-p.z)).concat(half).map(p=>p.add(c));
-    const cv = new THREE.CatmullRomCurve3(pts, false, 'centripetal');
-    const L = cv.getLength(), NS = 420, RS = 28;
+    const c = V(.1, -.005);
     const ss = (a,b,x)=>{ const t=Math.min(1,Math.max(0,(x-a)/(b-a))); return t*t*(3-2*t); };
-    // sezione in funzione della distanza dal centro: [semiasse avanti, semiasse alto, esponente superellisse]
-    const sect = d=>{
-      const k1 = ss(.05,.11,d), k2 = ss(.15,.215,d);
-      const a = .0159 + (.0198-.0159)*k1, b = .0159 + (.015-.0159)*k1, n = 2 + .5*k1;
-      const r = .0119 + .0004*ss(.3,.4,d);
-      return [a+(r-a)*k2, b+(r-b)*k2, n+(2-n)*k2];
+
+    // attacco sottile in un nodo separato: serve solo a collegare la piega al cannotto
+    const stem = new THREE.Group(); stem.name = 'ATTACCO';
+    stem.add(tube(V(0,-.004), V(c.x-.02, c.y-.002), .0095, m.dark)); g.add(stem);
+
+    /* linea d'asse di metà piega (lato +Z) per punti di controllo. Quote vista dal davanti leggermente dall'alto:
+       P(x, v, z) con v = altezza apparente, convertita in y reale. */
+    const sE = Math.sin(Math.atan(.35)), cE = Math.cos(Math.atan(.35));
+    const P = (x,v,z)=>V(x, (v + x*sE)/cE, z);
+    const half = [
+      V(0,0,0), V(0,0,.06), V(0,0,.12), V(0,0,.160),
+      P(.0015, -.0002, .1790),                            // fine dei top, inizio spalla
+      P(.010, -.0045, .1950), P(.018, -.0115, .2022), P(.030, -.021, .2070),
+      P(.052, -.037, .2089),                              // curva spalla-drop (raggio esterno ~45 mm vista davanti)
+      P(.072, -.052, .2092), P(.080, -.072, .2097),       // flare leggero verso metà drop
+      P(.076, -.090, .2085), P(.060, -.108, .2055), P(.040, -.121, .2015),
+      V(.015, -.1315, .1975),                              // fondo del drop: inizia a rientrare
+      V(-.015, -.1385, .1955), V(-.047, -.1455, .1945), V(-.076, -.152, .194)
+    ];
+    const full = half.slice(1).reverse().map(p=>V(p.x,p.y,-p.z)).concat(half);
+    const spl = new THREE.CatmullRomCurve3(full, false, 'centripetal');
+    const NS = 560, RS = 28;
+    const pts = spl.getSpacedPoints(NS).map(p=>p.add(c));
+    const D=[0]; for(let i=1;i<=NS;i++) D.push(D[i-1]+pts[i].distanceTo(pts[i-1]));
+    const Lh = D[NS]/2, mid = NS/2;
+    // distanza dal centro dell'inizio spalla
+    let iSh = mid; while(pts[iSh].z - c.z < .168) iSh++;
+    const dSh = D[iSh] - Lh;
+
+    /* sezione: morsetto 31,8 (appena schiacciato in altezza); top ovali 30,4 (Y) x 24,4 (X); spalla 25,6 tonda; drop rastremato a 23,2 */
+    const sec = d=>{
+      const toOval = ss(.035,.095,d), toRound = ss(dSh-.01, dSh+.045, d);
+      let sy = .0156 + (.0152-.0156)*toOval, sx = .0159 + (.0122-.0159)*toOval;
+      sy += (.0128-sy)*toRound; sx += (.0128-sx)*toRound;
+      const tap = ss(dSh+.04, Lh-.03, d); sy += (.0116-.0128)*tap; sx += (.0116-.0128)*tap;
+      return [sx, sy];
     };
-    // trasporto parallelo del riferimento (N avanti, Bn alto sul top)
-    const P=[], T=[], N=[], Bn=[], S=[];
-    for(let i=0;i<=NS;i++){ const u=i/NS; P.push(cv.getPointAt(u)); T.push(cv.getTangentAt(u).normalize()); S.push(sect(Math.abs(u-.5)*L)); }
+    const SX=[], SY=[];
+    for(let i=0;i<=NS;i++){ const [a,b]=sec(Math.abs(D[i]-Lh)); SX.push(a); SY.push(b); }
+    // dorso dei top come linea dritta: la sezione cresce o cala solo verso il basso
+    for(let i=0;i<=NS;i++){ const d=Math.abs(D[i]-Lh), w=1-ss(dSh, dSh+.05, d); pts[i].y -= w*(SY[i]-.0152); }
+
+    const T=[], N=[], Bn=[];
+    for(let i=0;i<=NS;i++){ const p0=pts[Math.max(0,i-1)], p1=pts[Math.min(NS,i+1)]; T.push(p1.clone().sub(p0).normalize()); }
+    // trasporto parallelo del riferimento (N avanti, Bn in alto al centro)
     let n0 = V(1,0,0); n0.sub(T[0].clone().multiplyScalar(n0.dot(T[0]))).normalize();
     for(let i=0;i<=NS;i++){
       if(i){ const ax=new THREE.Vector3().crossVectors(T[i-1],T[i]); const sn=ax.length();
@@ -35,38 +57,32 @@ CUSTOM['manubri/pro-vibe-carbon'] = {
         n0.sub(T[i].clone().multiplyScalar(n0.dot(T[i]))).normalize(); }
       N.push(n0.clone()); Bn.push(new THREE.Vector3().crossVectors(T[i],n0).normalize());
     }
-    // a metà piega il riferimento deve avere N in avanti e Bn in alto
-    const mid = NS/2; if(Bn[mid].y<0) for(let i=0;i<=NS;i++){ N[i].negate(); Bn[i].negate(); }
+    if(Bn[mid].y<0) for(let i=0;i<=NS;i++){ N[i].negate(); Bn[i].negate(); }
     if(N[mid].x<0) for(let i=0;i<=NS;i++) N[i].negate();
+
     const pos=[], idx=[];
-    for(let i=0;i<=NS;i++){ const [a,b,n]=S[i];
-      for(let j=0;j<RS;j++){ const t=j/RS*Math.PI*2, ct=Math.cos(t), st=Math.sin(t);
-        const x=a*Math.sign(ct)*Math.pow(Math.abs(ct),2/n), y=b*Math.sign(st)*Math.pow(Math.abs(st),2/n);
-        const p=P[i].clone().addScaledVector(N[i],x).addScaledVector(Bn[i],y); pos.push(p.x,p.y,p.z); } }
-    for(let i=0;i<NS;i++) for(let j=0;j<RS;j++){ const a=i*RS+j, b=i*RS+(j+1)%RS, c2=a+RS, d=b+RS; idx.push(a,c2,b, b,c2,d); }
+    for(let i=0;i<=NS;i++) for(let j=0;j<RS;j++){ const t=j/RS*Math.PI*2;
+      const p=pts[i].clone().addScaledVector(N[i],SX[i]*Math.cos(t)).addScaledVector(Bn[i],SY[i]*Math.sin(t)); pos.push(p.x,p.y,p.z); }
+    for(let i=0;i<NS;i++) for(let j=0;j<RS;j++){ const a0=i*RS+j, b0=i*RS+(j+1)%RS, c0=a0+RS, d0=b0+RS; idx.push(a0,c0,b0, b0,c0,d0); }
     const geo=new THREE.BufferGeometry(); geo.setAttribute('position',new THREE.Float32BufferAttribute(pos,3)); geo.setIndex(idx); geo.computeVertexNormals();
     g.add(new THREE.Mesh(geo,B));
 
-    // tappi di fine piega
-    [0,NS].forEach(i=>{ const out=T[i].clone().multiplyScalar(i?1:-1);
-      const cap=new THREE.Mesh(new THREE.CylinderGeometry(S[i][0]*.98,S[i][0]*.98,.006,20), m.dark);
-      cap.position.copy(P[i]).addScaledVector(out,.002); cap.quaternion.setFromUnitVectors(V(0,1,0),out); g.add(cap); });
+    // estremità arrotondate: calotta in carbonio con tappo scuro incassato
+    [0,NS].forEach(i=>{ const out=T[i].clone().multiplyScalar(i?1:-1), r=SX[i];
+      const q=new THREE.Quaternion().setFromUnitVectors(V(0,1,0),out);
+      const dome=new THREE.Mesh(new THREE.SphereGeometry(r*.995,24,14), B);
+      dome.scale.set(1,.55,1); dome.position.copy(pts[i]); dome.quaternion.copy(q); g.add(dome);
+      const plug=new THREE.Mesh(new THREE.SphereGeometry(r*.72,18,10), m.tire);
+      plug.scale.set(1,.3,1); plug.position.copy(pts[i]).addScaledVector(out, r*.5); plug.quaternion.copy(q); g.add(plug); });
 
-    // fori ovali d'ingresso cavi sul fronte del top, vicino alle spalle
-    [-1,1].forEach(sd=>{ const u=.5+sd*.165/L, i=Math.round(u*NS), [a,b]=S[i];
-      const dirN=N[i].clone().multiplyScalar(Math.cos(.45)).addScaledVector(Bn[i],Math.sin(.45)).normalize();
-      const port=new THREE.Mesh(new THREE.SphereGeometry(1,14,10), m.tire); port.scale.set(.006,.0035,.0016);
-      port.position.copy(P[i]).addScaledVector(N[i],a*Math.cos(.45)*.97).addScaledVector(Bn[i],b*Math.sin(.45)*.97);
+    // fori ovali d'ingresso cavi sulla faccia anteriore-alta del top, all'inizio della spalla
+    [-1,1].forEach(sd=>{ let i=mid; while(sd*(pts[i].z-c.z) < .172) i+=sd;
+      const ang=.75;
+      const dirN=N[i].clone().multiplyScalar(Math.cos(ang)).addScaledVector(Bn[i],Math.sin(ang)).normalize();
+      const rr=Math.hypot(SX[i]*Math.cos(ang), SY[i]*Math.sin(ang));
+      const port=new THREE.Mesh(new THREE.SphereGeometry(1,14,10), m.tire); port.scale.set(.0065,.0032,.0016);
+      port.position.copy(pts[i]).addScaledVector(dirN, rr*.97);
       port.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(T[i],new THREE.Vector3().crossVectors(dirN,T[i]),dirN)); g.add(port); });
-
-    // leve compatte sedute sulla curva anteriore dei drop (corpo, corno, leva sottile)
-    [-1,1].forEach(sd=>{ const z=sd*.2025;
-      const body=new THREE.Mesh(new THREE.SphereGeometry(1,22,14), m.dark); body.scale.set(.036,.016,.0128);
-      body.position.set(c.x+.078,c.y-.034,z); body.rotation.z=-.75; g.add(body);
-      const horn=new THREE.Mesh(new THREE.SphereGeometry(1,16,10), m.dark); horn.scale.set(.012,.013,.0115);
-      horn.position.set(c.x+.103,c.y-.03,z); g.add(horn);
-      const bl=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([V(c.x+.106,c.y-.04,z),V(c.x+.104,c.y-.066,z),V(c.x+.096,c.y-.09,z),V(c.x+.084,c.y-.108,z)]),24,.0045,8,false), m.dark);
-      bl.scale.set(1,1,1); g.add(bl); });
     return g;
   }
 };

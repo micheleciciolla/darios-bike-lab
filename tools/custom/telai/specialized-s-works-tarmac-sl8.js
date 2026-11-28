@@ -1,5 +1,5 @@
-/* Specialized S-Works Tarmac SL8: telaio in carbonio con tubi scolpiti, forcella integrata,
-   foderi bassi (dropped seatstays) e reggisella aero a sezione D. Solo telaio: niente corona né catena. */
+/* Specialized S-Works Tarmac SL8: telaio in carbonio con tubi scolpiti, cannotto alto e profondo con calotta piatta,
+   forcella dritta che si fonde nel cannotto, foderi bassi e reggisella aero a D. Solo telaio: niente corona né catena. */
 (function(){
   const deg = Math.PI/180;
 
@@ -14,7 +14,7 @@
       for(let j=0;j<nR;j++){
         const f = j/nR*Math.PI*2, c = Math.cos(f), sn = Math.sin(f), p = c>=0 ? (s.pa||2) : (s.pb||2);
         const u = Math.sign(c)*Math.pow(Math.abs(c), 2/p), v = Math.sign(sn)*Math.pow(Math.abs(sn), 2/p);
-        const q = P.clone().addScaledVector(N, u*(c>=0 ? s.a : s.b)).addScaledVector(B, v*s.w).add(V(0, s.dy||0, 0));
+        const q = P.clone().addScaledVector(N, u*(c>=0 ? s.a : s.b)).addScaledVector(B, v*s.w);
         pos.push(q.x, q.y, q.z);
       }
     }
@@ -34,13 +34,29 @@
   const prof = keys => t=>{ for(let i=1;i<keys.length;i++) if(t<=keys[i][0]){ const [t0,v0]=keys[i-1], [t1,v1]=keys[i];
     return mix(v0, v1, ease((t-t0)/(t1-t0||1))); } return keys[keys.length-1][1]; };
   const at = (p,z)=> V(p.x, p.y, z);
+  const unit = v=> v.clone().normalize();
 
-  // piastrina (forcellino) estrusa in Z attorno a un centro
-  function plate(shapePts, z, th, mat){
+  // lastra piana estrusa in Z (centrata su z), bordi arrotondati
+  function plate(shapePts, z, th, mat, bev=.0015){
     const sh = new THREE.Shape(shapePts.map(([x,y])=>new THREE.Vector2(x,y)));
-    const geo = new THREE.ExtrudeGeometry(sh, {depth:th, bevelEnabled:true, bevelThickness:.0015, bevelSize:.0015, bevelSegments:1, curveSegments:6});
+    const geo = new THREE.ExtrudeGeometry(sh, {depth:th, bevelEnabled:true, bevelThickness:bev, bevelSize:bev*.5, bevelOffset:-bev*.5, bevelSegments:4, curveSegments:8});
     geo.translate(0,0,z-th/2); return new THREE.Mesh(geo, mat);
   }
+  // raccordo concavo tra due bordi di tubo (punto pA, direzione dA, normale verso l'interno del tubo nA):
+  // curva tangente ai due bordi a distanza LA/LB dal loro incrocio; inside: punti interni ai tubi che chiudono la lastra
+  function blend(pA, dA, nA, LA, pB, dB, nB, LB, inside, zh, mat){
+    dA = unit(dA); dB = unit(dB);
+    const d = pB.clone().sub(pA), den = dA.x*(-dB.y) - dA.y*(-dB.x), s = (d.x*(-dB.y) - d.y*(-dB.x))/den;
+    const C = pA.clone().addScaledVector(dA, s);
+    const P1 = C.clone().addScaledVector(dA, LA), P2 = C.clone().addScaledVector(dB, LB);
+    const pts = [[P1.x+nA.x*.006, P1.y+nA.y*.006]];
+    for(let i=0;i<=16;i++){ const t = i/16, u = 1-t;   // Bézier quadratica con controllo nell'incrocio dei bordi
+      pts.push([u*u*P1.x+2*u*t*C.x+t*t*P2.x, u*u*P1.y+2*u*t*C.y+t*t*P2.y]); }
+    pts.push([P2.x+nB.x*.006, P2.y+nB.y*.006]);
+    inside.forEach(q=>pts.push([q.x, q.y]));
+    const b = .007; return plate(pts, 0, Math.max(.004, 2*zh-2*b), mat, b);
+  }
+  const nrm = (dir, toward)=>{ const n = V(-dir.y, dir.x); return n.dot(toward)<0 ? n.negate() : n; };
 
   CUSTOM['telai/specialized-s-works-tarmac-sl8'] = {
     build(type){
@@ -48,109 +64,126 @@
       const F = colorMat({metalness:.1, roughness:.22});
       const CB = new THREE.MeshStandardMaterial({name:'carbonio', color:0x151515, metalness:.25, roughness:.4});
 
-      // sterzo: asse dal cannotto verso il mozzo anteriore (avancorsa forcella ~1 cm davanti all'asse)
-      const hAx = new THREE.Vector3().subVectors(V(G.front.x-.012, G.front.y), G.headT).normalize();   // verso il basso
-      const hLen = type==='citta' ? .19 : type==='gravel' ? .165 : .15;
-      const htTop = G.headT.clone(), htBot = G.headT.clone().addScaledVector(hAx, hLen);
+      // sterzo: asse dal cannotto verso il mozzo anteriore
+      // asse più ripido del mozzo: lascia ~25 mm di avanzamento alla forcella senza spostare mozzo e cannotto
+      const hAx = new THREE.Vector3().subVectors(V(G.front.x-.026, G.front.y), G.headT).normalize();   // verso il basso
+      const hLen = type==='citta' ? .2 : type==='gravel' ? .175 : .162;
+      const htBot = G.headT.clone().addScaledVector(hAx, hLen);
       const onHT = d=> G.headT.clone().addScaledVector(hAx, d);
+      const perpH = V(-hAx.y, hAx.x);   // indietro, perpendicolare al cannotto
 
-      // tubo piantone a 73,5°; nodo sella dove arriva l'orizzontale che scende di ~8,5°
+      // piantone a 73,5°; nodo sella dove arriva l'orizzontale inclinato di ~10°
       const sd = V(-Math.cos(73.5*deg), Math.sin(73.5*deg));
-      const ttF = onHT(.022);
-      let cl = G.bb.clone();
-      for(let k=0;k<4;k++){ const y = ttF.y - Math.tan(8.5*deg)*(ttF.x-cl.x); cl = G.bb.clone().addScaledVector(sd, (y-G.bb.y)/sd.y); }
+      const ttF = onHT(.03);
+      const node = slope=>{ let c = G.bb.clone(); for(let k=0;k<5;k++){ const y = ttF.y - Math.tan(slope*deg)*(ttF.x-c.x); c = G.bb.clone().addScaledVector(sd, (y-G.bb.y)/sd.y); } return c; };
+      const top = node(8.5).addScaledVector(sd, .24);   // testa reggisella: invariata, il sellino resta al suo posto
+      const cl = node(7);   // orizzontale quasi piatta (~7°), nodo sella alto
       const stLen = cl.distanceTo(G.bb), onST = d=> G.bb.clone().addScaledVector(sd, d);
       const perpST = V(sd.y, -sd.x);   // avanti, perpendicolare al piantone
 
-      // cannotto: alto e profondo, naso in avanti, svasato in basso dove nasce la forcella
-      // un solo corpo dal fondo della testa forcella in su: la testa si fonde nel cannotto senza gradino
-      const hk = hLen/(hLen+.045);
-      g.add(loft([onHT(hLen+.045), onHT(hLen), onHT(hLen*.5), onHT(.0)], t=>({
-        a: prof([[0,.017],[1-hk,.026],[1-hk*.65,.025],[1,.024]])(t),      // dietro
-        b: prof([[0,.02],[1-hk,.038],[1-hk*.6,.032],[1,.027]])(t),       // davanti (naso)
-        w: prof([[0,.04],[1-hk,.028],[1,.022]])(t), pa:2.2, pb:1.5 }), F, 34, 24));
-      // calotta della serie sterzo e distanziale fino al punto attacco
-      const cap = new THREE.Mesh(new THREE.CylinderGeometry(.019,.021,.012,24), m.dark);
-      cap.position.copy(onHT(-.006)); cap.quaternion.setFromUnitVectors(V(0,1,0), hAx.clone().negate()); g.add(cap);
-      g.add(tube(onHT(-.012), onHT(-.034), .0145, m.dark));
+      // cannotto alto e profondo (~65 mm), naso in avanti; un solo corpo con la testa forcella, senza gradino
+      const hk = hLen/(hLen+.02);
+      g.add(loft([onHT(hLen+.02), onHT(hLen), onHT(hLen*.5), onHT(.0)], t=>({
+        a: prof([[0,.026],[1-hk,.029],[1-hk*.7,.026],[1-hk*.25,.027],[1,.028]])(t),      // dietro
+        b: prof([[0,.036],[1-hk,.037],[1-hk*.75,.031],[1-hk*.45,.038],[1-hk*.2,.056],[1-hk*.06,.058],[1,.05]])(t),     // davanti: naso sporgente in alto
+        w: prof([[0,.027],[1-hk,.028],[1-hk*.4,.024],[1,.025]])(t), pa:2.2, pb:1.6 }), F, 40, 26));
+      // calotta della serie sterzo integrata: piatta, stessa impronta del cannotto
+      g.add(loft([onHT(.0015), onHT(-.009)], ()=>({a:.027, b:.047, w:.023, pa:2.2, pb:1.6}), m.dark, 4, 26));
 
-      // orizzontale: 50 mm alto al cannotto con grosso raccordo, 35 mm al nodo sella
-      g.add(loft([onHT(.036).add(V(.012,0)), onHT(.04).add(V(-.055,-.003)), lerp(onHT(.032), cl, .5), cl.clone().addScaledVector(sd,.004)], t=>({
-        a: prof([[0,.042],[.12,.026],[.35,.02],[1,.0175]])(t),     // sotto (raccordo grande al cannotto)
-        b: prof([[0,.034],[.12,.025],[.35,.02],[1,.0175]])(t),     // sopra
-        w: prof([[0,.023],[.3,.019],[1,.016]])(t), pa:2.4, pb:2.4 }), F, 40, 22));
+      // orizzontale: 50 mm alto al cannotto, 35 mm al nodo sella, si allarga nel cannotto
+      const ttA = onHT(.028).add(V(.006,0)), ttDir = unit(cl.clone().sub(ttA));
+      g.add(loft([ttA, ttA.clone().addScaledVector(ttDir,.07).add(V(0,-.002)), lerp(ttA, cl, .55), cl.clone().addScaledVector(sd,.006)], t=>({
+        a: prof([[0,.034],[.12,.027],[.45,.02],[1,.0155]])(t),     // sotto
+        b: prof([[0,.027],[.12,.024],[.45,.018],[1,.015]])(t),     // sopra
+        w: prof([[0,.023],[.3,.018],[1,.015]])(t), pa:2.4, pb:2.4 }), F, 40, 22));
 
-      // obliquo: tronco di profilo alare, largo e appiattito, 50 x 60 mm al movimento centrale
-      const dtA = onHT(hLen*.62), dtB = G.bb.clone().add(V(.005,.004));
-      g.add(loft([dtA, lerp(dtA,dtB,.5).add(V(.004,-.004)), dtB], t=>{
-        const h = prof([[0,.031],[.25,.026],[.8,.025],[1,.027]])(t);
-        return {a:h, b:h, w:prof([[0,.024],[.6,.026],[1,.031]])(t), pa:3, pb:3}; }, F, 36, 24));
+      // obliquo: largo (~65 mm) al cannotto e alla testa forcella, ~50 mm al movimento centrale
+      const dtA = onHT(hLen*.74), dtB = G.bb.clone().add(V(.004,.004)), dtDir = unit(dtB.clone().sub(dtA));
+      g.add(loft([dtA.clone().addScaledVector(perpH,-.004), lerp(dtA,dtB,.3), lerp(dtA,dtB,.65), dtB], t=>{
+        const h = prof([[0,.035],[.3,.029],[.75,.025],[1,.026]])(t);
+        return {a:h, b:h, w:prof([[0,.024],[.6,.026],[1,.03]])(t), pa:3, pb:3}; }, F, 36, 24));
 
-      // piantone: sottile in alto, svasato verso la scatola, curvo dietro per abbracciare la ruota
-      g.add(loft([G.bb.clone(), onST(stLen*.22).addScaledVector(perpST,.008), onST(stLen*.55).addScaledVector(perpST,.003), onST(stLen+.01)], t=>({
-        a: prof([[0,.024],[.3,.017],[.6,.0125],[.9,.013],[1,.016]])(t),    // dietro
-        b: prof([[0,.024],[.3,.018],[.6,.0125],[.9,.014],[1,.018]])(t),    // davanti
-        w: prof([[0,.024],[.35,.017],[1,.015]])(t), pa:2.4, pb:2.2 }), F, 40, 22));
+      // piantone profondo (~40 mm), quasi dritto, curvo dietro la ruota nel terzo basso, svasato alle estremità
+      g.add(loft([G.bb.clone(), onST(stLen*.14).addScaledVector(perpST,.008), onST(stLen*.36).addScaledVector(perpST,.013), onST(stLen*.58).addScaledVector(perpST,.007), onST(stLen*.8), onST(stLen+.012)], t=>({
+        a: prof([[0,.03],[.25,.021],[.5,.019],[.85,.019],[1,.022]])(t),    // dietro
+        b: prof([[0,.03],[.25,.022],[.5,.02],[.85,.021],[1,.025]])(t),     // davanti
+        w: prof([[0,.026],[.35,.018],[1,.016]])(t), pa:2.3, pb:2.2 }), F, 44, 22));
 
-      // scatola movimento centrale tonda (BSA/press-fit, ~45 x 70 mm)
-      const bb = new THREE.Mesh(new THREE.CylinderGeometry(.0225,.0225,.07,28), F); bb.rotation.x = Math.PI/2; bb.position.copy(G.bb); g.add(bb);
-      [-1,1].forEach(s=>{ const cup = new THREE.Mesh(new THREE.CylinderGeometry(.0155,.0155,.004,24), m.grey); cup.rotation.x = Math.PI/2; cup.position.set(G.bb.x, G.bb.y, s*.036); g.add(cup); });
+      // raccordi: orizzontale-piantone (grande, ~40 mm) e grande fazzoletto orizzontale-cannotto-obliquo
+      { const dT = ttDir.clone().negate(), dS = sd.clone().negate();
+        const nT = nrm(dT, V(0,1)), nS = nrm(dS, V(-1,0));      // verso l'interno dei tubi
+        g.add(blend(cl.clone().addScaledVector(nT,-.018), dT, nT, .05, cl.clone().addScaledVector(nS,-.021), dS, nS, .05, [cl], .0155, F)); }
+      { const nT = nrm(ttDir, V(0,1)), nD = nrm(dtDir, V(0,-1));
+        g.add(blend(ttA.clone().addScaledVector(nT,-.022), ttDir, nT, .11, dtA.clone().addScaledVector(nD,-.031), dtDir, nD, .09,
+          [dtA, onHT(hLen*.4), ttA], .02, F)); }
+
+      // scatola movimento centrale grande e tonda, aperta sul lato con la calotta in vista
+      const bb = new THREE.Mesh(new THREE.CylinderGeometry(.034,.034,.07,36), F); bb.rotation.x = Math.PI/2; bb.position.copy(G.bb); g.add(bb);
+      [-1,1].forEach(s=>{
+        const ring = new THREE.Mesh(new THREE.TorusGeometry(.0285,.0035,8,36), F); ring.position.set(G.bb.x, G.bb.y, s*.035); g.add(ring);
+        const cup = new THREE.Mesh(new THREE.CylinderGeometry(.024,.024,.004,32), m.grey); cup.rotation.x = Math.PI/2; cup.position.set(G.bb.x, G.bb.y, s*.0355); g.add(cup);
+      });
 
       // foderi orizzontali robusti, più alti sul lato trasmissione
       const R = G.rear;
       [-1,1].forEach(s=>{
         const k = s>0 ? 1.15 : 1;
-        g.add(loft([at(G.bb.clone().add(V(-.004,.002)), s*.026), at(lerp(G.bb,R,.25), s*.05), at(lerp(G.bb,R,.75), s*.06), at(R.clone().add(V(.006,.004)), s*.064)], t=>({
-          a: prof([[0,.015*k],[.35,.012*k],[1,.0075]])(t), b: prof([[0,.015*k],[.35,.012*k],[1,.0075]])(t),
-          w: prof([[0,.011],[.4,.009],[1,.0065]])(t), pa:2.4, pb:2.4 }), F, 30, 18));
+        g.add(loft([at(G.bb.clone().add(V(-.01,.002)), s*.026), at(lerp(G.bb,R,.25), s*.05), at(lerp(G.bb,R,.75), s*.06), at(R.clone().add(V(.008,.004)), s*.064)], t=>({
+          a: prof([[0,.017*k],[.35,.013*k],[1,.0085]])(t), b: prof([[0,.017*k],[.35,.013*k],[1,.0085]])(t),
+          w: prof([[0,.012],[.4,.009],[1,.0065]])(t), pa:2.4, pb:2.4 }), F, 30, 18));
       });
 
-      // pendenti bassi, diritti e leggermente schiacciati, uniti al piantone da un piccolo ponte
-      const J = onST(stLen*.71);
+      // pendenti bassi (~17 mm), diritti, uniti al piantone a ~74% da un piccolo ponte svasato
+      const J = onST(stLen*.75);
       [-1,1].forEach(s=>{
-        g.add(loft([at(J.clone().add(V(.004,0)), s*.006), at(lerp(J,R,.12), s*.02), at(lerp(J,R,.6), s*.05), at(R.clone().add(V(.004,.012)), s*.064)], t=>({
-          a: .0078, b: .0078, w: prof([[0,.0085],[.2,.0068],[1,.006]])(t), pa:2.3, pb:2.3 }), F, 30, 16));
+        g.add(loft([at(J.clone().add(V(.002,0)), s*.007), at(lerp(J,R,.12), s*.022), at(lerp(J,R,.6), s*.05), at(R.clone().add(V(.006,.013)), s*.064)], t=>({
+          a: prof([[0,.0085],[.2,.007],[1,.0064]])(t), b: prof([[0,.0085],[.2,.007],[1,.0064]])(t),
+          w: prof([[0,.008],[.2,.0062],[1,.0056]])(t), pa:2.3, pb:2.3 }), F, 30, 16));
       });
-      g.add(loft([J.clone().addScaledVector(perpST,.006), J.clone().add(V(-.026,-.008))], t=>({
-        a: prof([[0,.016],[1,.009]])(t), b: prof([[0,.016],[1,.009]])(t), w: prof([[0,.015],[1,.014]])(t), pa:2.2, pb:2.2 }), F, 10, 18));
+      g.add(loft([J.clone().addScaledVector(perpST,.004), J.clone().addScaledVector(unit(R.clone().sub(J)),.026)], t=>({
+        a: prof([[0,.015],[1,.0085]])(t), b: prof([[0,.015],[1,.0085]])(t), w: prof([[0,.015],[1,.014]])(t), pa:2.2, pb:2.2 }), F, 10, 18));
 
-      // forcellini posteriori sottili + forcellino cambio sul lato destro
+      // forcellini: piastra con boccola del perno passante (~30 mm), attacco freno flat-mount a sinistra, forcellino cambio a destra
       [-1,1].forEach(s=>{
-        const p = plate([[-.012,-.012],[.012,-.012],[.032,.004],[.03,.016],[.012,.02],[-.012,.012]], s*.066, .005, F);
+        const p = plate([[-.014,-.016],[.016,-.016],[.038,.0],[.036,.018],[.016,.024],[-.014,.016]], s*.066, .007, F, .002);
         p.position.set(R.x, R.y, 0); g.add(p);
-        const ax = new THREE.Mesh(new THREE.CylinderGeometry(.0085,.0085,.006,18), m.dark); ax.rotation.x = Math.PI/2; ax.position.set(R.x,R.y,s*.072); g.add(ax);
+        const boss = new THREE.Mesh(new THREE.CylinderGeometry(.015,.015,.012,28), F); boss.rotation.x = Math.PI/2; boss.position.set(R.x,R.y,s*.068); g.add(boss);
+        const ax = new THREE.Mesh(new THREE.CylinderGeometry(.009,.009,.006,20), m.dark); ax.rotation.x = Math.PI/2; ax.position.set(R.x,R.y,s*.076); g.add(ax);
       });
-      const hanger = plate([[-.008,.006],[.006,.004],[.004,-.03],[-.006,-.046],[-.018,-.044],[-.014,-.022]], .074, .004, m.dark);
+      const fm = plate([[.008,.012],[.062,.026],[.064,.04],[.01,.028]], -.068, .012, F, .002); fm.position.set(R.x, R.y, 0); g.add(fm);   // flat-mount sul fodero sinistro
+      const hanger = plate([[-.008,.006],[.006,.004],[.004,-.03],[-.006,-.046],[-.018,-.044],[-.014,-.022]], .078, .004, m.dark);
       hanger.position.set(R.x, R.y, 0); g.add(hanger);
-      const bolt = new THREE.Mesh(new THREE.CylinderGeometry(.005,.005,.006,12), m.metal); bolt.rotation.x = Math.PI/2; bolt.position.set(R.x-.012, R.y-.04, .078); g.add(bolt);
+      const bolt = new THREE.Mesh(new THREE.CylinderGeometry(.005,.005,.006,12), m.metal); bolt.rotation.x = Math.PI/2; bolt.position.set(R.x-.012, R.y-.04, .082); g.add(bolt);
 
-      // forcella: steli che nascono dal cannotto senza gradino, 37 mm in testa e 20 mm al forcellino, leggera curva in avanti
-      const FT = G.front, perpH = V(-hAx.y, hAx.x);   // perpH: indietro
+      // forcella: steli profondi (45 mm in testa, 25 mm al forcellino) che partono dal retro della testa
+      // e spazzano in avanti, con una piega dolce nel terzo basso
+      const FT = G.front, cr = onHT(hLen+.05).addScaledVector(perpH,.009), lDir = unit(FT.clone().sub(cr)), lN = V(-lDir.y, lDir.x);   // lN: avanti
       [-1,1].forEach(s=>{
-        g.add(loft([at(onHT(hLen+.012), s*.008), at(onHT(hLen+.05), s*.03), at(lerp(htBot, FT, .5).addScaledVector(perpH,.005), s*.05), at(lerp(htBot, FT, .85).addScaledVector(perpH,.002), s*.054), at(FT, s*.055)], t=>({
-          a: prof([[0,.024],[.12,.02],[.55,.013],[1,.0095]])(t),   // davanti
-          b: prof([[0,.02],[.12,.0175],[.55,.013],[1,.0095]])(t),  // dietro
-          w: prof([[0,.016],[.12,.013],[.5,.011],[1,.009]])(t), pa:1.6, pb:2.2 }), F, 40, 22));
-        const ax = new THREE.Mesh(new THREE.CylinderGeometry(.0085,.0085,.008,18), m.dark); ax.rotation.x = Math.PI/2; ax.position.set(FT.x,FT.y,s*.06); g.add(ax);
+        g.add(loft([at(onHT(hLen-.01).addScaledVector(perpH,.004), s*.01), at(cr, s*.03), at(lerp(cr, FT, .4).addScaledVector(lN,-.002), s*.05), at(lerp(cr, FT, .75).addScaledVector(lN,.002), s*.054), at(FT, s*.055)], t=>({
+          a: prof([[0,.036],[.12,.035],[.5,.021],[1,.012]])(t),   // davanti
+          b: prof([[0,.026],[.12,.022],[.5,.016],[1,.012]])(t),   // dietro
+          w: prof([[0,.022],[.15,.015],[.5,.011],[1,.009]])(t), pa:1.7, pb:2.2 }), F, 40, 22));
+        const ax = new THREE.Mesh(new THREE.CylinderGeometry(.009,.009,.008,18), m.dark); ax.rotation.x = Math.PI/2; ax.position.set(FT.x,FT.y,s*.06); g.add(ax);
       });
 
-      // reggisella aero a D (35 mm), 24 cm sopra l'orizzontale, con testa morsetto
-      const postL = type==='citta' ? .26 : .24;
-      const top = cl.clone().addScaledVector(sd, postL);
-      g.add(loft([cl.clone().addScaledVector(sd,-.02), cl.clone().addScaledVector(sd, postL*.5), top], ()=>({
-        a: .013, b: .022, w: .011, pa: 4, pb: 2 }), CB, 12, 22));
+      // reggisella aero a D (~45 mm in basso, 32 mm in alto), schiena piatta, con testa morsetto piatta da 60 mm
+      const postL = cl.distanceTo(top);
+      g.add(loft([cl.clone().addScaledVector(sd,-.03), cl.clone().addScaledVector(sd, postL*.5), top], t=>({
+        a: prof([[0,.02],[.15,.019],[1,.0155]])(t), b: prof([[0,.025],[.15,.024],[1,.0195]])(t), w: .011, pa: 4, pb: 2 }), CB, 16, 22));
       const head = new THREE.Group(); head.position.copy(top); g.add(head);
-      const cyl = new THREE.Mesh(new THREE.CylinderGeometry(.012,.012,.034,18), m.dark); cyl.rotation.x = Math.PI/2; cyl.position.set(-.004,.012,0); head.add(cyl);
-      [-1,1].forEach(s=>{ const pl = new THREE.Mesh(new THREE.BoxGeometry(.05,.012,.006), m.dark); pl.position.set(-.004,.022,s*.012); head.add(pl); });
-      head.add(tube(V(-.03,.026,0), V(.022,.026,0), .004, m.metal));
+      head.add(loft([V(-.008,-.002), V(-.006,.012)], ()=>({a:.014, b:.017, w:.012, pa:3, pb:2}), CB, 4, 22));
+      const hp = new THREE.Mesh(new THREE.BoxGeometry(.06,.008,.03), m.dark); hp.position.set(-.004,.016,0); g.add(hp); hp.position.add(top);
+      [-1,1].forEach(s=>{ const pl = new THREE.Mesh(new THREE.BoxGeometry(.05,.008,.005), m.dark); pl.position.set(-.004,.024,s*.013); head.add(pl); });
+      [-.022,.014].forEach(x=>{ const b = new THREE.Mesh(new THREE.CylinderGeometry(.003,.003,.014,10), m.metal); b.position.set(x,.012,0); head.add(b); });
 
-      // guarnitura minima (perno e pedivelle) per i pedali che girano; nessuna corona
+      // guarnitura minima (perno e pedivelle affusolate) per i pedali che girano; nessuna corona
       const cs = new THREE.Group(); cs.name = 'CRANKSET'; cs.position.copy(G.bb); g.add(cs);
-      cs.add(tube(V(0,0,-.085), V(0,0,.085), .012, m.dark));
-      const a = Math.atan2(dtA.y-G.bb.y, dtA.x-G.bb.x);   // pedivella destra allineata all'obliquo
+      cs.add(tube(V(0,0,-.086), V(0,0,.086), .011, m.dark));
+      const a = Math.atan2(R.y-G.bb.y, R.x-G.bb.x);   // pedivella destra lungo il fodero basso
       [[1,a,'R'],[-1,a+Math.PI,'L']].forEach(([s,ang,side])=>{
-        const end = V(Math.cos(ang)*.17, Math.sin(ang)*.17, s*.09);
-        cs.add(tube(V(0,0,s*.085), end, .008, m.dark, 1.6));
+        const c = Math.cos(ang), sn = Math.sin(ang), end = V(c*.17, sn*.17, s*.09);
+        cs.add(loft([V(0,0,s*.082), V(c*.06,sn*.06,s*.087), end], t=>({a:prof([[0,.016],[.3,.011],[1,.0085]])(t), b:prof([[0,.016],[.3,.011],[1,.0085]])(t), w:.0055, pa:2.6, pb:2.6}), m.dark, 12, 14));
+        const eye = new THREE.Mesh(new THREE.CylinderGeometry(.0095,.0095,.012,18), m.dark); eye.rotation.x = Math.PI/2; eye.position.copy(end); cs.add(eye);
         attach(cs, 'pedal_'+side, end);
       });
 

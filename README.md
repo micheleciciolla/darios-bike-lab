@@ -44,6 +44,12 @@ tools/
 - Ogni componente ha una foto vera del prodotto in `foto/originali/` (da siti dei produttori e rivenditori), scontornata con `tools/rimuovi-sfondo.py`. Sellini dall'alto con il naso a destra, telai e ruote di lato. Manca solo `ruote/base-tassellate`. La lente su ogni scheda apre a schermo intero la foto originale (campo `zoom` del catalogo).
 - I prezzi sono i listini italiani (IVA inclusa) di novembre 2026, dai siti ufficiali dei marchi o da rivenditori italiani: telai = kit telaio, ruote = coppia, pedali = coppia. Alcuni modelli sono fuori produzione (3T Superergo Team, Zipp SL-70 Aero, Garmin Rally RS200, Fizik Antares Versus Evo, Specialized Power Pro): il prezzo è l'ultimo noto o quello del successore.
 
+## Modelli 3D e stanza
+
+- I modelli dei 50 componenti di marca sono in `tools/custom/<cartella>/<modello>.js` (regole in [`tools/custom/LEGGIMI.md`](tools/custom/LEGGIMI.md)). Sono stati rifatti con un ciclo giudice/modellatore: un agente confronta il render con la foto e dà un voto su 10, un altro ridisegna (massimo 3 volte). Voti finali, novembre 2026: ruote 8,4 di media (9 su 10 sopra 8), sellini 7,5, pedali 7,4, manubri 7,1, telai 6,0.
+- `node tools/render.js <uscita> [cartella/modello …]` affianca foto e render; `node tools/run.js models <cartella>/<modello>` rigenera un solo prodotto.
+- La stanza (`tools/gen-shop.js`) è ricostruita sulle foto del negozio Circeo Be Wild di San Felice Circeo; `node tools/render-shop.js <uscita> <cartella_foto>` la confronta con le foto da quattro punti di vista (somiglianza stimata 63%).
+
 ## Crediti
 
 - Bassotto 3D: [“Dachshund Sculpt”](https://sketchfab.com/3d-models/dachshund-sculpt-d3a7b645e89244939ba15c3141cf94d0) di Angelina (@angelinart), CC BY 4.0.

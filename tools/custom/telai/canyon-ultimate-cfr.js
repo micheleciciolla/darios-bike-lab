@@ -1,5 +1,5 @@
-/* Canyon Ultimate CFR: telaio da corsa in carbonio, tubi rastremati, foderi alti quasi a filo del tubo orizzontale,
-   tubo sterzo conico con serie sterzo integrata, forcella a steli larghi con rake, scatola movimento larga. */
+/* Canyon Ultimate CFR: telaio da corsa in carbonio, orizzontale quasi piatto con radice alta allo sterzo, sterzo corto,
+   foderi alti sottili e ribassati, obliquo che si allarga verso il movimento, forcella a steli dritti e sottili. */
 CUSTOM['telai/canyon-ultimate-cfr'] = {
   build(type, s){
     const g = new THREE.Group(), m = mats(), F = colorMat({metalness:.1, roughness:.22});
@@ -27,41 +27,42 @@ CUSTOM['telai/canyon-ultimate-cfr'] = {
     }
     const zv=(p,z)=>V(p.x,p.y,z);
 
-    // Sterzo: angolo 73 gradi, asse spostato indietro rispetto al perno anteriore (rake della forcella)
-    const HA=73*Math.PI/180, tanH=1/Math.tan(HA), xA=G.front.x-.028, y0=G.front.y;
+    // Sterzo: angolo 73 gradi, asse arretrato di 45 mm (rake) sul perno anteriore; tubo sterzo corto (140-170 mm)
+    const HA=73*Math.PI/180, tanH=1/Math.tan(HA), xA=G.front.x-.045/Math.sin(HA), y0=G.front.y;
     const ax=(y)=>V(xA-(y-y0)*tanH, y);
-    const htTop=G.headT.y-.04, htBot=G.headB.y-.03, stem=G.headT.clone().add(V(0,.03));
-    // Reggisella: stessa retta movimento centrale -> punto sella del telaio generico
+    const htBot=G.headB.y-.01, htTop=htBot+({gravel:.155, citta:.17}[type]||.142), stem=ax(htTop+.03);
+    // Morsetto sella alla quota del telaio generico ma arretrato: piantone a 73,5 gradi
     const dir=new THREE.Vector3().subVectors(G.seat,G.bb).normalize();
-    const Ps=G.seat.clone().addScaledVector(dir, G.post);
-    const sB=V(G.bb.x+.022, G.bb.y+.012), sd=new THREE.Vector3().subVectors(Ps,sB).normalize();
+    const Ps0=G.seat.clone().addScaledVector(dir, G.post), SA=73.5*Math.PI/180;
+    const Ps=V(G.bb.x-(Ps0.y-G.bb.y)/Math.tan(SA), Ps0.y);
+    const sB=V(G.bb.x+.006, G.bb.y+.012), sd=new THREE.Vector3().subVectors(Ps,sB).normalize();
     const onSeat=(y)=>sB.clone().addScaledVector(sd,(y-sB.y)/sd.y);
-    const seatJy=G.bb.y+.78*(G.seat.y-G.bb.y), seatJ=onSeat(seatJy), mast=onSeat(seatJy+.03);
+    const seatJy=G.bb.y+.89*(G.seat.y-G.bb.y), seatJ=onSeat(seatJy), mast=onSeat(seatJy+.026);
 
     // Tubo sterzo conico (35 mm sopra, 50 mm sotto)
-    loft([ax(htBot-.004), ax((htBot+htTop)/2), ax(htTop)], [.028,.024,.0195], [.025,.021,.0175], F, 2.2, 12);
-    // Serie sterzo integrata, distanziali a D e attacco del manubrio integrato
-    const sp0=ax(htTop), sp1=ax(stem.y-.013), fwd=V(Math.sin(HA)*.008, Math.cos(HA)*.008);
-    loft([sp0.clone().add(fwd), sp1.clone().add(fwd)], [.025,.026], [.018,.018], m.dark, 2.4, 4);
-    loft([ax(stem.y).add(V(-.02,0)), stem.clone().add(V(.012,0))], [.019,.0165], [.019,.017], m.dark, 2.6, 6);
-    g.add(tube(ax(stem.y+.016), ax(stem.y+.024), .017, m.dark));
+    loft([ax(htBot-.008), ax((htBot+htTop)/2), ax(htTop)], [.028,.0245,.0215], [.025,.0215,.0185], F, 2.2, 12);
+    // Copertura sterzo integrata a filo (niente distanziali): il manubrio monoscocca appoggia qui sopra
+    loft([ax(htTop-.002), ax(htTop+.009)], [.0215,.0205], [.0185,.0175], m.dark, 2.4, 3);
 
     // Tubo orizzontale: rastremato da 45 mm allo sterzo a 30 mm al nodo sella, con raccordo svasato
     if(G.step){
       loft([onSeat(G.bb.y+.16), V(.05,.43), V(.3,.6), ax(htBot+.07)], [.024,.02,.021,.03], [.02,.017,.018,.024], F, 2.4);
     } else {
-      const tt0=ax(htTop-.026);
-      loft([tt0, lerp(tt0,seatJ,.12), lerp(tt0,seatJ,.5), seatJ.clone().addScaledVector(sd,-.004)], [.032,.0225,.019,.015,.0165], [.024,.021,.018,.0145,.015], F, 2.3);
+      // radice alta (60 mm) con bordo superiore a filo dello sterzo, poi tubo sottile quasi orizzontale
+      const tt0=ax(htTop-.03).add(V(-.006,0)), tt1=seatJ.clone().addScaledVector(sd,-.002);
+      loft([tt0, lerp(tt0,tt1,.08), lerp(tt0,tt1,.55), tt1], [.031,.024,.0185,.0165,.0158,.0165], [.022,.021,.019,.018,.016,.016], F, 2.3);
     }
-    // Tubo obliquo: grande e schiacciato, svasato allo sterzo e nella scatola del movimento
-    const dt0=ax(htBot+.04), dt1=V(G.bb.x+.03, G.bb.y+.03);
-    loft([dt0, lerp(dt0,dt1,.15), lerp(dt0,dt1,.6), dt1], [.042,.031,.029,.03,.036], [.029,.027,.028,.032,.038], F, 2.6);
-    // Tubo piantone tondo e sottile con breve testa sopra il tubo orizzontale
-    loft([sB.clone().add(V(-.004,-.01)), onSeat(G.bb.y+.07), onSeat(G.bb.y+.25), mast], [.033,.021,.0155,.015], [.034,.024,.016,.015], F, 2.2);
-    g.add(tube(mast, mast.clone().addScaledVector(sd,.006), .0158, m.dark));
-    // Reggisella sottile (27,2 mm) e testa del morsetto
-    g.add(tube(mast.clone().addScaledVector(sd,-.04), Ps, .0136, m.dark));
-    loft([Ps.clone().add(V(-.018,-.004)), Ps.clone().add(V(.018,.004))], [.012,.012], [.02,.02], m.dark, 3, 4);
+    // Tubo obliquo: grande e schiacciato, si apre in un raccordo alto che avvolge la metà bassa dello sterzo
+    // Tubo obliquo dritto: 50 mm allo sterzo, si allarga fino a ~80 mm al movimento
+    const dt0=ax(htBot+.05).add(V(-.012,0)), dt1=V(G.bb.x+.03, G.bb.y+.032);
+    loft([dt0, lerp(dt0,dt1,.12), lerp(dt0,dt1,.5), lerp(dt0,dt1,.85), dt1], [.025,.026,.029,.034,.039,.04], [.025,.026,.028,.032,.038,.04], F, 2.6);
+    loft([ax(htBot+.004).add(V(-.008,0)), ax(htBot+.045).add(V(-.011,0)), ax(htBot+.095).add(V(-.006,0))], [.02,.029,.019], [.025,.026,.02], F, 2.4, 12);
+    // Tubo piantone dritto (~34 mm) fino a un breve collare sopra il tubo orizzontale
+    loft([sB.clone().add(V(-.004,-.01)), onSeat(G.bb.y+.07), onSeat(G.bb.y+.25), mast], [.034,.022,.0178,.017], [.034,.024,.0175,.0165], F, 2.2);
+    loft([mast, mast.clone().addScaledVector(sd,.005)], [.0172,.0172], [.0165,.0165], m.dark, 2.6, 2);
+    // Reggisella a D più sottile (27 mm) e testa del morsetto
+    loft([mast.clone().addScaledVector(sd,-.04), Ps.clone().addScaledVector(sd,-.008)], [.0135,.0135], [.0115,.0115], m.dark, 2.6, 4);
+    loft([Ps.clone().add(V(-.02,-.006)), Ps.clone().add(V(.016,.004))], [.012,.012], [.019,.019], m.dark, 3, 4);
 
     // Scatola del movimento centrale: larga e squadrata (PF86)
     const sh=new THREE.Shape(), bw=.092, bh=.072, br=.022; sh.moveTo(-bw/2+br,-bh/2);
@@ -71,25 +72,24 @@ CUSTOM['telai/canyon-ultimate-cfr'] = {
     bbG.translate(0,0,-.035); const bbM=new THREE.Mesh(bbG,F); bbM.position.copy(G.bb).add(V(.008,.006)); g.add(bbM);
     const cup=new THREE.Mesh(new THREE.CylinderGeometry(.0215,.0215,.094,24), m.dark); cup.rotation.x=Math.PI/2; cup.position.copy(G.bb); g.add(cup);
 
-    // Carro posteriore: foderi bassi alti e asimmetrici, foderi alti dritti e sottili che arrivano quasi al tubo orizzontale
-    const R=G.rear, ssTop=onSeat(seatJy-.03);
+    // Carro posteriore: foderi bassi alti e asimmetrici, foderi alti dritti e sottili ribassati di 80 mm sotto l'orizzontale
+    const R=G.rear, ssTop=onSeat(seatJy-.08);
     [-1,1].forEach(k=>{
-      const deep = k>0 ? .019 : .016;
+      const CA = k>0 ? [.023,.019,.015,.011] : [.02,.017,.0135,.0105];
       loft([V(G.bb.x-.02,G.bb.y+.004,k*.03), V(lerp(G.bb,R,.3).x, lerp(G.bb,R,.3).y+.004, k*.047), V(R.x+.03,R.y+.002,k*.064), V(R.x+.004,R.y,k*.066)],
-        [deep,.014,.009,.0075], [.012,.011,.008,.006], F, 2.4);
-      loft([V(ssTop.x+.006,ssTop.y,k*.013), V(lerp(ssTop,R,.3).x, lerp(ssTop,R,.3).y, k*.03), V(R.x+.006,R.y+.012,k*.066)], [.0105,.0075,.0065], [.0085,.0065,.006], F, 2.3);
+        CA, [.012,.011,.009,.0065], F, 3);
+      loft([V(ssTop.x+.008,ssTop.y,k*.016), V(lerp(ssTop,R,.12).x, lerp(ssTop,R,.12).y, k*.024), V(R.x+.006,R.y+.012,k*.066)], [.0115,.0085,.0082,.008], [.0085,.0075,.007,.0068], F, 2.4);
       // forcellini
       const d=new THREE.Mesh(new THREE.CylinderGeometry(.017,.017,.008,18), F); d.rotation.x=Math.PI/2; d.position.set(R.x+.004,R.y+.004,k*.066); g.add(d);
     });
     g.add(tube(V(R.x,R.y,-.08), V(R.x,R.y,.08), .0075, m.dark));
 
-    // Forcella: steli larghi alla testa (45 mm) che si assottigliano (25 mm) e piegano in avanti verso il perno
-    const Fr=G.front, cr=ax(htBot-.004);
-    loft([ax(htBot+.012), cr, ax(htBot-.03)], [.0285,.0285,.026], [.026,.044,.046], F, 2.4, 6);
+    // Forcella: testa a filo dello sterzo, steli dritti e sottili (34 -> 22 mm) fino al perno avanzato di 45 mm
+    const Fr=G.front, bk=V(-.003,0);
+    loft([ax(htBot+.008).add(bk), ax(htBot-.008).add(bk), ax(htBot-.026).add(bk)], [.0285,.028,.024], [.026,.04,.046], F, 2.4, 6);
     [-1,1].forEach(k=>{
-      const c1=ax(htBot-.05), F0=V(Fr.x,Fr.y+.004);
-      const pts=[zv(ax(htBot-.012),k*.03), zv(c1,k*.044), zv(lerp(c1,F0,.5).add(V(.004,0)),k*.05), zv(lerp(c1,F0,.85).add(V(.003,0)),k*.052), zv(F0,k*.053)];
-      loft(pts, [.023,.02,.016,.0135,.012], [.013,.012,.01,.009,.0085], F, 2.3);
+      const c0=ax(htBot-.018).add(bk), F0=V(Fr.x,Fr.y+.004);
+      loft([zv(c0,k*.034), zv(lerp(c0,F0,.5),k*.048), zv(F0,k*.053)], [.017,.0145,.011], [.013,.011,.0085], F, 2.4);
       const d=new THREE.Mesh(new THREE.CylinderGeometry(.015,.015,.008,18), F); d.rotation.x=Math.PI/2; d.position.set(Fr.x,Fr.y+.002,k*.053); g.add(d);
     });
     g.add(tube(V(Fr.x,Fr.y,-.062), V(Fr.x,Fr.y,.062), .0075, m.dark));
@@ -116,7 +116,7 @@ CUSTOM['telai/canyon-ultimate-cfr'] = {
     });
     // Cassetta 10-33, cambio posteriore e catena
     const cog=new THREE.Mesh(new THREE.CylinderGeometry(.022,.058,.036,32), m.metal); cog.rotation.x=Math.PI/2; cog.position.set(R.x,R.y,.053); g.add(cog);
-    const Pu=V(R.x-.012,R.y-.064,.05), Pl=V(R.x+.01,R.y-.13,.05);
+    const Pu=V(R.x-.012,R.y-.055,.05), Pl=V(R.x+.008,R.y-.1,.05);
     [Pu,Pl].forEach(p=>{ const w=new THREE.Mesh(new THREE.CylinderGeometry(.012,.012,.006,16), m.dark); w.rotation.x=Math.PI/2; w.position.copy(p); g.add(w); });
     loft([V(Pu.x,Pu.y,.057), V(Pl.x,Pl.y,.057)], [.017,.019], [.003,.003], m.dark, 2, 2, 12);
     loft([V(R.x+.004,R.y-.012,.07), V(R.x-.01,R.y-.045,.085), V(Pu.x,Pu.y,.06)], [.012,.016,.012], [.008,.012,.008], m.dark, 2.6, 8, 12);
@@ -124,7 +124,7 @@ CUSTOM['telai/canyon-ultimate-cfr'] = {
     const t0=V(B0.x-.01,B0.y+.097,z), t1=V(R.x,R.y+.036,z);
     g.add(tube(t0, t1, .004, m.dark));
     g.add(curve([t1, V(R.x-.034,R.y+.004,z), V(R.x-.012,R.y-.033,z),
-      V(Pu.x+.012,Pu.y,z), V(Pu.x+.002,Pu.y-.02,z), V(Pl.x-.013,Pl.y+.002,z), V(Pl.x+.002,Pl.y-.013,z), V((Pl.x+B0.x)/2,(Pl.y+B0.y-.097)/2,z),
+      V(Pu.x+.012,Pu.y,z), V(Pu.x+.002,Pu.y-.02,z), V(Pl.x-.013,Pl.y+.002,z), V(Pl.x+.004,Pl.y-.012,z), V(B0.x-.045,B0.y-.094,z),
       V(B0.x,B0.y-.097,z), V(B0.x+.097,B0.y,z), V(B0.x+.068,B0.y+.07,z), t0], .004, m.dark));
 
     attach(g,'wheel_rear',G.rear); attach(g,'wheel_front',G.front);

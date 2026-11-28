@@ -1,7 +1,7 @@
-/* Fizik Antares Versus Evo: 274 x 136 mm. Coda a trapezio smussato larga ~50 mm, punto più largo a ~40 mm dalla coda,
-   fianchi concavi che si stringono fino a un naso lungo e quasi dritto (~25 mm). Canale centrale ribassato chiuso (Versus)
-   tra due nervature, guscio sottile bombato in larghezza, scocca nera sotto, binari che convergono nel naso.
-   Origine al centro del morsetto dei binari, naso verso +X. */
+/* Fizik Antares Versus Evo: 280 x 138 mm. Coda sfaccettata: bordo posteriore quasi dritto (~90 mm) con spigoli netti e
+   smussi diagonali fino al punto più largo a ~73 mm dalla coda; lunga curva a S verso un naso a lati paralleli e punta piatta.
+   Canale Versus incassato (12-26 mm, 3.5 mm) tra due creste, fino alla tacca in punta; pannello di coda a Y rialzato.
+   Scocca nera sotto, binari che convergono nel naso. Origine al centro del morsetto dei binari, naso verso +X. */
 CUSTOM['sellini/fizik-antares-versus-evo'] = {
   build(type, s){
     const g = new THREE.Group(), m = mats(), C = colorMat({metalness:.05, roughness:.62});
@@ -20,44 +20,82 @@ CUSTOM['sellini/fizik-antares-versus-evo'] = {
         return (2*u3-3*u2+1)*K[i][1] + (u3-2*u2+u)*h*t[i] + (-2*u3+3*u2)*K[i+1][1] + (u3-u2)*h*t[i+1];
       };
     }
-    const X0 = -.1405, X1 = .1395;
-    // semilarghezza in pianta: bordo posteriore piatto, diagonali fino al massimo, fianchi concavi, naso quasi dritto
-    const HW = mono([[X0,0],[-.1400,.011],[-.1390,.018],[-.1375,.0235],[-.1355,.0275],[-.12,.0485],[-.108,.0625],[-.100,.0672],
-      [-.094,.0680],[-.085,.0672],[-.070,.0635],[-.055,.0575],[-.040,.0500],[-.020,.0390],[0,.0290],[.025,.0222],[.050,.0180],
-      [.080,.0150],[.105,.0137],[.120,.0130],[.128,.0122],[.133,.0105],[.1365,.0075],[.1385,.0040],[X1,0]]);
-    // quota del colmo: coda appena rialzata, naso che scende
-    const Y = x => .012 + .005*Math.pow(Math.max(0,(-x-.04)/.10),1.5) - .006*Math.pow(Math.max(0,(x-.03)/.11),1.3);
     const sst = (a,b,v) => { const u = Math.min(1,Math.max(0,(v-a)/(b-a))); return u*u*(3-2*u); };
-    // canale Versus: largo 18 mm in coda, 14 al centro, si chiude in punta
-    const GW = mono([[X0,.019],[-.10,.018],[-.04,.0145],[.04,.012],[.10,.009],[.13,.006],[X1,.004]]);
-    const GD = x => .0048*(1-sst(.095,.132,x))*sst(-.1392,-.128,x);   // si chiude in punta e sul bordo di coda
-    const top = (x,z,hw) => {
-      const v = Math.min(1,Math.abs(z)/Math.max(hw,1e-6)), drop = .0062*Math.pow(Math.min(1,hw/.068),.6);
-      const sg = Math.abs(z)/(GW(x)/2), gd = GD(x);
-      return Y(x) - drop*Math.pow(v,2.2) - gd*(1-sst(.55,1.15,sg)) + gd*.28*Math.exp(-Math.pow((sg-1.45)/.4,2));
+    const X0 = -.1405, X1 = .1395;
+    // semilarghezza in pianta: coda dritta con spigoli a z=±45 mm, smussi dritti (appena concavi) fino al massimo a x=-0.067
+    const HW = mono([[X0,0],[-.14045,.012],[-.1403,.021],[-.1399,.029],[-.1393,.0355],[-.1384,.0405],[-.1370,.0440],
+      [-.1350,.0458],[-.1335,.0466],[-.120,.0512],[-.105,.0566],[-.092,.0621],[-.083,.0657],[-.075,.0682],[-.067,.0690],[-.059,.0682],
+      [-.050,.0652],[-.040,.0595],[-.030,.0522],[-.015,.0420],[0,.0342],[.015,.0282],[.030,.0237],[.045,.0205],[.060,.0187],
+      [.080,.0177],[.100,.0172],[.120,.0168],[.131,.0165],[.1355,.0160],[.1375,.0148],[.1386,.0126],[.1391,.0098],
+      [.1394,.0060],[X1,0]]);
+    // quota del colmo: quasi piatta, coda rialzata di 5 mm, naso che scende appena
+    const Y = x => .012 + .005*Math.pow(Math.max(0,(-x-.05)/.09),1.4) - .0055*Math.pow(Math.max(0,(x-.04)/.10),1.4);
+    // canale Versus: semilarghezza; davanti al pannello di coda (x>XP) è il solco, dietro è la cucitura a Y
+    const XP = -.070, XC = -.1350;
+    const GW = mono([[XP,.0130],[-.04,.0110],[0,.0088],[.05,.0072],[.10,.0062],[X1,.0055]]);
+    const ZS = x => x >= XP ? GW(x) : GW(XP) + (.0385-GW(XP))*Math.pow(Math.min(1,(XP-x)/(XP-XC)),1.05);
+    // peso del solco (1) rispetto al pannello rialzato (0)
+    const GS = x => sst(XP-.010, XP+.006, x);
+    // profondità del solco: 3.5 mm, resta aperto fino alla punta (tacca)
+    const GD = x => .0036 - .0006*sst(.06,.13,x);
+    const PH = .0021;                 // gradino del pannello di coda
+    // bombatura dei cuscinetti laterali, più bassa verso il naso
+    const CR = x => .0030*(1 - .75*sst(-.02,.12,x))*sst(-.132,-.112,x);
+    const dropOf = hw => .0060*Math.pow(Math.min(1,hw/.068),.6);
+    const W0 = .0007, W1 = .0015;    // piede e ciglio della parete del canale
+    const wing = (x,z,hw,zs,zc) => {
+      const az = Math.abs(z), v = Math.min(1,az/Math.max(hw,1e-6));
+      const zp = Math.min(.035, zs + .5*(zc-zs)), wp = Math.max(.004,.42*(zc-zs));
+      // creste ai lati del solco
+      const rg = .0011*GS(x)*Math.exp(-Math.pow((az-zs-W1-.0017)/.0017,2));
+      return Y(x) - dropOf(hw)*Math.pow(v,2.2) + CR(x)*Math.exp(-Math.pow((az-zp)/wp,2)) + rg;
+    };
+    const top = (x,z,hw,zs,zc) => {
+      const az = Math.abs(z), v = Math.min(1,az/Math.max(hw,1e-6)), w = GS(x);
+      const base = Y(x) - dropOf(hw)*Math.pow(v,2.2);
+      const groove = base - GD(x)*(1 - .35*Math.pow(Math.min(1,az/Math.max(zs,1e-6)),2));
+      const panel = base + PH;
+      const floor = groove*w + panel*(1-w) - .0004*Math.exp(-Math.pow((az-zs+W0)/.0008,2));
+      const s = sst(zs-W0, zs+W1, az);
+      return floor*(1-s) + wing(x,z,hw,zs,zc)*s;
     };
 
-    // stazioni lungo X: fitte in coda e in punta
+    // stazioni lungo X: fitte in coda (bordo dritto) e in punta
     const xs = [];
-    for(let i=0;i<=10;i++) xs.push(X0 + (-.1355-X0)*Math.pow(i/10,1.6));
-    for(let i=1;i<=104;i++) xs.push(-.1355 + (.128+.1355)*i/104);
-    for(let i=1;i<=10;i++) xs.push(.128 + (X1-.128)*Math.pow(i/10,.75));
+    for(let i=0;i<=16;i++) xs.push(X0 + (-.1335-X0)*Math.pow(i/16,1.9));
+    for(let i=1;i<=140;i++) xs.push(-.1335 + (.131+.1335)*i/140);
+    for(let i=1;i<=14;i++) xs.push(.131 + (X1-.131)*Math.pow(i/14,.7));
 
-    const NT = 64, NE = 8, NB = 24, pos = [], ring = [];
-    // sezione chiusa: sopra da +Z a -Z, bordo sinistro, sotto da -Z a +Z, bordo destro
-    for(let k=0;k<=NT;k++){ const u = 1-2*k/NT; ring.push({p:'t', v:Math.sign(u)*Math.pow(Math.abs(u),1.3)}); }
+    // sopra (per lato): ala dal bordo al ciglio, parete, fondo fino al centro
+    const NWg = 30, NWl = 5, NF = 9, NE = 8, NB = 28, ring = [];
+    const half = [];
+    for(let k=0;k<NWg;k++) half.push({seg:'w', u:k/NWg});
+    for(let k=0;k<NWl;k++) half.push({seg:'l', u:k/NWl});
+    for(let k=0;k<NF;k++) half.push({seg:'f', u:k/NF});
+    half.forEach(h => ring.push({p:'t', side:1, ...h}));
+    ring.push({p:'t', side:0});
+    half.slice().reverse().forEach(h => ring.push({p:'t', side:-1, ...h}));
     for(let k=1;k<NE;k++) ring.push({p:'e', side:-1, a:Math.PI/2 - Math.PI*k/NE});
     for(let k=0;k<=NB;k++) ring.push({p:'b', v:-1+2*k/NB});
     for(let k=1;k<NE;k++) ring.push({p:'e', side:1, a:-Math.PI/2 + Math.PI*k/NE});
-    const R = ring.length;
+    const R = ring.length, pos = [];
     xs.forEach(x => {
       const hw = Math.max(0, HW(x)), tip = Math.min(1, hw/.011);
-      const te = .0115*(.55+.45*tip), tc = .017*(.55+.45*tip), r = Math.min(te/2, hw*.9), zc = Math.max(0, hw-r);
-      const ye = top(x, zc, hw);                                   // quota del colmo al bordo
-      const th = v => 2*r + (tc-2*r)*(1-v*v);
-      const base = v => Y(x) - .0062*Math.pow(Math.min(1,hw/.068),.6)*Math.pow(Math.abs(v)*zc/Math.max(hw,1e-6),2.2);
+      // imbottitura: ~17 mm sotto le ali posteriori, ~10 mm al naso; bordo arrotondato più sottile
+      const tcx = .0100 + .0072*sst(.10,-.07,x);
+      const te = .0090*(.55+.45*tip), tc = tcx*(.55+.45*tip), r = Math.min(te/2, hw*.9), zc = Math.max(0, hw-r);
+      const zs = Math.min(ZS(x), Math.max(0, zc - .0012 - W1)), zw = zs + W1, zf = Math.max(0, zs - W0);
+      const ye = top(x, zc, hw, zs, zc);
+      const th = v => 2*r + (tc-2*r)*(1-Math.pow(Math.abs(v),3));
+      const base = v => Y(x) - dropOf(hw)*Math.pow(Math.abs(v)*zc/Math.max(hw,1e-6),2.2);
       ring.forEach(q => {
-        if(q.p==='t'){ const z = q.v*zc; pos.push(x, top(x,z,hw), z); }
+        if(q.p==='t'){
+          let z = 0;
+          if(q.seg==='w') z = zc + (zw-zc)*Math.pow(q.u,.7);
+          else if(q.seg==='l') z = zw + (zf-zw)*q.u;
+          else if(q.seg==='f') z = zf*(1-q.u);
+          z *= q.side; pos.push(x, top(x,z,hw,zs,zc), z);
+        }
         else if(q.p==='b'){ const z = q.v*zc; pos.push(x, base(q.v)-th(q.v) + .002*(1-q.v*q.v), z); }
         else pos.push(x, ye - r + r*Math.sin(q.a), q.side*(zc + r*Math.cos(q.a)));
       });
@@ -75,15 +113,16 @@ CUSTOM['sellini/fizik-antares-versus-evo'] = {
     geo.computeVertexNormals();
     g.add(new THREE.Mesh(geo,[C,SH]));
 
-    // binari 7 mm: un unico anello che entra nel naso, corre 16-20 mm sotto il guscio e risale sotto le ali posteriori
+    // binari 7 mm: un unico anello che entra nel naso, corre 24-28 mm sotto il guscio e risale ripido sotto le ali posteriori
     const RL = m.dark, yb = x => Y(x) - .017;
-    const rp = [V(-.100,yb(-.1)+.004,.035),V(-.078,-.012,.031),V(-.05,-.0195,.0225),V(0,-.020,.021),V(.045,-.0185,.0195),
-      V(.085,-.011,.013),V(.108,-.004,.006),V(.117,-.0012,0),V(.108,-.004,-.006),V(.085,-.011,-.013),V(.045,-.0185,-.0195),
-      V(0,-.020,-.021),V(-.05,-.0195,-.0225),V(-.078,-.012,-.031),V(-.100,yb(-.1)+.004,-.035)];
-    g.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(rp),120,.0035,10,false),RL));
-    // innesti dei binari nella scocca, sotto le ali posteriori
-    [-1,1].forEach(sd => { const b = new THREE.Mesh(new THREE.CylinderGeometry(.0055,.0065,.005,14), SH);
-      b.position.set(-.099,yb(-.1)+.0045,sd*.035); g.add(b); });
+    const rp = [V(-.100,yb(-.1)+.004,.035),V(-.082,-.017,.032),V(-.05,-.0275,.0225),V(0,-.028,.021),V(.045,-.0255,.0160),
+      V(.078,-.0185,.0110),V(.102,-.0095,.0065),V(.115,-.0045,0),V(.102,-.0095,-.0065),V(.078,-.0185,-.0110),V(.045,-.0255,-.0160),
+      V(0,-.028,-.021),V(-.05,-.0275,-.0225),V(-.082,-.017,-.032),V(-.100,yb(-.1)+.004,-.035)];
+    g.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(rp),140,.0035,10,false),RL));
+    // innesti dei binari nella scocca, sotto le ali posteriori, e blocchetto sotto il naso
+    [-1,1].forEach(sd => { const b = new THREE.Mesh(new THREE.CylinderGeometry(.0055,.0065,.006,14), SH);
+      b.position.set(-.099,yb(-.1)+.004,sd*.035); g.add(b); });
+    const nb = new THREE.Mesh(new THREE.BoxGeometry(.018,.006,.017), SH); nb.position.set(.110,-.0035,0); g.add(nb);
     return g;
   }
 };

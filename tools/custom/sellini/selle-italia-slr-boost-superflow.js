@@ -1,73 +1,81 @@
-/* Selle Italia SLR Boost Superflow (S3): sella corta 248 x 145 mm con grande foro passante a goccia (Superflow),
-   due lobi posteriori arrotondati con tacca centrale, vita concava e naso stretto e parallelo. Origine = morsetto dei binari. */
+/* Selle Italia SLR Boost Superflow (S3): sella corta 248 x 145 mm. Copertura in due lobi posteriori arrotondati,
+   separati da un canale largo ~37 mm che scopre la base in carbonio, poi il foro Superflow ovale a lati quasi paralleli
+   che finisce a ~44 mm dal naso con un'estremità semicircolare larga 17 mm. Naso largo ~46 mm e smussato.
+   Binari ovali 7 mm senza blocchetti. Origine = morsetto dei binari. */
 CUSTOM['sellini/selle-italia-slr-boost-superflow'] = {
   build(type, s){
     const g = new THREE.Group(), m = mats(), C = colorMat({metalness:.05, roughness:.6});
     const shellMat = new THREE.MeshStandardMaterial({name:'scocca_carbonio', color:0x1e1e1e, metalness:.35, roughness:.35});
-    const L = .248, X0 = -L/2, X1 = L/2, WM = .0725, R = .037, Z0 = WM - R;   // lobi posteriori raggio 37 mm
-    const ND = .013, XA = X0 + .03, XB = X0 + .198;                             // tacca posteriore, foro da 30 a 198 mm
-    const WN = .0185, WT = .0175, RN = .0175, XT1 = -.058, XT2 = .085;
+    const L = .248, X0 = -L/2, X1 = L/2, R = .032, ZC = .045, ZN = .0186;   // punto più arretrato di ogni lobo a 45 mm dall'asse
+    const UH = .2045, RF = .0085, RN = .021, UT = L - RN;                       // fine del foro, punta del naso
     const cl = v => Math.min(1, Math.max(0, v)), ss = (a, b, v) => { const t = cl((v-a)/(b-a)); return t*t*(3-2*t); };
 
-    // mezza larghezza esterna in pianta
-    const W = x => {
-      const u = x - X0;
-      if(u < R) return Z0 + Math.sqrt(Math.max(0, 2*R*u - u*u));
-      if(x < XT1) return WM;
-      if(x < XT2){ const t = (x-XT1)/(XT2-XT1), t2 = 1 - Math.pow(1-t, 1.6); return WN + (WM-WN)*(1 - ss(0, 1, t2)); }
-      const xr = X1 - RN, w = WN - (WN-WT)*cl((x-XT2)/(xr-XT2));
-      if(x <= xr) return w;
-      const k = (x-xr)/RN; return w*Math.sqrt(Math.max(0, 1-k*k));
+    // interpolazione monotona (PCHIP) su una tabella [u, valore] in millimetri
+    const pchip = tab => {
+      const u = tab.map(p => p[0]/1000), v = tab.map(p => p[1]/1000), n = u.length, d = [], t = [];
+      for(let i = 0; i < n-1; i++) d.push((v[i+1]-v[i])/(u[i+1]-u[i]));
+      for(let i = 0; i < n; i++) t.push(i === 0 ? d[0] : i === n-1 ? d[n-2] : d[i-1]*d[i] <= 0 ? 0 : 2/(1/d[i-1] + 1/d[i]));
+      t[0] = tab.flat0 ? 0 : t[0];
+      return x => { if(x <= u[0]) return v[0]; if(x >= u[n-1]) return v[n-1];
+        let i = 0; while(x > u[i+1]) i++;
+        const h = u[i+1]-u[i], q = (x-u[i])/h, q2 = q*q, q3 = q2*q;
+        return (2*q3-3*q2+1)*v[i] + (q3-2*q2+q)*h*t[i] + (-2*q3+3*q2)*v[i+1] + (q3-q2)*h*t[i+1]; };
     };
-    // bordo posteriore (arretramento da X0 in funzione di z): tacca centrale larga 40 mm, poi quasi dritto fino ai lobi
-    const ZN = .02, rearEdge = z => ND*(.85*.5*(1+Math.cos(Math.PI*Math.min(1, z/ZN))) + .15*.5*(1+Math.cos(Math.PI*z/Z0)));
-    // mezza larghezza interna: tacca posteriore e foro Superflow (0 dove la sella è piena)
-    const H = x => {
-      const u = x - X0;
-      if(u < ND){ let lo = 0, hi = Z0; for(let k = 0; k < 40; k++){ const zm = (lo+hi)/2; if(rearEdge(zm) > u) lo = zm; else hi = zm; } return (lo+hi)/2; }
-      if(x <= XA || x >= XB) return 0;
-      const q = (x-XA)/(XB-XA), base = .0058 + .0107*(1 - ss(.1, 1, q));
-      const qr = .0165/(XB-XA), qf = .0058/(XB-XA);
-      const er = 1 - cl(q/qr), ef = 1 - cl((1-q)/qf);
-      return base*Math.sqrt(Math.max(0, 1-er*er))*Math.sqrt(Math.max(0, 1-ef*ef));
-    };
-    // superficie superiore: dorso piatto, coda appena rialzata, naso che scende, ali che cadono ai lati
-    const top = (x, z) => {
-      const w = Math.max(W(x), 1e-4), v = Math.min(1, Math.abs(z)/w);
-      let y = .015 + .004*ss(-.06, X0, x) - .005*ss(.03, X1, x);
-      y -= 1.4*z*z + .006*ss(.5, 1, v)*ss(.5, 1, v);
-      y -= .005*Math.exp(-Math.pow(z/.02, 2))*ss(XA+.012, XA-.006, x);   // ponte posteriore ribassato
-      return y;
-    };
-    const thick = (x, z) => { const v = Math.min(1, Math.abs(z)/Math.max(W(x), 1e-4)); return .007 + .011*(1 - v*v); };
+    // mezza larghezza esterna in pianta, misurata sulla foto (u = distanza dal bordo posteriore)
+    const wTab = [[32,69],[40,70.3],[50,71.7],[60,72.5],[67,72.3],[74,71.2],[81,69],[88,66],[95,62.2],[102,57.8],[110,52.3],[118,47],
+      [126,42.3],[134,38.3],[142,34.8],[150,31.8],[158,29.2],[166,27.1],[174,25.4],[182,24.2],[190,23.5],[200,23.2],[210,22.9],[220,22.2],[UT*1000,21.2]];
+    wTab.flat0 = true; const wI = pchip(wTab);
+    const W = x => { const u = x - X0;
+      if(u < R) return ZC + (wI(R)-ZC)*Math.pow(Math.max(0, 1 - Math.pow(1-u/R, 2)), .7);   // retro del lobo convesso
+      if(u <= UT) return wI(u);
+      const k = (u-UT)/RN; return wI(UT)*Math.sqrt(Math.max(0, 1 - Math.pow(k, 2.3))); };
+    // mezza larghezza interna della copertura: canale posteriore (base scoperta) e foro ovale a lati quasi paralleli
+    const aI = pchip([[14,18.6],[30,18.6],[50,18.5],[65,18.3],[75,18.1],[85,17.7],[95,17.1],[105,16.4],[115,15.5],[125,14.5],
+      [135,13.5],[145,12.5],[155,11.5],[165,10.6],[175,9.8],[185,9.1],[(UH-RF)*1000,8.5]]);
+    const A = x => { const u = x - X0; if(u >= UH) return 0;
+      if(u < .014) return ZC - (ZC-ZN)*Math.sqrt(Math.max(0, 1 - Math.pow(1-u/.014, 2)));   // spigolo interno del lobo
+      if(u <= UH-RF) return aI(u);
+      const k = (u-(UH-RF))/RF; return aI(UH-RF)*Math.sqrt(Math.max(0, 1-k*k)); };
 
     // stazioni lungo X, infittite agli estremi di ogni tratto
-    const brk = [[X0, X0+ND, 18], [X0+ND, XA, 12], [XA, XA+.03, 22], [XA+.03, XB-.025, 70], [XB-.025, XB, 16], [XB, X1-RN, 20], [X1-RN, X1, 18]];
+    const brk = [[0,.004,10],[.004,.014,10],[.014,.032,10],[.032,.06,16],[.06,.15,44],[.15,UH-RF,24],[UH-RF,UH,14],[UH,UT,22],[UT,L,20]];
     const xs = [];
-    brk.forEach(([a, b, n], bi) => { for(let i = (bi ? 1 : 0); i <= n; i++) xs.push(a + (b-a)*(1-Math.cos(Math.PI*i/n))/2); });
+    brk.forEach(([a, b, n], bi) => { for(let i = (bi ? 1 : 0); i <= n; i++) xs.push(X0 + a + (b-a)*(1-Math.cos(Math.PI*i/n))/2); });
 
-    // per ogni stazione: profilo di mezza sezione da bordo interno (alto) al bordo esterno e ritorno sotto
+    // bordo esterno (retro e fianco dei lobi) e bordo interno (canale + foro), per le distanze dal bordo
+    const outer = [], inner = [];
+    xs.forEach(x => { if(x > X0) outer.push([x, W(x)]); if(x - X0 <= UH) inner.push([x, A(x)]); });
+    const dist = (pl, x, z) => { let d = 1;
+      for(let i = 0; i < pl.length-1; i++){ const [ax, az] = pl[i], [bx, bz] = pl[i+1], ex = bx-ax, ez = bz-az, l2 = ex*ex + ez*ez;
+        const t = l2 > 0 ? cl(((x-ax)*ex + (z-az)*ez)/l2) : 0; d = Math.min(d, Math.hypot(x-ax-t*ex, z-az-t*ez)); }
+      return d; };
+    const round = (d, r) => { const k = 1 - cl(d/r); return Math.sqrt(Math.max(0, 1-k*k)); };
+
+    // superficie superiore: coda rialzata di ~8 mm, dorso piatto, naso che scende, ali che cadono verso il bordo
+    const top = (x, z, d) => {
+      let y = .015 + .008*ss(-.03, X0, x) - .006*ss(.03, X1, x);
+      const r = .035 - .023*ss(-.03, .06, x), e = 1 - ss(0, r, d); y -= 1.4*z*z + .007*e*e;   // il naso resta piatto
+      return y;
+    };
+
+    // per ogni stazione: mezza sezione dal bordo interno al bordo esterno (sopra) e ritorno (sotto)
     const NT = 14, sections = [];
     xs.forEach(x => {
-      const a = H(x), b = Math.max(W(x), a), wd = b - a, f = ss(0, .002, a);
-      const re = Math.max(1e-6, Math.min(.007, wd*.5)), ri = Math.max(1e-6, Math.min(.006, wd*.5));
-      const tipK = x > X1 - .008 ? Math.sqrt(Math.max(0, 1 - Math.pow((x-(X1-.008))/.008, 2))) : 1;
+      const a = A(x), b = Math.max(W(x), a), wd = b - a;
       const topPts = [], botPts = [];
       for(let j = 0; j <= NT; j++){
         const z = a + wd*(1-Math.cos(Math.PI*j/NT))/2;
-        const yt = top(x, z), th = thick(x, z)*tipK, mid = yt - th/2;
-        const ko = cl((z-(b-re))/re), kin = cl(((a+ri)-z)/ri);
-        const rho = Math.sqrt(Math.max(0, 1-ko*ko)) * (1 - f + f*Math.sqrt(Math.max(0, 1-kin*kin)));
-        topPts.push([x, mid + th/2*rho, z]); botPts.push([x, mid - th/2*rho, z]);
+        const d = dist(outer, x, z), dh = a > 0 || x - X0 < UH + .01 ? dist(inner, x, z) : 1;
+        // bordo arrotondato: la copertura scende di un terzo dello spessore, la scocca risale del resto
+        const th = .009 + .010*ss(0, .03, Math.min(d, dh*1.6)), yt = top(x, z, d), k = 1 - round(d, .007)*round(dh, .006);
+        topPts.push([x, yt - .35*th*k, z]); botPts.push([x, yt - th + .65*th*k, z]);
       }
-      // al bordo esterno sopra e sotto si incontrano
       botPts[NT] = topPts[NT].slice();
-      // parete interna: dove la sella è piena resta nascosta dentro lo spessore
-      const sh = (1-f)*.0015, wall = [[x, botPts[0][1]+sh, a], [x, topPts[0][1]-sh, a]];
+      const sh = (topPts[0][1] - botPts[0][1])*.2, wall = [[x, botPts[0][1]+sh, a], [x, topPts[0][1]-sh, a]];
       sections.push({top: topPts, bot: botPts, wall});
     });
 
-    // costruisce un nastro (righe = stazioni, colonne = punti) per i due lati, con la normale verso l'esterno
+    // nastro (righe = stazioni, colonne = punti) specchiato sui due lati, con la normale verso l'esterno
     const strip = (rows, flip, mat) => {
       const pos = [], idx = [], nc = rows[0].length;
       [1, -1].forEach(sd => {
@@ -82,20 +90,37 @@ CUSTOM['sellini/selle-italia-slr-boost-superflow'] = {
       geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); geo.setIndex(idx); geo.computeVertexNormals();
       return new THREE.Mesh(geo, mat);
     };
-    g.add(strip(sections.map(s => s.top), false, C));                                  // imbottitura e copertura
-    g.add(strip(sections.map(s => s.bot), true, shellMat));                            // scocca sotto
-    g.add(strip(sections.map(s => s.wall), false, shellMat));             // parete del foro / chiusura centrale
+    g.add(strip(sections.map(s => s.top), false, C));                       // imbottitura e copertura
+    g.add(strip(sections.map(s => s.bot), true, shellMat));                 // scocca sotto
+    g.add(strip(sections.map(s => s.wall), false, shellMat));               // parete del foro
 
-    // binari 7 mm: entrano nel naso sotto la scocca e nelle tasche sotto le ali, nulla sporge oltre il naso
-    [-1, 1].forEach(sd => g.add(curve([V(.094, -.003, sd*.007), V(.075, -.012, sd*.013), V(.04, -.027, sd*.021),
-      V(0, -.03, sd*.022), V(-.04, -.029, sd*.023), V(-.07, -.018, sd*.03), V(-.088, -.004, sd*.036)], .0035, m.dark)));
-    [-1, 1].forEach(sd => { const pk = new THREE.Mesh(new THREE.BoxGeometry(.016, .007, .012), shellMat); pk.position.set(-.088, -.003, sd*.036); g.add(pk); });
-    const np = new THREE.Mesh(new THREE.BoxGeometry(.022, .006, .024), shellMat); np.position.set(.094, -.003, 0); g.add(np);
+    // ponte in carbonio scoperto tra i lobi, 9 mm sotto la copertura: tacca posteriore poco profonda (10 mm),
+    // ponte lungo 24 mm, poi l'estremità posteriore arrotondata del foro che continua sotto la copertura
+    const PH = .022, HB = .0178;
+    const lo = u => u < .004 ? PH : u < .010 ? PH*Math.sqrt((.010-u)/.006) : u <= .034 ? 0
+      : u <= .060 ? HB*Math.sqrt(Math.max(0, 1 - Math.pow((.060-u)/.026, 2)))
+      : HB + (PH-HB)*(1 - Math.sqrt(Math.max(0, 1 - Math.pow((u-.060)/.012, 2))));
+    const pu = []; [[.004,.010,8],[.010,.034,6],[.034,.060,14],[.060,.072,8]].forEach(([a, b, n], bi) => {
+      for(let i = (bi ? 1 : 0); i <= n; i++) pu.push(a + (b-a)*(1-Math.cos(Math.PI*i/n))/2); });
+    const pTop = [], pBot = [];
+    pu.forEach(u => {
+      const x = X0 + u, z0 = Math.min(lo(u), PH), rt = [], rb = [];
+      for(let j = 0; j <= 10; j++){
+        const z = z0 + (PH - z0)*(1-Math.cos(Math.PI*j/10))/2;
+        const de = Math.min(z0 > 0 ? z - z0 : 1, PH - z), y = top(x, z, 1) - .009, h = .0018*round(Math.max(0, de), .002);
+        rt.push([x, y + h, z]); rb.push([x, y - h, z]);
+      }
+      pTop.push(rt); pBot.push(rb);
+    });
+    g.add(strip(pTop, false, shellMat)); g.add(strip(pBot, true, shellMat));
 
-    // morsetto del reggisella basso e centrato, visibile attraverso il foro
-    const cr = new THREE.Mesh(new THREE.BoxGeometry(.04, .01, .056), m.metal); cr.position.set(0, -.039, 0); g.add(cr);
-    [-1, 1].forEach(sd => { const cp = new THREE.Mesh(new THREE.BoxGeometry(.034, .006, .012), m.metal); cp.position.set(0, -.0245, sd*.022); g.add(cp); });
-    [-.012, .012].forEach(x => { const bo = new THREE.Mesh(new THREE.CylinderGeometry(.0045, .0045, .004, 12), m.dark); bo.position.set(x, -.046, 0); g.add(bo); });
+    // binari ovali 7 mm: tratto parallelo di 70 mm per il morsetto, entrano nel naso e sotto le ali
+    [-1, 1].forEach(sd => g.add(curve([V(.096, -.002, sd*.006), V(.08, -.01, sd*.009), V(.058, -.022, sd*.015), V(.035, -.03, sd*.0215),
+      V(0, -.03, sd*.0215), V(-.035, -.03, sd*.0215), V(-.06, -.024, sd*.026), V(-.078, -.013, sd*.032), V(-.089, -.004, sd*.037)], .0035, m.dark)));
+    // piccoli innesti dei binari nella scocca
+    [-1, 1].forEach(sd => { const pk = new THREE.Mesh(new THREE.SphereGeometry(.006, 14, 10), shellMat);
+      pk.scale.set(1.3, .7, 1); pk.position.set(-.09, -.0015, sd*.037); g.add(pk); });
+    const np = new THREE.Mesh(new THREE.SphereGeometry(.008, 14, 10), shellMat); np.scale.set(1.5, .5, 1.3); np.position.set(.097, -.0015, 0); g.add(np);
     return g;
   }
 };

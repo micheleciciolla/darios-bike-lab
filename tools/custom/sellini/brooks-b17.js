@@ -1,5 +1,5 @@
 /* Brooks B17: sellino in cuoio 275 x 175 mm, guscio sottile (5 mm) a cupola con bordo che si arrotola verso il basso,
-   piastra posteriore (cantle) in acciaio, sei rivetti grandi sul bordo posteriore, uno sul naso, tre fori di allacciatura.
+   piastra posteriore (cantle) in acciaio, quattro rivetti grandi e due piccoli sul retro, tre sul naso, tre fori di allacciatura.
    Origine = centro del morsetto dei binari, naso verso +X. */
 CUSTOM['sellini/brooks-b17'] = {
   build(type, s){
@@ -7,14 +7,14 @@ CUSTOM['sellini/brooks-b17'] = {
     const L = .275, xr = -L/2;
     const sm = (a,b,t)=>{ const u = Math.min(1, Math.max(0, (t-a)/(b-a))); return u*u*(3-2*u); };
 
-    // semilarghezza della sagoma vista dall'alto [distanza dal retro, semilarghezza], misurata sulla foto
-    const HW = [[0,0],[.0004,.012],[.0011,.0188],[.0022,.0240],[.0036,.0299],[.0055,.0363],[.0084,.0439],[.0113,.0503],
-      [.0142,.0553],[.0171,.0600],[.0200,.0642],[.0229,.0676],[.0273,.0725],[.0331,.0774],[.0389,.0811],[.0447,.0838],
-      [.0506,.0853],[.0564,.0860],[.0622,.0855],[.0680,.0841],[.0738,.0817],[.0797,.0785],[.0855,.0749],[.0913,.0712],
-      [.0971,.0668],[.1029,.0617],[.1088,.0565],[.1146,.0516],[.1204,.0467],[.1262,.0424],[.1320,.0390],[.1379,.0360],
-      [.1437,.0335],[.1495,.0314],[.1553,.0297],[.1611,.0286],[.1670,.0273],[.1728,.0264],[.1786,.0254],[.1844,.0247],
-      [.1902,.0239],[.1961,.0233],[.2019,.0230],[.2135,.0222],[.2252,.0215],[.2368,.0203],[.2484,.0193],[.2560,.0186],
-      [.2620,.0179],[.2655,.0171],[.2688,.0154],[.2710,.0136],[.2728,.0110],[.2742,.0075],[.2750,0]];
+    // semilarghezza in pianta [distanza dal retro, semilarghezza]: retro a ellisse piena, vita concava, naso stretto a punta tonda
+    const HW = [[0,0],[.0005,.0163],[.0012,.0237],[.0022,.0300],[.0035,.0345],[.0050,.0378],[.0070,.0431],[.0095,.0492],
+      [.0125,.0556],[.0160,.0619],[.0200,.0676],[.0250,.0730],[.0300,.0772],[.0360,.0811],[.0420,.0843],[.0480,.0863],
+      [.0540,.0874],[.0600,.0874],[.0660,.0861],[.0720,.0838],[.0780,.0806],[.0840,.0768],[.0900,.0726],[.0960,.0676],
+      [.1020,.0621],[.1080,.0563],[.1140,.0505],[.1200,.0452],[.1260,.0405],[.1320,.0366],[.1380,.0334],[.1440,.0300],
+      [.1500,.0278],[.1560,.0261],[.1620,.0248],[.1680,.0237],[.1740,.0228],[.1800,.0220],[.1860,.0213],[.1920,.0206],
+      [.1980,.0200],[.2040,.0196],[.2120,.0192],[.2200,.0189],[.2280,.0185],[.2360,.0180],[.2440,.0181],[.2500,.0184],
+      [.2550,.0184],[.2590,.0179],[.2630,.0167],[.2660,.0153],[.2690,.0131],[.2715,.0104],[.2733,.0075],[.2745,.0041],[.2750,0]];
 
     // contorno chiuso ricampionato a passo costante (lato destro dal retro al naso, poi il sinistro)
     const poly = HW.map(([t,w])=>[xr+t, w]).concat(HW.slice(1,-1).reverse().map(([t,w])=>[xr+t, -w]));
@@ -28,29 +28,33 @@ CUSTOM['sellini/brooks-b17'] = {
     const N = O.map((p,k)=>{ const a=O[(k+NS-1)%NS], b=O[(k+1)%NS]; let nx=b[1]-a[1], nz=-(b[0]-a[0]); const l=Math.hypot(nx,nz);
       nx/=l; nz/=l; if(nx*(p[0]+.03)+nz*p[1] < 0){ nx=-nx; nz=-nz; } return [nx,nz]; });
 
-    // quota lungo l'asse: leggera amaca a metà, naso che scende appena; bombatura trasversale più forte dietro
-    const hc = x=>{ const t=x-xr; return .026 - .005*Math.sin(Math.PI*Math.min(1,Math.max(0,(t-.02)/.25))) - .003*sm(.235,.275,t); };
+    // quota lungo l'asse: amaca marcata a metà, naso appena più basso; bombatura trasversale più forte dietro
+    const hc = x=>{ const t=x-xr; return .039 - .007*Math.exp(-(((x-.005)/.055)**2)) - .002*sm(.16,.27,t) - .0015*sm(.258,.275,t); };
     const crown = x=> .013 - .008*sm(.08,.18,x-xr);
-    const roll = x=> .011 - .004*sm(.14,.24,x-xr);           // raggio del bordo arrotolato
-    const drop = x=> .024 - .011*sm(.13,.25,x-xr);           // quanto scende il bordo sotto il piano
+    const roll = x=> .013 - .005*sm(.14,.24,x-xr);           // raggio del bordo arrotolato
+    const drop = x=> .036 - .022*sm(.08,.19,x-xr);           // gonna profonda dietro, stretta subito verso il naso
+    const flare = x=> .003*(1-sm(.05,.13,x-xr));             // dietro la gonna si apre in fuori verso il basso
+    const sag = x=> .010*(1-sm(.10,.17,x-xr));               // amaca al centro del retro, bordo rialzato attorno
+    const pw = x=> 2+2*(1-sm(.10,.18,x-xr));                 // esponente della bombatura: piatta dietro, tonda sul naso
     const thick = x=> .005 - .0012*sm(.15,.26,x-xr);
     const sx0 = xr+.07, sx1 = L/2-.03;                         // asse interno su cui convergono gli anelli
 
-    const K = 16, NR = 9, NK = 3, J = K+NR+NK;                // anelli: piano, arrotolatura, gonna
+    const K = 16, NR = 9, NK = 4, J = K+NR+NK;                // anelli: piano, arrotolatura, gonna
     const pos = [], spine = [];
     for(let k=0;k<NS;k++){
       const [ox,oz] = O[k], [nx,nz] = N[k], R = roll(ox);
       const sp = [Math.min(sx1, Math.max(sx0, ox)), 0]; spine.push(sp);
       // pendenza del bordo del piano, per raccordare l'arrotolatura senza spigolo
-      const dist = Math.max(.01, Math.hypot(ox-sp[0], oz-sp[1]) - R), sl = 2*crown(ox)/dist, th0 = Math.min(.7, Math.atan(sl));
+      const dist = Math.max(.01, Math.hypot(ox-sp[0], oz-sp[1]) - R), sl = pw(sp[0])*crown(ox)/dist, th0 = Math.min(.7, Math.atan(sl));
       const ix = ox - nx*R*(1-Math.sin(th0)), iz = oz - nz*R*(1-Math.sin(th0));
       const ring = [];
-      for(let j=0;j<=K;j++){ const r=j/K, x=sp[0]+(ix-sp[0])*r, z=sp[1]+(iz-sp[1])*r; ring.push([x, hc(x)-crown(x)*r*r, z]); }
+      for(let j=0;j<=K;j++){ const r=j/K, x=sp[0]+(ix-sp[0])*r, z=sp[1]+(iz-sp[1])*r; const sg = sag(sp[0]);
+        ring.push([x, hc(x)+.6*sg-crown(x)*r**pw(sp[0])-sg*(1-r*r)**2, z]); }
       const yI = ring[K][1], cxh = -R*Math.sin(th0), cy = yI - R*Math.cos(th0);
       for(let j=1;j<=NR;j++){ const th = th0+(Math.PI/2-th0)*j/NR, h = cxh + R*Math.sin(th);
         ring.push([ix+nx*h, cy+R*Math.cos(th), iz+nz*h]); }
       const yb = yI - drop(ox);
-      for(let j=1;j<=NK;j++){ const u=j/NK, h = cxh + R - .0015*u*u;  // la gonna rientra appena in fondo
+      for(let j=1;j<=NK;j++){ const u=j/NK, h = cxh + R + (flare(ox)-.0015)*u*u;  // in fondo rientra sul naso, si apre dietro
         ring.push([ix+nx*h, cy+(yb-cy)*u, iz+nz*h]); }
       ring.forEach(p=>pos.push(p));
     }
@@ -88,8 +92,11 @@ CUSTOM['sellini/brooks-b17'] = {
       rv.scale.set(1,h,1); rv.quaternion.setFromUnitVectors(up,n); rv.position.copy(p); g.add(rv); };
 
     // sei rivetti grandi lungo l'arco posteriore e uno sul naso
-    [[.019,.033],[.042,.069],[.064,.077]].forEach(([t,z])=>[-1,1].forEach(sd=>stud(xr+t, sd*z, .0048, m.metal, .5)));
+    // per lato: grande sul retro, grande d'angolo e piccolo accanto, tutti vicini al bordo arrotolato
+    [[.016,.0335,.0050],[.041,.0725,.0050],[.0655,.0805,.0036]].forEach(([t,z,r])=>[-1,1].forEach(sd=>stud(xr+t, sd*z, r, m.metal, .5)));
     stud(xr+.262, 0, .0042, m.metal, .5);
+    // rivettini sui fianchi del naso, dove il cuoio è fissato alla piastra del naso
+    [-1,1].forEach(sd=>stud(xr+.241, sd*.0172, .0024, m.metal, .5));
     // tre fori di allacciatura sull'asse
     const hole = new THREE.MeshStandardMaterial({name:'foro', color:0x0b0b0b, roughness:1});
     [.088,.127,.165].forEach(t=>{ const {p,n}=onTop(xr+t,0);
@@ -109,21 +116,22 @@ CUSTOM['sellini/brooks-b17'] = {
       return new THREE.Mesh(gg, mat); };
     const steel = m.metal.clone(); steel.side = THREE.DoubleSide;
     g.add(ribbon(rear, -.0062, K+NR, J, steel));
-    const front = rear.filter(k=>Math.abs(O[k][1]) < .028);
-    g.add(ribbon(front, .0007, K+NR+1, J, steel));
-    [-1,1].forEach(sd=>{ let k=front[0], bd=1; front.forEach(q=>{ const d=Math.abs(O[q][1]-sd*.021); if(d<bd){ bd=d; k=q; } });
-      const [nx,nz]=N[k], p=pos[vid(k,K+NR+2)], r=new THREE.Mesh(new THREE.SphereGeometry(.0021,12,6,0,Math.PI*2,0,Math.PI/2), m.metal);
-      r.scale.y=.5; r.quaternion.setFromUnitVectors(up, V(nx,0,nz)); r.position.set(p[0]+nx*.0008, p[1], p[2]+nz*.0008); g.add(r); });
+    const front = rear.filter(k=>Math.abs(O[k][1]) < .031);
+    g.add(ribbon(front, .0016, K+NR+1, J, steel));
+    [-1,1].forEach(sd=>{ let k=front[0], bd=1; front.forEach(q=>{ const d=Math.abs(O[q][1]-sd*.026); if(d<bd){ bd=d; k=q; } });
+      const [nx,nz]=N[k], p=pos[vid(k,K+NR+2)], r=new THREE.Mesh(new THREE.SphereGeometry(.0024,12,6,0,Math.PI*2,0,Math.PI/2), m.metal);
+      r.scale.y=.55; r.quaternion.setFromUnitVectors(up, V(nx,0,nz)); r.position.set(p[0]+nx*.0018, p[1], p[2]+nz*.0018); g.add(r); });
 
-    // binari in acciaio: dal ponte del naso, sotto il morsetto, fino ai fianchi della piastra posteriore che risalgono
-    const yNose = hc(L/2-.03)-crown(L/2-.03)-.012;
-    [-1,1].forEach(sd=>g.add(curve([V(L/2-.032,yNose,sd*.008),V(L/2-.06,yNose-.008,sd*.016),V(.04,-.024,sd*.022),V(-.03,-.028,sd*.026),
-      V(-.085,-.02,sd*.036),V(xr+.03,yb0+.002,sd*.05),V(xr+.018,yb0+.01,sd*.056)],.0035,m.metal)));
-    // ponte del naso con la vite di tensione del cuoio
-    const np = new THREE.Mesh(new THREE.BoxGeometry(.03,.008,.026), m.metal); np.position.set(L/2-.028,yNose+.004,0); g.add(np);
-    const bolt = new THREE.Mesh(new THREE.CylinderGeometry(.003,.003,.04,10), m.metal); bolt.rotation.z=Math.PI/2; bolt.position.set(L/2-.055,yNose+.002,0); g.add(bolt);
-    const nut = new THREE.Mesh(new THREE.CylinderGeometry(.0045,.0045,.005,6), m.dark); nut.rotation.z=Math.PI/2; nut.position.set(L/2-.075,yNose+.002,0); g.add(nut);
-    const cl = new THREE.Mesh(new THREE.BoxGeometry(.036,.016,.05), m.metal); cl.position.set(0,-.032,0); g.add(cl);
+    // binari tondi in acciaio (7 mm): dai fianchi della piastra posteriore scendono sotto il morsetto e risalgono al naso
+    const yRear = yb0+.009;
+    [-1,1].forEach(sd=>g.add(curve([V(.097,.021,sd*.006),V(.086,.017,sd*.008),V(.068,.004,sd*.013),V(.047,-.018,sd*.019),
+      V(.022,-.0285,sd*.022),V(-.03,-.0295,sd*.0225),V(-.062,-.026,sd*.028),V(-.092,-.016,sd*.038),V(xr+.026,yRear-.005,sd*.045),
+      V(xr+.016,yRear,sd*.047)],.0035,m.metal)));
+    // ponte del naso sotto il cuoio, morsetto dei binari e vite di tensione con dado
+    const np = new THREE.Mesh(new THREE.BoxGeometry(.020,.006,.018), m.metal); np.position.set(.112,.027,0); g.add(np);
+    const clip = new THREE.Mesh(new THREE.BoxGeometry(.012,.009,.024), m.metal); clip.position.set(.093,.020,0); g.add(clip);
+    const bolt = new THREE.Mesh(new THREE.CylinderGeometry(.0028,.0028,.05,10), m.metal); bolt.rotation.z=Math.PI/2; bolt.position.set(.1,.0235,0); g.add(bolt);
+    const nut = new THREE.Mesh(new THREE.CylinderGeometry(.0048,.0048,.006,6), m.dark); nut.rotation.z=Math.PI/2; nut.position.set(.077,.0235,0); g.add(nut);
     return g;
   }
 };

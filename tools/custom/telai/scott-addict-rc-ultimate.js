@@ -1,5 +1,5 @@
-/* Scott Addict RC Ultimate: monoscocca in carbonio, sezioni ellittiche schiacciate e raccordi ampi ai nodi.
-   Foderi verticali ribassati e sottili, foderi bassi alti, reggisella aero a D, forcella aero dritta, cono integrato. */
+/* Scott Addict RC Ultimate: monoscocca in carbonio, orizzontale inclinato, obliquo aero a profondita costante,
+   mento che si fonde nella forcella, foderi bassi dritti e alti, verticali ribassati, reggisella a D, copertura sterzo conica. */
 (function(){
   const Z = V(0,0,1), X = V(1,0,0), Y = V(0,1,0);
   const D2R = Math.PI/180;
@@ -71,99 +71,109 @@
       const add=o=>{ g.add(o); return o; };
 
       /* ---- linee guida ---- */
-      // tubo sella 3,5 gradi piu inclinato del generico, passa sempre per il movimento centrale
-      const sa0=Math.atan2(G.seat.y-G.bb.y, G.bb.x-G.seat.x), sa=sa0-3.5*D2R, st=V(-Math.cos(sa),Math.sin(sa));
+      // tubo sella circa 72-73 gradi, passa sempre per il movimento centrale
+      const sa0=Math.atan2(G.seat.y-G.bb.y, G.bb.x-G.seat.x), sa=sa0-4.8*D2R, st=V(-Math.cos(sa),Math.sin(sa));
       const onSeat=y=>G.bb.clone().addScaledVector(st,(y-G.bb.y)/st.y);
       const topY=G.seat.y+G.post*st.y+.025;            // testa del reggisella
-      const yTT=Math.min(G.headT.y-.105, topY-.2);      // nodo orizzontale/sella, ribassato
-      const sJ=onSeat(yTT), mastTop=onSeat(yTT+.03), postTop=onSeat(topY);
-      // sterzo 73,5 gradi; la testa (attacco manubrio) resta su geom
-      const hd=V(Math.cos(73.5*D2R),-Math.sin(73.5*D2R));
-      const fw=V(Math.sin(73.5*D2R),Math.cos(73.5*D2R));   // normale avanti all'asse sterzo
-      const Lh=G.headT.distanceTo(G.headB)-.003, onHead=d=>G.headT.clone().addScaledVector(hd,d);
-      const hJ=onHead(.04), dJ=onHead(Lh-.045);
+      // sterzo 73,5 gradi poco arretrato: l'attacco manubrio resta su geom, solo un labbro corto della copertura
+      const hA=73.5*D2R, sinA=Math.sin(hA), hd=V(Math.cos(hA),-sinA), fw=V(sinA,Math.cos(hA));
+      const back=.034, Q=V(G.headT.x-back,G.headT.y), onHead=d=>Q.clone().addScaledVector(hd,d), dAt=y=>(Q.y-y)/sinA;
+      const capTop=G.headT.y+.008, htTop=capTop-.072, htBot=htTop-.118;   // copertura conica 72 mm, sterzo corto
+      const dT=dAt(htTop), dB=dAt(htBot), dC=dAt(capTop);
+      const hJ=onHead(dT+.021), dJ=onHead(dB-.044);
+      const yTT=Math.min(hJ.y-.075, topY-.22);           // nodo orizzontale/sella ribassato: orizzontale inclinato ~7 gradi
+      const sJ=onSeat(yTT), mastTop=onSeat(yTT+.045), postTop=onSeat(topY).add(V(-.008,0));
       const tt=dir2(sJ,hJ), dt=dir2(dJ,G.bb);
 
-      /* ---- tubo sterzo rastremato che si allarga nella testa forcella + cono integrato ---- */
-      add(sweep([onHead(.022), onHead(Lh*.5), onHead(Lh), onHead(Lh+.032)],
-        keys([[0,.031,.03,.023],[.35,.033,.033,.026],[.78,.036,.036,.031],[.88,.035,.036,.033],[1,.031,.032,.034]],2.6), F, {ref:fw, seg:30}));
-      add(sweep([onHead(.03), onHead(.0), G.headT.clone().add(V(0,.017))], keys([[0,.031,.03,.023],[.45,.027,.026,.021],[1,.019,.019,.019]],2.4), m.dark, {ref:fw, seg:12}));
-      add(tube(G.headT.clone().add(V(0,.014)), G.headT.clone().add(V(0,.05)), .017, m.dark));   // morsetto attacco
-      add(tube(G.headT.clone().add(V(0,.05)), G.headT.clone().add(V(0,.054)), .013, m.dark));
+      /* ---- tubo sterzo profondo che scende a filo nella testa forcella ---- */
+      add(sweep([onHead(dT-.002), onHead((dT+dB)*.5), onHead(dB+.004)],
+        keys([[0,.031,.031,.024],[.35,.032,.032,.026],[.75,.035,.035,.031],[1,.036,.036,.034]],2.5), F, {ref:fw, seg:30}));
 
-      /* ---- orizzontale: sale verso lo sterzo, schiacciato 32 x 28 mm ---- */
-      add(sweep([sJ, lerp(sJ,hJ,.5).add(V(0,.002)), hJ.clone().addScaledVector(tt,.008)], keys([[0,.018,.02,.016],[.12,.016,.016,.014],[.78,.016,.016,.014],[1,.017,.03,.02]],2.6), F, {ref:Y}));
+      /* ---- copertura sterzo conica nera, a filo, con labbro corto verso l'attacco ---- */
+      add(sweep([onHead(dT+.006), onHead((dT+dC)*.5), onHead(dC)],
+        keys([[0,.0315,.0315,.0245],[.5,.027,.027,.0215],[1,.0225,.0225,.019]],2.5), m.dark, {ref:fw, seg:10}));
+      const lip0=onHead(dC+.012), lipEnd=V(G.headT.x+.006, capTop+.004);
+      add(sweep([lip0, lerp(lip0,lipEnd,.55).add(V(0,.004)), lipEnd],
+        keys([[0,.012,.012,.017],[.6,.011,.011,.016],[1,.01,.01,.015]],2.6), m.dark, {ref:Y, seg:8}));
 
-      /* ---- obliquo alto e largo, rinforzo allo sterzo, scatolato al movimento ---- */
-      add(sweep([dJ, lerp(dJ,G.bb,.5), G.bb.clone().addScaledVector(dt,-.01)],
-        keys([[0,.052,.044,.031],[.16,.034,.032,.028],[.6,.032,.032,.027],[.9,.034,.034,.034],[1,.034,.036,.037]],2.7), F, {ref:Y}));
+      /* ---- orizzontale: sottile, inclinato verso il nodo sella ---- */
+      add(sweep([sJ.clone().addScaledVector(tt,-.004), lerp(sJ,hJ,.5), hJ.clone().addScaledVector(tt,.01)],
+        keys([[0,.023,.025,.019],[.1,.019,.019,.016],[.25,.0165,.0165,.0145],[.62,.0165,.0165,.0148],[.84,.0168,.0172,.0215],[1,.019,.026,.024]],2.6), F, {ref:Y}));
+
+      /* ---- obliquo: profondita quasi costante ~60 mm, si allarga solo sul movimento centrale ---- */
+      add(sweep([dJ.clone().addScaledVector(dt,-.012), lerp(dJ,G.bb,.5), G.bb.clone().addScaledVector(dt,-.004)],
+        keys([[0,.033,.032,.031],[.12,.03,.03,.029],[.5,.029,.029,.028],[.84,.03,.03,.03],[1,.031,.032,.037]],2.7), F, {ref:Y}));
 
       /* ---- tubo sella con bordo posteriore che segue la ruota, piantone corto ---- */
       add(sweep([G.bb, G.bb.clone().addScaledVector(st,.1).add(V(.007,0)), G.bb.clone().addScaledVector(st,.28).add(V(.005,0)), onSeat(yTT-.06), mastTop],
-        keys([[0,.03,.024,.032],[.15,.022,.012,.022],[.45,.02,.018,.019],[.85,.02,.02,.018],[1,.02,.02,.018]],2.5), F, {ref:X}));
+        keys([[0,.03,.024,.032],[.15,.022,.013,.022],[.45,.02,.018,.019],[.85,.021,.021,.018],[1,.022,.022,.019]],2.5), F, {ref:X}));
 
-      /* ---- reggisella aero a D, 35 x 20 mm ---- */
-      add(sweep([onSeat(yTT-.02), postTop], keys([[0,.0175,.0175,.01],[1,.0175,.0175,.01]],2,5), m.dark, {ref:X, seg:4, rad:20}));
-      const head=new THREE.Mesh(new THREE.CylinderGeometry(.011,.011,.034,16), m.dark); head.rotation.x=Math.PI/2; head.position.copy(postTop).add(V(-.002,.012)); g.add(head);
-      add(tube(postTop.clone().add(V(-.004,-.004)), postTop.clone().add(V(.004,.018)), .009, m.dark, 1.4));
+      /* ---- reggisella aero a D: ~38 mm al morsetto, si assottiglia salendo, leggero arretramento ---- */
+      add(sweep([onSeat(yTT-.02), mastTop, postTop], keys([[0,.015,.024,.0115],[.3,.015,.023,.0112],[1,.012,.017,.0105]],2.1,4.5), m.dark, {ref:X, seg:10, rad:22}));
+      const hdP=postTop.clone().add(V(-.004,.006));
+      add(sweep([hdP.clone().add(V(-.022,-.004)), hdP.clone().add(V(.018,.004))], keys([[0,.007,.007,.017],[1,.007,.007,.017]],2.4), m.dark, {ref:Y, seg:2}));
+      add(tube(postTop.clone().add(V(-.004,-.012)), hdP, .012, m.dark, 1.3));
 
-      /* ---- raccordi ai nodi ---- */
-      add(fillet(hJ, tt.clone().negate(), .02, .018, hd, .03, .023, .045, F));            // orizzontale / sterzo
-      add(fillet(dJ, dt, .045, .03, hd.clone().negate(), .03, .026, .06, F));            // obliquo / sterzo
-      add(fillet(sJ, st.clone().negate(), .02, .018, tt, .018, .015, .035, F));           // orizzontale / sella
-      add(fillet(G.bb, st, .022, .03, dt, .034, .035, .04, F));                              // sella / obliquo
+      /* ---- nodo sterzo: fianco unico che raccorda orizzontale, obliquo e mento sulla testa forcella ---- */
+      const nU=v=>{ const n=V(-v.y,v.x); return n.y<0? n.negate() : n; };      // normale verso l'alto
+      const nT=nU(tt), nD=nU(dt);
+      const A=onHead(dT+.002).addScaledVector(fw,.031), B=onHead(dB+.004).addScaledVector(fw,.036);
+      const Bb=onHead(dB+.004).addScaledVector(fw,-.036), Cd=dJ.clone().addScaledVector(dt,.1).addScaledVector(nD,-.03);
+      const Dd=dJ.clone().addScaledVector(dt,.15).addScaledVector(nD,.029), Et=hJ.clone().addScaledVector(tt,-.105).addScaledVector(nT,-.0165);
+      const Ft=hJ.clone().addScaledVector(tt,-.07).addScaledVector(nT,.0165), Gt=onHead(dT+.002).addScaledVector(fw,-.031);
+      const kChin=onHead(dB-.004).addScaledVector(fw,-.05), kIn=onHead((dT+dB)*.5-.01).addScaledVector(fw,-.06);
+      const hs=new THREE.Shape(); hs.moveTo(A.x,A.y); hs.lineTo(B.x,B.y); hs.lineTo(Bb.x,Bb.y);
+      hs.quadraticCurveTo(kChin.x,kChin.y,Cd.x,Cd.y); hs.lineTo(Dd.x,Dd.y);
+      hs.quadraticCurveTo(kIn.x,kIn.y,Et.x,Et.y); hs.lineTo(Ft.x,Ft.y);
+      hs.quadraticCurveTo(Gt.x-.01,Ft.y+(Gt.y-Ft.y)*.9,Gt.x,Gt.y); hs.lineTo(A.x,A.y);
+      add(slab(hs,-.024,.024,F,.011));
+      add(fillet(sJ, st.clone().negate(), .021, .018, tt, .024, .017, .05, F));          // orizzontale / sella
+      add(fillet(G.bb, st, .022, .03, dt, .031, .034, .04, F));                              // sella / obliquo
 
-      /* ---- scatola del movimento centrale (BB86) ---- */
-      add(sweep([V(G.bb.x,G.bb.y,-.042), V(G.bb.x,G.bb.y,.042)], keys([[0,.029,.032,.031],[.5,.031,.034,.034],[1,.029,.032,.031]],3.2), F, {ref:Y, side:X, seg:8, rad:28}));
-      const sh=new THREE.Mesh(new THREE.CylinderGeometry(.0215,.0215,.088,24), m.dark); sh.rotation.x=Math.PI/2; sh.position.copy(G.bb); g.add(sh);
+      /* ---- scatola del movimento centrale tonda, 62 mm, con calotte scure ---- */
+      add(sweep([V(G.bb.x,G.bb.y,-.044), V(G.bb.x,G.bb.y,.044)], keys([[0,.03,.03,.03],[.5,.032,.032,.032],[1,.03,.03,.03]],2.2), F, {ref:Y, side:X, seg:8, rad:36}));
+      [-1,1].forEach(sd=>{ const c=new THREE.Mesh(new THREE.CylinderGeometry(.022,.022,.006,28), m.dark); c.rotation.x=Math.PI/2; c.position.set(G.bb.x,G.bb.y,sd*.045); g.add(c); });
 
-      /* ---- carro: foderi bassi alti e asimmetrici, verticali ribassati e sottili, forcellini piatti ---- */
-      const yStay=G.bb.y+(yTT-G.bb.y)*.78, sS=onSeat(yStay), rr=G.rear;
+      /* ---- carro: foderi bassi dritti e alti, verticali ribassati e sottili, forcellini snelli ---- */
+      const yStay=yTT-.115, sS=onSeat(yStay), rr=G.rear;
+      const csA=V(G.bb.x-.02,G.bb.y+.003), csB=V(rr.x+.012,rr.y+.003), onCS=t=>lerp(csA,csB,t);
       [-1,1].forEach(sd=>{
-        const big = sd>0 ? 1 : .85;
-        add(sweep([V(G.bb.x-.02,G.bb.y+.004,sd*.026), V((G.bb.x+rr.x)/2,(G.bb.y+rr.y)/2-.004,sd*.052), V(rr.x+.012,rr.y+.004,sd*.068)],
-          keys([[0,.017*big,.016*big,.0105],[.45,.012,.011,.0085],[1,.0078,.0072,.0065]],2.4), F, {ref:Y, seg:24, rad:16}));
-        add(sweep([V(sS.x+.004,sS.y,sd*.016), V(lerp(sS,rr,.5).x,lerp(sS,rr,.5).y,sd*.045), V(rr.x+.01,rr.y+.018,sd*.068)],
+        const p=[[0,.027],[.14,.038],[.5,.054],[1,.067]].map(([t,z])=>{ const q=onCS(t); q.z=sd*z; return q; });
+        add(sweep(p, keys([[0,.02,.019,.0115],[.2,.018,.0165,.0105],[.6,.0135,.013,.0088],[1,.0105,.0105,.007]],2.6), F, {ref:Y, seg:28, rad:16}));
+        add(sweep([V(sS.x+.004,sS.y,sd*.016), V(lerp(sS,rr,.5).x,lerp(sS,rr,.5).y,sd*.045), V(rr.x+.01,rr.y+.016,sd*.067)],
           keys([[0,.0095,.0095,.007],[.4,.008,.008,.0065],[1,.0068,.0068,.006]],2.3), F, {ref:Y, seg:24, rad:14}));
-        const aSS=Math.atan2(sS.y-rr.y,sS.x-rr.x), aC=Math.atan2(G.bb.y-rr.y,G.bb.x-rr.x);
-        add(slab(blob(rr, a=>.016+.022*bump(a,aSS,.28)+.024*bump(a,aC,.28)+.006*bump(a,-Math.PI*.6,.5)), sd>0?.064:-.073, sd>0?.073:-.064, F, .0025));
-        add(tube(V(rr.x,rr.y,sd*.073), V(rr.x,rr.y,sd*.079), .0085, m.dark));
+        const aSS=Math.atan2(sS.y-rr.y,sS.x-rr.x), aC=Math.atan2(csA.y-rr.y,csA.x-rr.x);
+        add(slab(blob(rr, a=>.0115+.012*bump(a,aSS,.3)+.014*bump(a,aC,.32)), sd>0?.064:-.071, sd>0?.071:-.064, F, .002));
+        add(tube(V(rr.x,rr.y,sd*.071), V(rr.x,rr.y,sd*.075), .0065, m.dark));
       });
-      // forcellino del cambio
-      const hg=new THREE.Shape(); hg.moveTo(rr.x+.006,rr.y+.004); hg.lineTo(rr.x+.004,rr.y-.012); hg.lineTo(rr.x-.004,rr.y-.042);
-      hg.lineTo(rr.x-.016,rr.y-.04); hg.lineTo(rr.x-.012,rr.y-.004); hg.lineTo(rr.x+.006,rr.y+.004);
-      add(slab(hg,.073,.078,m.dark,.0012));
+      // forcellino del cambio, snello
+      const hg=new THREE.Shape(); hg.moveTo(rr.x+.006,rr.y+.003); hg.lineTo(rr.x+.003,rr.y-.01); hg.lineTo(rr.x-.003,rr.y-.03);
+      hg.lineTo(rr.x-.012,rr.y-.029); hg.lineTo(rr.x-.009,rr.y-.004); hg.lineTo(rr.x+.006,rr.y+.003);
+      add(slab(hg,.071,.075,m.dark,.001));
 
-      /* ---- forcella: testa a filo dello sterzo, foderi aero dritti 58 -> 18 mm ---- */
-      const crownB=onHead(Lh-.005).addScaledVector(fw,-.004), fr=G.front;
+      /* ---- forcella: testa piena a filo dello sterzo, foderi piatti dritti che si assottigliano ---- */
+      const crownT=onHead(dB-.004), crownB=onHead(dB+.032), fr=G.front;
+      add(sweep([crownT, onHead(dB+.016), crownB], keys([[0,.036,.036,.034],[.5,.035,.034,.035],[1,.031,.029,.037]],2.5), F, {ref:fw, seg:10}));
       [-1,1].forEach(sd=>{
-        add(sweep([V(crownB.x,crownB.y,sd*.02), V(lerp(crownB,fr,.12).x,lerp(crownB,fr,.12).y,sd*.032), V(lerp(crownB,fr,.55).x,lerp(crownB,fr,.55).y,sd*.053), V(fr.x,fr.y+.004,sd*.058)],
-          keys([[0,.032,.033,.015],[.1,.029,.034,.014],[.25,.022,.032,.0125],[.55,.013,.022,.0105],[1,.007,.011,.0085]],2.2,1.7), F, {ref:fw, seg:28, rad:18}));
-        add(slab(blob(fr, a=>.013+.012*bump(a,Math.atan2(crownB.y-fr.y,crownB.x-fr.x),.4)), sd>0?.054:-.062, sd>0?.062:-.054, F, .002));
-        add(tube(V(fr.x,fr.y,sd*.062), V(fr.x,fr.y,sd*.066), .008, m.dark));
+        const p=[[0,.03],[.12,.04],[.5,.052],[.82,.056],[1,.058]].map(([t,z])=>{ const q=t<1?lerp(onHead(dB+.02),fr,t):fr.clone().add(V(0,.004)); q.z=sd*z; return q; });
+        add(sweep(p, keys([[0,.028,.026,.014],[.1,.024,.023,.0118],[.3,.021,.02,.011],[.6,.0185,.0185,.0102],[.88,.0155,.0155,.009],[1,.0125,.0135,.0085]],2.6,2.1), F, {ref:fw, seg:30, rad:18}));
+        add(slab(blob(fr, a=>.0115+.008*bump(a,Math.atan2(crownB.y-fr.y,crownB.x-fr.x),.5)), sd>0?.054:-.061, sd>0?.061:-.054, F, .002));
+        add(tube(V(fr.x,fr.y,sd*.061), V(fr.x,fr.y,sd*.065), .0065, m.dark));
       });
 
       /* ---- portaborraccia: piccoli inserti ---- */
-      [.42,.56].forEach(t=>{ const p=lerp(G.bb,dJ,t), up=V(-dt.y,dt.x); if(up.y<0) up.negate(); add(tube(p.clone().addScaledVector(up,.027), p.clone().addScaledVector(up,.032), .0035, m.dark)); });
-      const sf=V(st.y,-st.x); [.3,.42].forEach(t=>{ const p=lerp(G.bb,sJ,t); add(tube(p.clone().addScaledVector(sf,.017), p.clone().addScaledVector(sf,.022), .0035, m.dark)); });
+      [.42,.56].forEach(t=>{ const p=lerp(G.bb,dJ,t), up=V(-dt.y,dt.x); if(up.y<0) up.negate(); add(tube(p.clone().addScaledVector(up,.026), p.clone().addScaledVector(up,.031), .0035, m.dark)); });
+      const sf=V(st.y,-st.x); [.3,.42].forEach(t=>{ const p=lerp(G.bb,sJ,t); add(tube(p.clone().addScaledVector(sf,.018), p.clone().addScaledVector(sf,.023), .0035, m.dark)); });
 
-      /* ---- trasmissione minima: guarnitura (CRANKSET), catena, pacco pignoni ---- */
+      /* ---- guarnitura minima (perno e pedivelle allineate all'obliquo) per i pedali; niente corone ne catena ---- */
       const cs=new THREE.Group(); cs.name='CRANKSET'; cs.position.copy(G.bb); g.add(cs);
-      const ring=new THREE.Mesh(new THREE.TorusGeometry(.104,.004,6,64), m.dark); ring.position.z=.048; ring.scale.z=.8; cs.add(ring);
-      const ring2=new THREE.Mesh(new THREE.TorusGeometry(.072,.004,6,48), m.dark); ring2.position.z=.041; ring2.scale.z=.8; cs.add(ring2);
-      for(let k=0;k<4;k++){ const an=.5+k*Math.PI/2+Math.PI/4; cs.add(tube(V(0,0,.05), V(Math.cos(an)*.1,Math.sin(an)*.1,.048), .0055, m.dark, 2)); }
-      const hub=new THREE.Mesh(new THREE.CylinderGeometry(.024,.024,.012,24), m.dark); hub.rotation.x=Math.PI/2; hub.position.z=.054; cs.add(hub);
-      const cog=new THREE.Mesh(new THREE.CylinderGeometry(.044,.024,.034,24), m.metal); cog.rotation.x=Math.PI/2; cog.position.set(rr.x,rr.y,.042); g.add(cog);
-      const z=.048, bb=G.bb;
-      add(curve([V(bb.x,bb.y+.105,z),V((bb.x+rr.x)/2,(bb.y+rr.y)/2+.073,z),V(rr.x,rr.y+.043,z),V(rr.x-.043,rr.y,z),V(rr.x,rr.y-.043,z),
-        V((bb.x+rr.x)/2,(bb.y+rr.y)/2-.072,z),V(bb.x,bb.y-.105,z),V(bb.x+.105,bb.y,z)], .003, m.dark, true));
-      const a=.5;
+      cs.add(tube(V(0,0,-.085), V(0,0,.085), .012, m.dark));
+      const a=Math.atan2(dJ.y-G.bb.y, dJ.x-G.bb.x);
       [[1,a,'R'],[-1,a+Math.PI,'L']].forEach(([sd,ang,side])=>{
         const end=V(Math.cos(ang)*.17, Math.sin(ang)*.17, sd*.09);
-                cs.add(tube(V(0,0,sd*.08), end, .0075, m.dark, 1.7));
+        cs.add(tube(V(0,0,sd*.085), end, .008, m.dark, 1.6));
         attach(cs,'pedal_'+side,end);
       });
-      const ax=new THREE.Mesh(new THREE.CylinderGeometry(.012,.012,.14,16), m.dark); ax.rotation.x=Math.PI/2; cs.add(ax);
 
       attach(g,'wheel_rear',G.rear); attach(g,'wheel_front',G.front);
       attach(g,'saddle',postTop.clone().add(V(0,.03)));

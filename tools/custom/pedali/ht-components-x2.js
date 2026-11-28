@@ -7,8 +7,8 @@ CUSTOM['pedali/ht-components-x2'] = {
     const D = m.dark; D.color.set(0x1e1e1e);
     const H = new THREE.MeshStandardMaterial({name:'nero_opaco', color:0x0c0c0c, metalness:.3, roughness:.7});
     // coordinate dal contorno della foto vista dall'alto (px): u orizzontale (sinistra = +X), v verticale (0 = esterno)
-    const KX = .0001661, KZ = .000175, Z0 = .022;
-    const X = u => (287-u)*KX, Zp = v => Z0 + (462-v)*KZ, zm = Zp(231);
+    const K = .0001675, Z0 = .022;   // scala unica: rapporto larghezza/lunghezza come la foto (~1,24)
+    const X = u => (287-u)*K, Zp = v => Z0 + (462-v)*K, zm = Zp(231);
     const P2 = ([u,v]) => new THREE.Vector2(X(u), -Zp(v));
 
     // poligono con spigoli raccordati (r in metri)
@@ -33,37 +33,64 @@ CUSTOM['pedali/ht-components-x2'] = {
         geo.computeVertexNormals(); }
       const me = new THREE.Mesh(geo, mat); g.add(me); return me;
     }
+    // striscia larga w (px) lungo una spezzata, per nervature e gradini
+    function strip(pts, w, y0, y1, mat, bev=.0003){
+      const L = [], R = [];
+      pts.forEach((p,i)=>{ const a = pts[Math.max(0,i-1)], b = pts[Math.min(pts.length-1,i+1)];
+        const dx = b[0]-a[0], dy = b[1]-a[1], l = Math.hypot(dx,dy), nx = -dy/l*w/2, ny = dx/l*w/2;
+        L.push([p[0]+nx, p[1]+ny]); R.push([p[0]-nx, p[1]-ny]); });
+      return slab(rounded(new THREE.Shape(), L.concat(R.reverse()), .0004), y0, y1, bev, mat);
+    }
     const cl = (a) => Math.max(0, Math.min(1, a));
-    const dip = (x, z) => .002*cl(1-(x/.047)**2)*cl(1-((z-zm)/.043)**2);
+    // 17 mm sui binari, ~14 mm al centro (concavo)
+    const TH = .0085, dip = (x, z) => .0015*cl(1-(x/.045)**2)*cl(1-((z-zm)/.040)**2);
 
-    // telaio: ottagono con smussi lunghi verso l'esterno e piu' corti verso la pedivella
-    const OUT = [[236,0],[338,0],[571,92],[572,372],[365,462],[210,462],[1,372],[2,92]];
-    const LW = [[242,38],[242,430],[225,432],[198,422],[156,411],[126,400],[106,388],[84,365],[78,348],[78,152],[86,138],[102,118],[124,98],[152,78],[198,50],[226,40]];
+    // telaio: contorno dalla foto; binari dritti lunghi, smussi verso l'esterno e verso la pedivella
+    const OUT = [[235,0],[339,0],[506,60],[565,82],[573,94],[573,374],[566,386],[380,466],[192,466],[8,386],[0,374],[0,94],[8,82],[66,60]];
+    // finestra sinistra (+X): dorsale larga ~14 mm che si allarga verso l'esterno, ponte spesso verso il mozzo
+    const LW = [[220,37],[236,44],[242,58],[245,100],[245,330],[243,372],[240,394],[234,414],[222,419],[200,414],[158,405],[112,393],[100,381],[96,366],[84,354],[77,342],
+                [77,156],[81,140],[96,126],[104,110],[116,99],[130,90],[149,78],[174,63],[201,48]];
     const RW = LW.map(([u,v]) => [574-u, v]).reverse();
-    const plat = rounded(new THREE.Shape(), OUT, .0045);
-    plat.holes.push(rounded(new THREE.Path(), LW, .004));
-    plat.holes.push(rounded(new THREE.Path(), RW, .004));
-    slab(plat, -.0085, .0085, .0016, B, dip);
-    // canotto dell'asse sotto la dorsale, visibile nelle finestre
+    const plat = rounded(new THREE.Shape(), OUT, .003);
+    plat.holes.push(rounded(new THREE.Path(), LW, .0035));
+    plat.holes.push(rounded(new THREE.Path(), RW, .0035));
+    slab(plat, -TH, TH, .0024, B, dip);   // bordi smussati ~2,4 mm
+
+    // binario +X: unica fascia piana leggermente rialzata (sopra e sotto)
+    [1,-1].forEach(sy=>{
+      const sh = rounded(new THREE.Shape(), [[14,102],[60,106],[60,364],[14,368]], .0015);
+      slab(sh, sy>0 ? TH-.0004 : -TH-.0004, sy>0 ? TH+.0004 : -TH+.0004, .0003, B);
+    });
+    // binario -X: doppia nervatura che segue anche lo smusso esterno, e gradino lungo il bordo esterno
+    [1,-1].forEach(sy=>{
+      const y0 = sy>0 ? TH-.0003 : -TH-.0008, y1 = sy>0 ? TH+.0008 : -TH+.0003;
+      strip([[512,372],[512,108],[500,84],[440,58]], 6, y0, y1, B);
+      strip([[538,366],[538,106],[526,82],[456,54]], 6, y0, y1, B);
+      strip([[110,66],[236,19],[338,19],[464,66]], 5, sy>0 ? TH-.0006 : -TH-.0002, sy>0 ? TH+.0002 : -TH+.0006, B);
+    });
+    // canotto dell'asse dentro la dorsale
     const cyl = (r0, r1, z0, z1, mat, seg=28, x=0, y=0) => { const c = new THREE.Mesh(new THREE.CylinderGeometry(r1, r0, z1-z0, seg), mat);
       c.rotation.x = Math.PI/2; c.position.set(x, y, (z0+z1)/2); g.add(c); return c; };
-    cyl(.0082, .0082, Zp(455), Zp(20), B, 24, 0, -.0015);
+    cyl(.0058, .0058, Zp(455), Zp(20), B, 24, 0, 0);
 
-    // perni (grani) sui binari anteriore e posteriore, sopra e sotto
-    [[30,105],[30,235],[30,368],[544,105],[544,235],[544,368]].forEach(([u,v])=>[1,-1].forEach(sy=>{
-      const p = new THREE.Mesh(new THREE.CylinderGeometry(.002, .002, .004, 10), D); p.position.set(X(u), sy*.0094, Zp(v)); g.add(p);
-      const h = new THREE.Mesh(new THREE.CylinderGeometry(.0009, .0009, .0008, 6), H); h.position.set(X(u), sy*.0114, Zp(v)); g.add(h); }));
+    // perni (grani) sui binari: due sul binario +X, tre sul binario -X, sopra e sotto
+    [[70,107],[70,378],[548,97],[548,232],[548,364]].forEach(([u,v])=>[1,-1].forEach(sy=>{
+      const p = new THREE.Mesh(new THREE.CylinderGeometry(.0019, .0019, .003, 12), D); p.position.set(X(u), sy*(TH+.0005), Zp(v)); g.add(p);
+      const h = new THREE.Mesh(new THREE.CylinderGeometry(.0009, .0009, .0004, 6), H); h.position.set(X(u), sy*(TH+.0019), Zp(v)); g.add(h); }));
 
-    // meccanismo SPD: base sulla dorsale, corpo centrale, due piastre di ritenzione con due viti ciascuna
-    slab(rounded(new THREE.Shape(), [[205,150],[369,150],[369,315],[205,315]], .003), .002, .0068, .0008, D);
-    slab(rounded(new THREE.Shape(), [[252,160],[322,160],[322,305],[252,305]], .003), .005, .0098, .001, D);
-    slab(rounded(new THREE.Shape(), [[272,165],[302,165],[302,300],[272,300]], .001), .0098, .0102, .0002, H);
-    [[108,168],[296,352]].forEach(([v0,v1])=>{
-      slab(rounded(new THREE.Shape(), [[184,v0+6],[214,v0],[360,v0],[390,v0+6],[390,v1-6],[360,v1],[214,v1],[184,v1-6]], .004), .0062, .0102, .0009, D);
-      const vc = (v0+v1)/2;
-      [236,338].forEach(u=>{
-        const hd = new THREE.Mesh(new THREE.CylinderGeometry(.0038, .0041, .0016, 20), D); hd.position.set(X(u), .0108, Zp(vc)); g.add(hd);
-        const sk = new THREE.Mesh(new THREE.CylinderGeometry(.0016, .0016, .0004, 6), H); sk.position.set(X(u), .0115, Zp(vc)); g.add(sk);
+    // meccanismo SPD: base sulla dorsale, corpo centrale, due piastre di ritenzione squadrate con due viti torx ciascuna
+    slab(rounded(new THREE.Shape(), [[244,150],[330,150],[330,315],[244,315]], .003), .002, .0068, .0008, D);
+    slab(rounded(new THREE.Shape(), [[252,165],[322,165],[322,300],[252,300]], .003), .005, .0098, .001, D);
+    slab(rounded(new THREE.Shape(), [[272,172],[302,172],[302,292],[272,292]], .001), .0098, .0102, .0002, H);
+    // piastra: orecchie quadre sulle viti, collo piu' stretto verso il centro
+    const plate = (v0, dir) => { const e = v0 + dir*46, n = v0 + dir*64;
+      const pts = [[184,v0+dir*5],[189,v0],[385,v0],[390,v0+dir*5],[390,e],[364,e],[356,n],[218,n],[210,e],[184,e]];
+      return dir > 0 ? pts : pts.reverse(); };
+    [[104,1,128],[364,-1,338]].forEach(([v0,dir,vb])=>{
+      slab(rounded(new THREE.Shape(), plate(v0,dir), .0012), .0062, .0102, .0007, D);
+      [235,339].forEach(u=>{
+        const hd = new THREE.Mesh(new THREE.CylinderGeometry(.0036, .0038, .0012, 20), D); hd.position.set(X(u), .0108, Zp(vb)); g.add(hd);
+        const sk = new THREE.Mesh(new THREE.CylinderGeometry(.0015, .0015, .0004, 6), H); sk.position.set(X(u), .0113, Zp(vb)); g.add(sk);
       });
     });
 
@@ -71,30 +98,35 @@ CUSTOM['pedali/ht-components-x2'] = {
     const helix = (x, y, z0, z1, R, turns, r) => { const pts = [];
       for(let i=0;i<=turns*12;i++){ const a = i/12*Math.PI*2; pts.push(V(x+R*Math.cos(a), y+R*Math.sin(a), z0+(z1-z0)*i/(turns*12))); }
       g.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), turns*10, r, 5, false), D)); };
-    [[222,1],[352,-1]].forEach(([u])=>{
-      helix(X(u), .0045, Zp(292), Zp(240), .0052, 4, .0011);
-      helix(X(u), .0045, Zp(222), Zp(172), .0052, 4, .0011);
+    [224,368].forEach(u=>{
+      helix(X(u), .0048, Zp(306), Zp(246), .0047, 4, .0011);
+      helix(X(u), .0048, Zp(212), Zp(152), .0047, 4, .0011);
     });
 
-    // ganascia fissa (+X): blocco squadrato con finestrella che sporge nella finestra
-    slab(rounded(new THREE.Shape(), [[128,196],[218,192],[218,272],[128,268]], .002), -.001, .0092, .0012, D);
-    slab(rounded(new THREE.Shape(), [[140,214],[158,214],[158,236],[140,236]], .0008), .0092, .0096, .0002, H);
-    slab(rounded(new THREE.Shape(), [[200,185],[232,170],[232,295],[200,280]], .002), .002, .0088, .0008, D);
+    // ganascia fissa (+X) con alloggio della tensione: blocco alto ~20 mm che sporge nella finestra, faccia con feritoie
+    slab(rounded(new THREE.Shape(), [[120,190],[180,186],[180,280],[120,276]], .0018), -.001, .0094, .0011, D);
+    slab(rounded(new THREE.Shape(), [[114,200],[122,200],[122,266],[114,266]], .0006), .0005, .0086, .0003, D);
+    [[206],[220],[234],[248]].forEach(([v])=>slab(rounded(new THREE.Shape(), [[128,v],[152,v],[152,v+4],[128,v+4]], .0003), .0093, .0097, .0001, H));
+    slab(rounded(new THREE.Shape(), [[156,212],[170,212],[170,252],[156,252]], .0006), .0093, .0097, .0001, H);
+    slab(rounded(new THREE.Shape(), [[186,148],[214,146],[208,226],[214,306],[186,308],[172,280],[168,228],[172,176]], .003), .0015, .0094, .0009, D);
     // ganascia mobile (-X): becco curvo con supporto e vite di tensione inclinata
     slab(rounded(new THREE.Shape(), [[342,172],[372,182],[382,232],[372,282],[342,292],[356,232]], .002), .002, .009, .0008, D);
-    slab(rounded(new THREE.Shape(), [[372,205],[412,214],[420,250],[384,256]], .002), .001, .0082, .0008, D);
-    const b0 = V(X(392), .0055, Zp(225)), b1 = V(X(452), .0055, Zp(256));
-    g.add(tube(b0, b1, .0034, D));
-    const cap = tube(b1, b1.clone().add(b1.clone().sub(b0).normalize().multiplyScalar(.003)), .0045, D); g.add(cap);
-    const hx = tube(b1.clone().add(b1.clone().sub(b0).normalize().multiplyScalar(.0028)), b1.clone().add(b1.clone().sub(b0).normalize().multiplyScalar(.0034)), .0017, H); g.add(hx);
+    slab(rounded(new THREE.Shape(), [[372,202],[414,200],[414,258],[372,256]], .002), .001, .0084, .0008, D);
+    const by = .0058, bz = Zp(228);
+    g.add(tube(V(X(380), by, bz), V(X(424), by, bz), .0034, D));
+    g.add(tube(V(X(422), by, bz), V(X(450), by, bz), .0052, D));
+    g.add(tube(V(X(449), by, bz), V(X(451.5), by, bz), .0022, H));
+    // barra a molla in filo d'acciaio che scavalca le molle di destra
+    g.add(curve([[346,160],[358,182],[372,212],[374,240],[362,270],[344,300]].map(([u,v])=>V(X(u), .0098, Zp(v))), .0009, D));
+    [[346,160],[344,300]].forEach(([u,v])=>{ const k = new THREE.Mesh(new THREE.SphereGeometry(.0011, 8, 6), D); k.position.set(X(u), .0098, Zp(v)); g.add(k); });
 
-    // mozzo tondo a gradini e filetto 9/16" verso la pedivella
-    cyl(.0071, .0071, 0, .012, D);
-    for(let z=.001; z<.0115; z+=.0013){ const t = new THREE.Mesh(new THREE.TorusGeometry(.0072, .00045, 4, 24), H); t.position.z = z; g.add(t); }
-    cyl(.0086, .0086, .012, .0135, H, 28);
-    cyl(.0092, .0092, .0135, Z0+.001, D, 32);
-    cyl(.0094, .0094, .0165, .018, H, 32);
-
+    // filetto 9/16", rondella, mozzo a gradini piu' largo con anello di spallamento verso il corpo
+    cyl(.0071, .0071, 0, .0105, D);
+    for(let z=.001; z<.0100; z+=.0013){ const t = new THREE.Mesh(new THREE.TorusGeometry(.0072, .00045, 4, 24), H); t.position.z = z; g.add(t); }
+    cyl(.0083, .0083, .0102, .0118, H, 28);
+    cyl(.0076, .0076, .0118, .0185, D, 32);
+    cyl(.0086, .0086, .0185, .0200, D, 32);
+    cyl(.0092, .0100, .0200, Z0+.002, D, 32);
     attach(g, 'cleat', V(0, .0102, zm));
     return g;
   }

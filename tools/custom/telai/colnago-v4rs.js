@@ -1,5 +1,5 @@
-/* Colnago V4Rs (carbonio, freni a disco): sterzo alto e profondo con testa forcella a filo, obliquo aero tronco
-   che si allarga allo sterzo e al movimento, foderi bassi squadrati, piantone aero, reggisella a D, guarnitura 2x. */
+/* Colnago V4Rs (carbonio, freni a disco): sterzo snello con testa forcella a filo, obliquo aero tronco
+   che si allarga al movimento, foderi bassi squadrati, piantone aero curvo, reggisella a D, guarnitura 2x. */
 (function(){
   const Zw = V(0,0,1);
   const sm = (t,a,b)=>{ const x=Math.min(1,Math.max(0,(t-a)/(b-a))); return x*x*(3-2*x); };
@@ -53,47 +53,44 @@
     const ax=new THREE.Vector3().subVectors(hB,hT).normalize(), hAft=V(ax.y,-ax.x);          // asse sterzo (in giù) e normale verso il retro
     const top=G.seat.clone().addScaledVector(dir,G.post);                                   // testa reggisella, come il telaio generico
     const J=onSeat(hT.y-.105);                                                                // nodo orizzontale/piantone
-    const stub=J.clone().addScaledVector(dir,.022);                                          // breve collarino sopra il nodo
+    const stub=J.clone().addScaledVector(dir,.03);                                           // piantone che sale a filo del reggisella
 
-    /* ---- sterzo alto e profondo (80-90 mm), che continua nella testa forcella a filo ---- */
-    const hc=t=>lerp(hT,hB,t).addScaledVector(hAft,.006);
-    const crownB=hB.clone().addScaledVector(ax,.05).addScaledVector(hAft,.006);
-    add(loft([hT.clone().addScaledVector(ax,-.004).addScaledVector(hAft,.006), hc(.5), hc(1), crownB],
-      t=>({h:mix(.037,.045,sm(t,0,.8))-.002*sm(t,.9,1), w:mix(.021,.027,sm(t,0,.78))+.03*sm(t,.78,1), n:2.3+sm(t,.75,1), kamm:.7}), F, {ns:30, nr:24}));
+    /* ---- sterzo aero tronco a fianchi paralleli (~60 mm di profondità), testa forcella a filo ---- */
+    const hc=t=>lerp(hT,hB,t).addScaledVector(hAft,.008);
+    const crownB=hB.clone().addScaledVector(ax,.04).addScaledVector(hAft,.006);
+    add(loft([hc(-.03), hc(.35), hc(.7), hc(1), crownB],
+      t=>({h:.0305-.004*sm(t,.85,1), w:.0215+.022*sm(t,.72,1), n:2.7+.5*sm(t,.75,1), kamm:.45}), F, {ns:34, nr:24}));
 
     /* ---- obliquo aero tronco: 90 mm allo sterzo, 75 mm al centro, si allarga nel movimento ---- */
-    const dtA=hB.clone().addScaledVector(ax,-.03).addScaledVector(hAft,.012), dtB=bb.clone().add(V(.018,.016));
-    const dtM=lerp(dtA,dtB,.5).add(V(0,-.004));
-    add(loft([dtA, lerp(dtA,dtB,.15).add(V(0,-.003)), dtM, dtB],
-      t=>({h:.0375+.009*(1-sm(t,0,.3))+.006*sm(t,.75,1), w:.023+.004*(1-sm(t,0,.25))+.008*sm(t,.7,1), n:2.4, kamm:.9}), F, {ns:36, nr:22}));
-    const dtU=new THREE.Vector3().subVectors(dtB,dtA).normalize();
-    add(blob(lerp(hB,dtA,.6).addScaledVector(dtU,.03).addScaledVector(hAft,.004), .046, .041, .027, Math.atan2(dtU.y,dtU.x), F));
+    const dtA=hB.clone().addScaledVector(ax,-.07).addScaledVector(hAft,.012), dtB=bb.clone().add(V(.01,.03));
+    add(loft([dtA, lerp(dtA,dtB,.15), lerp(dtA,dtB,.5), lerp(dtA,dtB,.85), dtB],
+      t=>({h:.031+.002*sm(t,.1,.3)+.008*sm(t,.75,1), w:.019+.004*sm(t,0,.25)+.012*sm(t,.7,1), n:2.5, kamm:.9}), F, {ns:36, nr:22}));
 
     /* ---- orizzontale: 45 mm allo sterzo, 30 mm al nodo sella, leggermente arcuato ---- */
-    const ttA=hT.clone().addScaledVector(ax,.032).addScaledVector(hAft,.01), ttB=J.clone();
-    const ttM=lerp(ttA,ttB,.5).add(V(0,.002));
-    add(loft([ttA, lerp(ttA,ttB,.2).add(V(0,.002)), ttM, lerp(ttA,ttB,.82).add(V(0,-.001)), ttB], t=>({h:mix(.0225,.015,sm(t,0,.85)), w:mix(.019,.0145,t), n:2.3}), F, {ns:30}));
+    const ttA=hT.clone().addScaledVector(ax,.021).addScaledVector(hAft,.006), ttB=J.clone();
+    add(loft([ttA, lerp(ttA,ttB,.2).add(V(0,.002)), lerp(ttA,ttB,.5).add(V(0,.003)), lerp(ttA,ttB,.82), ttB], t=>({h:mix(.0275,.0175,sm(t,0,.8)), w:mix(.0195,.0125,t), n:2.9}), F, {ns:30}));
 
     /* ---- piantone aero 45 mm, curvo vicino al movimento per seguire la ruota ---- */
-    const stA=bb.clone().addScaledVector(dir,.015), stM=lerp(stA,J,.3).addScaledVector(fwd,.009), stN=lerp(stA,J,.7).addScaledVector(fwd,.002);
-    add(loft([stA, stM, stN, stub], t=>({h:.0225+.012*(1-sm(t,0,.25)), w:.0155+.008*(1-sm(t,0,.2)), n:2.2, kamm:.9}), F, {ns:30}));
-    add(blob(J.clone().addScaledVector(dir,-.006), .0215, .032, .0165, Math.atan2(dir.y,dir.x)-Math.PI/2, F));
+    const stA=bb.clone().addScaledVector(dir,.015), stL=lerp(stA,J,.15).addScaledVector(fwd,.023), stM=lerp(stA,J,.3).addScaledVector(fwd,.027),
+      stN=lerp(stA,J,.5).addScaledVector(fwd,.018), stO=lerp(stA,J,.75).addScaledVector(fwd,.006);
+    add(loft([stA, stL, stM, stN, stO, J, stub], t=>({h:.0245+.012*(1-sm(t,0,.2))-.005*sm(t,.86,1), w:.016+.01*(1-sm(t,0,.22))-.0025*sm(t,.9,1), n:2.4, kamm:.45}), F, {ns:44}));
 
     /* ---- movimento centrale: nodo largo e alto (~90 mm), scatola da 86 mm ---- */
-    add(blob(bb.clone().add(V(-.004,.006)), .056, .046, .04, 0, F));
+    add(blob(bb.clone().add(V(-.006,.016)), .058, .055, .041, 0, F));
+    add(blob(bb.clone().addScaledVector(dir,.06).addScaledVector(fwd,.012), .03, .05, .03, Math.atan2(dir.y,dir.x)-Math.PI/2, F));   // raccordo piantone/movimento
     const shell=new THREE.Mesh(new THREE.CylinderGeometry(.0235,.0235,.088,24), F); shell.rotation.x=Math.PI/2; shell.position.copy(bb); add(shell);
     const bore=new THREE.Mesh(new THREE.CylinderGeometry(.0165,.0165,.09,20,1,true), new THREE.MeshStandardMaterial({name:'nero_tecnico', color:0x111111, roughness:.8, side:THREE.DoubleSide}));
     bore.rotation.x=Math.PI/2; bore.position.copy(bb); add(bore);
 
     /* ---- foderi bassi squadrati (35 mm alti) quasi dritti; foderi alti a lama, 10 cm sotto il nodo ---- */
     const csU=new THREE.Vector3().subVectors(rear,bb).normalize();
-    const ssTop=onSeat(J.y-.098).addScaledVector(fwd,-.008);
+    const ssTop=onSeat(J.y-.078).addScaledVector(fwd,-.014);
     [-1,1].forEach(sd=>{
       const a=zc(bb.clone().addScaledVector(csU,.03).add(V(0,.004)),sd*.03), b=zc(rear.clone().add(V(.016,.002)),sd*.064);
       const m1=zc(lerp(a,b,.35),sd*.043), m2=zc(lerp(a,b,.7),sd*.056);
-      add(loft([a,m1,m2,b], t=>({h:mix(.018,.012,sm(t,.1,1)), w:mix(.012,.0085,t), n:3.2}), F, {ns:24, nr:18}));
-      const c=zc(rear.clone().add(V(.008,.016)),sd*.063), d=zc(ssTop,sd*.013);
-      add(loft([c, zc(lerp(c,d,.5),sd*.045), d], t=>({h:.0105+.002*sm(t,.7,1), w:.0065, n:2.6}), F, {ns:22, nr:16}));
+      add(loft([a,m1,m2,b], t=>({h:mix(.021,.0185,sm(t,.2,1)), w:mix(.0125,.009,t), n:3.4}), F, {ns:24, nr:18}));
+      const c=zc(rear.clone().add(V(.008,.016)),sd*.063), d=zc(ssTop.clone().addScaledVector(fwd,.012),sd*.014);
+      add(loft([c, zc(lerp(c,d,.33),sd*.052), zc(lerp(c,d,.7),sd*.034), d], t=>({h:.0105+.0095*sm(t,.55,.95), w:.006+.005*sm(t,.7,1), n:3.2}), F, {ns:24, nr:16}));
       // forcellino posteriore
       const pr=rear, u=csU.clone(), us=new THREE.Vector3().subVectors(ssTop,rear).normalize();
       const pts=[]; for(let k=0;k<14;k++){ const an=k/14*Math.PI*2; pts.push(new THREE.Vector2(pr.x+Math.cos(an)*.016, pr.y+Math.sin(an)*.016)); }
@@ -102,14 +99,16 @@
       all.sort((p,q)=>Math.atan2(p.y-cen.y,p.x-cen.x)-Math.atan2(q.y-cen.y,q.x-cen.x));
       add(plate(all,.006,sd*.066,F,.002));
     });
+    // ponte piatto e largo che avvolge il piantone dove arrivano i foderi alti
+    add(loft([zc(ssTop,-.024), zc(ssTop,0), zc(ssTop,.024)], t=>({h:.026, w:.009, n:3.5}), F, {ns:10, nr:20}));
     const axle=new THREE.Mesh(new THREE.CylinderGeometry(.0075,.0075,.16,14), m.dark); axle.rotation.x=Math.PI/2; axle.position.copy(rear); add(axle);
     add(plate([V(-.004,.006),V(.008,.0),V(.006,-.024),V(-.004,-.03),V(-.01,-.012)].map(p=>new THREE.Vector2(rear.x+p.x,rear.y+p.y)),.004,.074,m.dark,.001));
 
     /* ---- forcella: steli profondi dalla testa (40 -> 22 mm), inclinati come lo sterzo, perno passante ---- */
     [-1,1].forEach(sd=>{
-      const a=zc(hB.clone().addScaledVector(ax,.032).addScaledVector(hAft,.012),sd*.046), tip=zc(front,sd*.054);
-      const mid=lerp(a,tip,.5).addScaledVector(hAft,.002), end=tip.clone().add(V(.004,-.012));
-      add(loft([a, mid, tip, end], t=>({h:mix(.021,.011,sm(t,0,.95)), w:mix(.0125,.0085,t), n:2.4, kamm:.5}), F, {ns:26, nr:16}));
+      const a=zc(hB.clone().addScaledVector(ax,.012).addScaledVector(hAft,.004),sd*.042), tip=zc(front,sd*.054);
+      const mid=lerp(a,tip,.5), end=tip.clone().add(V(.004,-.012));
+      add(loft([a, lerp(a,tip,.2), mid, tip, end], t=>({h:.024-.013*sm(t,.38,1), w:mix(.0145,.0085,sm(t,.2,1)), n:2.5, kamm:.4}), F, {ns:26, nr:16}));
       const dp=new THREE.Mesh(new THREE.CylinderGeometry(.013,.013,.007,16), F); dp.rotation.x=Math.PI/2; dp.position.set(front.x,front.y,sd*.055); add(dp);
     });
     const fax=new THREE.Mesh(new THREE.CylinderGeometry(.0075,.0075,.124,14), m.dark); fax.rotation.x=Math.PI/2; fax.position.copy(front); add(fax);
@@ -117,12 +116,12 @@
     /* ---- pinze dei freni a disco (lato sinistro) ---- */
     const caliper=(p,rz)=>{ const b=new THREE.Mesh(new THREE.BoxGeometry(.05,.022,.026), m.dark); b.position.copy(p); b.rotation.z=rz; add(b); };
     caliper(V(rear.x+.07,rear.y+.004+.07*(bb.y-rear.y)/(bb.x-rear.x)+.018,-.066), -.2);
-    const fa=hB.clone().addScaledVector(ax,.032).addScaledVector(hAft,.012), fb=lerp(fa,front,.8).addScaledVector(hAft,.019);
+    const fa=hB.clone().addScaledVector(hAft,.004), fb=lerp(fa,front,.8).addScaledVector(hAft,.019);
     caliper(V(fb.x,fb.y,-.058), Math.atan2(ax.y,ax.x));
 
     /* ---- serie sterzo: distanziale conico sotto l'attacco ---- */
-    const spc=new THREE.Mesh(new THREE.CylinderGeometry(.019,.023,.024,24), m.dark);
-    spc.position.copy(hT).addScaledVector(ax,-.012); spc.quaternion.setFromUnitVectors(V(0,1,0), ax.clone().negate()); spc.scale.x=1.45; add(spc);
+    const spc=new THREE.Mesh(new THREE.CylinderGeometry(.018,.0195,.014,24), m.dark);
+    spc.position.copy(hT).addScaledVector(ax,-.007); spc.quaternion.setFromUnitVectors(V(0,1,0), ax.clone().negate()); spc.scale.x=1.45; add(spc);
 
     /* ---- reggisella aero a D (35 mm), con testa a due viti ---- */
     const pA=J.clone().addScaledVector(dir,-.06);
@@ -133,7 +132,7 @@
     [-1,1].forEach(k=>{ const clamp=new THREE.Mesh(new THREE.BoxGeometry(.048,.008,.008), m.dark); clamp.position.set(0,.018,k*.011); head.add(clamp); });
 
     /* ---- deragliatore anteriore sopra la corona grande ---- */
-    const fdP=onSeat(bb.y+.118).addScaledVector(fwd,.014);
+    const fdP=onSeat(bb.y+.118).addScaledVector(fwd,.034);
     add(blob(zc(fdP.clone().addScaledVector(fwd,.004),.012), .012,.02,.014,0,m.dark));
     add(tube(zc(fdP,.02), V(bb.x-.03,bb.y+.12,.064), .004, m.dark));
     const cageFD=new THREE.Mesh(new THREE.BoxGeometry(.06,.016,.006), m.dark); cageFD.position.set(bb.x-.03,bb.y+.113,.066); cageFD.rotation.z=-.3; add(cageFD);

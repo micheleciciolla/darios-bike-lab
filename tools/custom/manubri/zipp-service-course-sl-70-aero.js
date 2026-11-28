@@ -1,77 +1,80 @@
 /* Zipp Service Course SL-70 Aero: alloy drop bar, 42 cm c-c, 70 mm reach, 128 mm drop.
-   Round 31.8 mm clamp bulging below a flat aero wing (47x19 mm) that sweeps into the drops in one piece. */
+   Round 31.8 mm clamp below a flat aero wing (42x15 mm) that turns into the drops at a tight shoulder. */
 CUSTOM['manubri/zipp-service-course-sl-70-aero'] = {
   build(type, s){
     const g = new THREE.Group(), m = mats(), B = colorMat({metalness:.3, roughness:.38});
     const c = V(.1, 0);
     const ss = (a,b,x)=>{ const t=Math.min(1,Math.max(0,(x-a)/(b-a))); return t*t*(3-2*t); };
+    const mix = (p,q,k)=>p.map((v,i)=>v+(q[i]-v)*k);
 
-    // centreline of the right half relative to the clamp centre (x forward, y up, z right)
-    const R = [[0,0,0],[0,0,.06],[0,0,.12],[.006,-.0005,.155],[.02,-.004,.18],[.037,-.013,.198],
-      [.052,-.03,.208],[.064,-.052,.211],[.07,-.074,.212],[.064,-.097,.213],[.045,-.115,.214],
-      [.016,-.1255,.215],[-.02,-.128,.215],[-.058,-.127,.214]];
-    const pts = R.slice(1).reverse().map(p=>V(c.x+p[0], c.y+p[1], -p[2])).concat(R.map(p=>V(c.x+p[0], c.y+p[1], p[2])));
-    const cv = new THREE.CatmullRomCurve3(pts, false, 'centripetal');
-    const L = cv.getLength(), NS = 460, RS = 32;
+    // sections: [chord semi (fore-aft), thickness semi, top exponent, bottom exponent, trailing-edge thinning]
+    const CLAMP = [.016, .014, 1, 1, 0], WING = [.021, .0075, .62, .88, .22], DROP = [.0118, .013, .8, .8, 0];
+    const zD = .2125, rS = .026, zT = zD - rS;          // drop centreline, front-view shoulder radius, end of the tops
+    const kw = z=>ss(.044, .076, z);                     // clamp -> wing ramp (about 30 mm long)
+    const top = z=>.016 - .01 * ss(.076, zT, z);        // wing top falls 10 mm towards the shoulders
+    const yc = z=>.002 + (top(z) - WING[1] - .002) * kw(z); // centreline: 28 mm clamp sits 13 mm below the wing
+    const y0 = yc(zT);
 
-    // section by arc length d from the centre: [fore-aft, vertical, lift of the section centre, wing amount]
-    const sect = d=>{
-      const kw = ss(.05, .09, d) * (1 - ss(.15, .2, d));
-      const rr = .0159 + (.012 - .0159) * ss(.05, .2, d);
-      const a = rr + (.0235 - rr) * kw, b = rr + (.0095 - rr) * kw;
-      // keep the top surface level: flat wing sits high, round clamp bulges below
-      const lift = (.0159 - b) * (1 - ss(.15, .2, d));
-      return [a, b, lift, kw];
-    };
+    // raw right-half centreline (relative to c) with section parameters
+    const raw = [];
+    for(let z=0; z<zT; z+=.0005) raw.push([0, yc(z), z, mix(CLAMP, WING, kw(z))]);
+    // side view of the hook: forward, down over the 70 mm reach, then back along the bottom
+    const side = new THREE.CatmullRomCurve3([[0,0],[.022,-.004],[.042,-.013],[.057,-.026],[.066,-.042],[.07,-.058],
+      [.068,-.075],[.06,-.091],[.045,-.104],[.025,-.112],[.003,-.115],[-.02,-.115],[-.048,-.115]].map(p=>V(p[0],p[1])), false, 'centripetal');
+    for(let i=1;i<=3000;i++){ const p = side.getPointAt(i/3000), dy = p.y, q = Math.min(1, -dy / rS);
+      // front view: quarter circle of radius rS, then straight down with a slight bulge under the shoulder
+      const z = zT + rS * Math.sqrt(Math.max(0, 1 - (1-q)*(1-q))) + .0018 * Math.exp(-Math.pow((dy + .05) / .02, 2));
+      raw.push([p.x, y0 + dy, z, mix(WING, DROP, ss(.15, 1.7, -dy / rS))]); }
 
-    // parallel-transport frame along the path
-    const P=[], T=[], N=[], Bn=[], S=[];
-    for(let i=0;i<=NS;i++){ const u=i/NS; P.push(cv.getPointAt(u)); T.push(cv.getTangentAt(u).normalize()); S.push(sect(Math.abs(u-.5)*L)); }
-    let n0 = V(0,1,0); n0.sub(T[0].clone().multiplyScalar(n0.dot(T[0]))).normalize();
+    // resample at even arc length
+    const P=[], S=[]; let acc=0, next=0; const step=.0021;
+    for(let i=0;i<raw.length;i++){
+      if(i) acc += Math.hypot(raw[i][0]-raw[i-1][0], raw[i][1]-raw[i-1][1], raw[i][2]-raw[i-1][2]);
+      if(acc >= next || i===raw.length-1){ P.push(V(c.x+raw[i][0], c.y+raw[i][1], raw[i][2])); S.push(raw[i][3]); next += step; }
+    }
+    const NS = P.length - 1, RS = 32;
+    const T = P.map((p,i)=>P[Math.min(NS,i+1)].clone().sub(P[Math.max(0,i-1)]).normalize());
+    // parallel-transport frame: N starts as world up (wing thickness), Bn as -X (chord)
+    const N=[], Bn=[]; let n0 = V(0,1,0);
     for(let i=0;i<=NS;i++){
       if(i){ const ax=new THREE.Vector3().crossVectors(T[i-1],T[i]); const sn=ax.length();
-        if(sn>1e-9){ ax.divideScalar(sn); n0.applyAxisAngle(ax, Math.atan2(sn, T[i-1].dot(T[i]))); }
-        n0.sub(T[i].clone().multiplyScalar(n0.dot(T[i]))).normalize(); }
+        if(sn>1e-9){ ax.divideScalar(sn); n0.applyAxisAngle(ax, Math.atan2(sn, T[i-1].dot(T[i]))); } }
+      n0.sub(T[i].clone().multiplyScalar(n0.dot(T[i]))).normalize();
       N.push(n0.clone()); Bn.push(new THREE.Vector3().crossVectors(T[i],n0).normalize());
     }
-    const pos=[], idx=[];
-    for(let i=0;i<=NS;i++){
-      const [a,b,lift,kw]=S[i], d=Math.abs(i/NS-.5)*L;
-      // section axes: on the tops "up" is world Y; on the drops the wider axis is world Z
-      const onDrop = d > .2;
-      const ref = onDrop ? V(0,0,1) : V(0,1,0);
-      const r2 = ref.clone().addScaledVector(T[i], -ref.dot(T[i]));
-      const phi = r2.length()>1e-4 ? Math.atan2(r2.dot(Bn[i]), r2.dot(N[i])) - Math.PI/2 : 0; // fore-aft axis angle
-      // drops: slightly oval, 27 mm across, 24 mm fore-aft
-      const da = onDrop ? .012 : a, db = onDrop ? .012 + .0015*ss(.24,.3,d) : b;
-      const ctr = P[i].clone().addScaledVector(V(0,1,0), lift);
-      // vertices stay at fixed angles in the transported frame (no twist); radius follows the rotated profile
-      for(let j=0;j<RS;j++){ const t=j/RS*Math.PI*2, q=t-phi, cq=Math.cos(q), sq=Math.sin(q);
-        // airfoil: round leading edge, slightly longer and thinner trailing edge
-        const ae = da*(cq<0 ? 1+.08*kw : 1), be = db*(cq<0 ? 1-.38*kw*cq*cq : 1);
-        const r = 1/Math.sqrt((cq/ae)*(cq/ae) + (sq/be)*(sq/be));
-        const p = ctr.clone().addScaledVector(N[i], Math.cos(t)*r).addScaledVector(Bn[i], Math.sin(t)*r); pos.push(p.x,p.y,p.z); }
-    }
-    for(let i=0;i<NS;i++) for(let j=0;j<RS;j++){ const a=i*RS+j, b=i*RS+(j+1)%RS, c2=a+RS, d=b+RS; idx.push(a,c2,b, b,c2,d); }
-    const geo=new THREE.BufferGeometry(); geo.setAttribute('position',new THREE.Float32BufferAttribute(pos,3)); geo.setIndex(idx); geo.computeVertexNormals();
-    g.add(new THREE.Mesh(geo,B));
+    // ring point: u forward along the chord, v along the thickness; flat-topped superellipse with a thinner tail
+    const ring = (i, sc, off)=>{ const [a,b,et,eb,tl]=S[i], out=[];
+      for(let j=0;j<RS;j++){ const t=j/RS*Math.PI*2, cu=Math.cos(t), su=Math.sin(t);
+        const u = a*Math.sign(cu)*Math.pow(Math.abs(cu), su>0?et:eb) * (cu<0 ? 1+.05*tl/.22 : 1);
+        const v = b*Math.sign(su)*Math.pow(Math.abs(su), su>0?et:eb) * (cu<0 ? 1-tl*cu*cu : 1);
+        out.push(P[i].clone().addScaledVector(N[i], v*sc).addScaledVector(Bn[i], -u*sc).addScaledVector(T[i], off)); }
+      return out; };
 
-    // rounded rubber end plugs
-    [0,NS].forEach(i=>{ const out=T[i].clone().multiplyScalar(i?1:-1);
-      const plug=new THREE.Mesh(new THREE.SphereGeometry(1,18,10,0,Math.PI*2,0,Math.PI/2), m.tire); plug.scale.set(.0122,.004,.0122);
-      plug.position.copy(P[i]); plug.quaternion.setFromUnitVectors(V(0,1,0),out); g.add(plug); });
+    // mirrored mesh from a list of rings (right half + left half with flipped winding)
+    const mesh = (rings, mat, apex)=>{
+      const pos=[], idx=[], nr=rings.length, half=nr*RS + (apex?1:0);
+      [1,-1].forEach(sd=>{ rings.forEach(r=>r.forEach(p=>pos.push(p.x,p.y,sd*p.z))); if(apex) pos.push(apex.x,apex.y,sd*apex.z); });
+      for(let h=0;h<2;h++){ const o=h*half, f=(a,b,c2)=>h? idx.push(o+a,o+b,o+c2) : idx.push(o+a,o+c2,o+b);
+        for(let i=0;i<nr-1;i++) for(let j=0;j<RS;j++){ const a=i*RS+j, b=i*RS+(j+1)%RS; f(a,a+RS,b); f(b,a+RS,b+RS); }
+        if(apex) for(let j=0;j<RS;j++) f((nr-1)*RS+j, nr*RS, (nr-1)*RS+(j+1)%RS); }
+      const geo=new THREE.BufferGeometry(); geo.setAttribute('position',new THREE.Float32BufferAttribute(pos,3)); geo.setIndex(idx); geo.computeVertexNormals();
+      return new THREE.Mesh(geo, mat); };
 
-    // short stem from the steerer clamp to the back of the bar clamp
-    g.add(tube(V(0,0), V(c.x-.014, c.y), .0135, m.dark));
-    const ring = new THREE.Mesh(new THREE.CylinderGeometry(.0185,.0185,.034,24), m.dark); g.add(ring);
+    const rings=[]; for(let i=0;i<=NS;i++) rings.push(ring(i,1,0));
+    g.add(mesh(rings, B));
+    // rounded rubber end plugs closing the drops
+    const cap=[]; for(let k=0;k<=6;k++){ const th=k/7*Math.PI/2; cap.push(ring(NS, Math.cos(th), .007*Math.sin(th))); }
+    g.add(mesh(cap, m.tire, P[NS].clone().addScaledVector(T[NS], .007)));
 
-    // rounded hoods on the front curve of the drops, lever blades hanging below
-    [-1,1].forEach(sd=>{ const z=sd*.2115;
-      const body=new THREE.Mesh(new THREE.SphereGeometry(1,22,14), m.dark); body.scale.set(.036,.017,.0135);
-      body.position.set(c.x+.075,c.y-.028,z); body.rotation.z=-.35; g.add(body);
-      const horn=new THREE.Mesh(new THREE.SphereGeometry(1,16,10), m.dark); horn.scale.set(.012,.016,.0115);
-      horn.position.set(c.x+.104,c.y-.02,z); g.add(horn);
-      g.add(curve([V(c.x+.106,c.y-.032,z),V(c.x+.108,c.y-.062,z),V(c.x+.1,c.y-.09,z),V(c.x+.09,c.y-.108,z)], .0045, m.dark)); });
+    // oval internal cable ports on the flat top of each wing, about 25-30 mm inboard of the bend
+    let k=0; P.forEach((p,i)=>{ if(Math.abs(p.z-.158) < Math.abs(P[k].z-.158)) k=i; });
+    [-1,1].forEach(sd=>{ const port=new THREE.Mesh(new THREE.SphereGeometry(1,18,8), m.dark);
+      port.scale.set(.0034,.0011,.0058); const p=P[k].clone().addScaledVector(N[k], S[k][1]-.0003);
+      port.position.set(p.x + .002, p.y, sd*p.z); g.add(port); });
+
+    // slim stem in its own node: only links the bar to the steerer clamp, hidden behind the clamp in front view
+    const stem = new THREE.Group(); stem.name = 'ATTACCO';
+    stem.add(tube(V(0,0), V(c.x-.015, c.y), .0112, m.dark)); g.add(stem);
     return g;
   }
 };
