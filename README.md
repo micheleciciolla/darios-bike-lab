@@ -1,6 +1,6 @@
 # Configuratore bici 3D
 
-Sito: **https://micheleciciolla.github.io/darios-bike-lab/** · versione **v0.0.6** (in fondo al sito: "Software v0.0.6")
+Sito: **https://micheleciciolla.github.io/darios-bike-lab/** · versione **v0.0.6** (ultima riga del footer: "Software v0.0.6")
 
 Sito statico (un solo `index.html`) in cui il cliente sceglie tipo di bici (corsa, gravel, città), telaio, manubrio, pedali, ruote e sellino, con marca, modello e colore. La bici si vede in 3D su una pedana girevole dentro un negozio ricostruito, il prezzo si aggiorna in tempo reale, poi ci sono un pagamento simulato (metà ora, metà al ritiro in negozio) e l'email di conferma. Il sito è in sei lingue (italiano, inglese, francese, tedesco, spagnolo, russo) e c'è una pagina Contatti in cui Dario si presenta.
 
