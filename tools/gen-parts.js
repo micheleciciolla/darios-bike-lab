@@ -285,6 +285,7 @@ function buildSaddle(S){
 
 /* ---------- Esportazione ---------- */
 function toGLB(obj){
+  mergeParts(obj);   // un pezzo per materiale (tools/unisci.js)
   return new Promise((res,rej)=>{
     new THREE.GLTFExporter().parse(obj, buf=>{
       const u8=new Uint8Array(buf); let s=''; for(let i=0;i<u8.length;i+=0x8000) s+=String.fromCharCode.apply(null,u8.subarray(i,i+0x8000));

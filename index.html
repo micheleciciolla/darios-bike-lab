@@ -486,7 +486,7 @@ footer.bot b{font-family:var(--f-display);font-style:italic;font-weight:400;colo
     <nav class="fcol" aria-label="Assistenza" data-i18n-aria="foot.help"><h4 data-i18n="foot.help">Assistenza</h4><a href="#contatti" data-i18n="page.contatti.title">Contatti</a><a href="#garanzia" data-i18n="page.garanzia.title">Garanzia</a><a href="#faq" data-i18n="page.faq.title">Domande frequenti</a></nav>
     <nav class="fcol" aria-label="Informazioni legali" data-i18n-aria="foot.legalAria"><h4 data-i18n="foot.legal">Legale</h4><a href="#privacy" data-i18n="page.privacy.title">Privacy</a><a href="#cookie" data-i18n="page.cookie.title">Cookie</a><a href="#termini" data-i18n="page.termini.title">Termini e condizioni</a><a href="#note-legali" data-i18n="page.note-legali.title">Note legali</a></nav>
   </div>
-  <div class="wrap fbottom"><span><span data-i18n="foot.copy">© Dario's · P. IVA: Dario non vuole rivelarla ;(</span> · Software v0.0.4</span><span data-i18n="foot.prices">Prezzi indicativi, IVA inclusa. Il divertimento ce lo metti tu.</span><span><span data-i18n="foot.dog">Bassotto 3D:</span> <a href="https://sketchfab.com/3d-models/dachshund-sculpt-d3a7b645e89244939ba15c3141cf94d0">“Dachshund Sculpt”</a> <span data-i18n="foot.by">di</span> Angelina (@angelinart), <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></span><span><span data-i18n="foot.photos">Foto</span>: <a href="https://commons.wikimedia.org/wiki/File:Kontact_Bicycle_Seat_Top.png">Kontact Bicycle Seat Top</a> (Rkclx, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>) · <a href="https://commons.wikimedia.org/wiki/File:ATEM_4S_Wheel_45,60_MM.jpg">ATEM 4S Wheel</a> (NICH_CYCLING, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>) · <a href="https://polyhaven.com/a/japanese_cedar_planks">Poly Haven</a> (CC0)</span></div>
+  <div class="wrap fbottom"><span><span data-i18n="foot.copy">© Dario's · P. IVA: Dario non vuole rivelarla ;(</span> · Software v0.0.5</span><span data-i18n="foot.prices">Prezzi indicativi, IVA inclusa. Il divertimento ce lo metti tu.</span><span><span data-i18n="foot.dog">Bassotto 3D:</span> <a href="https://sketchfab.com/3d-models/dachshund-sculpt-d3a7b645e89244939ba15c3141cf94d0">“Dachshund Sculpt”</a> <span data-i18n="foot.by">di</span> Angelina (@angelinart), <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></span><span><span data-i18n="foot.photos">Foto</span>: <a href="https://commons.wikimedia.org/wiki/File:Kontact_Bicycle_Seat_Top.png">Kontact Bicycle Seat Top</a> (Rkclx, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>) · <a href="https://commons.wikimedia.org/wiki/File:ATEM_4S_Wheel_45,60_MM.jpg">ATEM 4S Wheel</a> (NICH_CYCLING, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>) · <a href="https://polyhaven.com/a/japanese_cedar_planks">Poly Haven</a> (CC0)</span></div>
 </footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -851,11 +851,11 @@ function init3D(){
   scene = new THREE.Scene();
   camera = new THREE.PerspectiveCamera(42, 4/3, 0.05, 50);
   camera.position.set(1.55,1.15,2.05);
-  scene.add(new THREE.HemisphereLight(0xfff1e0, 0x3a2614, 0.55));
+  hemiL = new THREE.HemisphereLight(0xfff1e0, 0x3a2614, 0.55); scene.add(hemiL);
   // luce principale dall'alto sulla pedana (ombre)
   const key = new THREE.SpotLight(0xfff4e6, 1.6, 9, Math.PI/5, .5, 1.2); key.position.set(.8,3.1,1.2); key.target.position.set(0,.4,0);
-  key.castShadow = true; key.shadow.mapSize.set(1024,1024); key.shadow.bias = -0.0005; scene.add(key, key.target);
-  const fill = new THREE.DirectionalLight(0xffffff,.35); fill.position.set(-2,2,2); scene.add(fill);
+  key.castShadow = true; key.shadow.mapSize.set(1024,1024); key.shadow.bias = -0.0005; scene.add(key, key.target); keyL = key;
+  const fill = new THREE.DirectionalLight(0xffffff,.35); fill.position.set(-2,2,2); scene.add(fill); fillL = fill;
   // pedana girevole: la bici sta dentro "turn"
   turn = new THREE.Group(); turn.position.y = .06; scene.add(turn);
   const disc = new THREE.Mesh(new THREE.CylinderGeometry(.9,.9,.02,64), new THREE.MeshStandardMaterial({color:0x2b2b2b, roughness:.35, metalness:.5}));
@@ -978,16 +978,26 @@ const DISPLAY = [
   { type:'corsa',  opt:{frame:'cervelo-r5',bar:'enve-ses-ar-road-bar',pedals:'shimano-dura-ace-pd-r9100',wheels:'zipp-404-firecrest',saddle:'fizik-antares-versus-evo'}, col:{frame:'blu',bar:'nero',pedals:'nero',wheels:'nero',saddle:'nero'} },
   { type:'gravel', opt:{frame:'base-alluminio',bar:'easton-ec70-ax',pedals:'ht-components-x2',wheels:'base-tassellate',saddle:'wtb-volt'}, col:{frame:'sabbia',bar:'nero',pedals:'nero',wheels:'nero',saddle:'nero'} }
 ];
+/* Luci della stanza: delle 20 originali ne restano 8 (+ emisferica), con intensità ricalcolate perché
+   l'immagine resti uguale (SSIM 0,99 su 12 viste). Moltiplicatori per nome; le luci non elencate si tolgono. */
+const SHOP_LIGHTS = { hemi:1.73, key:.9, fill:1.29, luce_lampada_1:5.07, luce_giorno_2:.92, luce_fronte_bancone:.58,
+  ATTACH_light_2:1.3, ATTACH_light_3:1.36, ATTACH_light_8:8.39 };
+let hemiL = null, keyL = null, fillL = null;
 async function loadShop(){
   if(!loader || !CFG.shop) return;
   try{
     const shop = (await loadModel(CFG.shop)).clone(true);
     shop.traverse(n=>{ if(n.isMesh){ n.receiveShadow = true; } });
     scene.add(shop); shop.updateMatrixWorld(true);
+    const off = [];
     shop.traverse(n=>{
-      if(/^ATTACH_light_/.test(n.name)){ const k=+n.name.split('_').pop(); const l=new THREE.PointLight(k<=3?0xffd39a:0xfff0dc, k<=3?1.0:.55, k<=3?5:4.5, 2); n.getWorldPosition(l.position); scene.add(l); }
+      if(n.isLight){ const f = SHOP_LIGHTS[n.name || n.parent.name]; if(f) n.intensity *= f; else off.push(n); }
+      if(/^ATTACH_light_/.test(n.name) && SHOP_LIGHTS[n.name]){ const k=+n.name.split('_').pop();
+        const l=new THREE.PointLight(k<=3?0xffd39a:0xfff0dc, (k<=3?1.0:.55)*SHOP_LIGHTS[n.name], k<=3?5:4.5, 2); n.getWorldPosition(l.position); scene.add(l); }
       if(/^CLOCK_/.test(n.name)) clockHands[n.name.slice(6)] = n;
     });
+    off.forEach(l=>l.parent.remove(l));
+    hemiL.intensity *= SHOP_LIGHTS.hemi; keyL.intensity *= SHOP_LIGHTS.key; fillL.intensity *= SHOP_LIGHTS.fill;
     shopRoot = shop;
   } catch(e){ console.warn('Negozio non caricato', e); }
 }

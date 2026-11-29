@@ -1,0 +1,17 @@
+<!doctype html><meta charset="utf-8">
+<script src="../node_modules/three/build/three.min.js"></script>
+<script src="../node_modules/three/examples/js/loaders/GLTFLoader.js"></script>
+<script src="../node_modules/three/examples/js/exporters/GLTFExporter.js"></script>
+<script src="../node_modules/three/examples/js/utils/BufferGeometryUtils.js"></script>
+<script src="unisci.js"></script>
+<script>
+// riceve un .glb in base64, unisce i pezzi e lo restituisce in base64
+async function unisciGLB(b64){
+  const u8 = Uint8Array.from(atob(b64), c=>c.charCodeAt(0));
+  const gltf = await new Promise((res,rej)=>new THREE.GLTFLoader().parse(u8.buffer, '', res, rej));
+  const stats = mergeParts(gltf.scene);
+  const buf = await new Promise(res=>new THREE.GLTFExporter().parse([...gltf.scene.children], res, {binary:true}));
+  const o = new Uint8Array(buf); let s=''; for(let i=0;i<o.length;i+=0x8000) s+=String.fromCharCode.apply(null,o.subarray(i,i+0x8000));
+  return {b64: btoa(s), ...stats};
+}
+</script>

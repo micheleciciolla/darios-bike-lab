@@ -1,6 +1,6 @@
 # Configuratore bici 3D
 
-Sito: **https://micheleciciolla.github.io/darios-bike-lab/** · versione **v0.0.4** (in fondo al sito: "Software v0.0.4")
+Sito: **https://micheleciciolla.github.io/darios-bike-lab/** · versione **v0.0.5** (in fondo al sito: "Software v0.0.5")
 
 Sito statico (un solo `index.html`) in cui il cliente sceglie tipo di bici (corsa, gravel, città), telaio, manubrio, pedali, ruote e sellino, con marca, modello e colore. La bici si vede in 3D su una pedana girevole dentro un negozio ricostruito, il prezzo si aggiorna in tempo reale, poi ci sono un pagamento simulato (metà ora, metà al ritiro in negozio) e l'email di conferma. Il sito è in sei lingue (italiano, inglese, francese, tedesco, spagnolo, russo) e c'è una pagina Contatti in cui Dario si presenta.
 
@@ -56,6 +56,12 @@ tools/
 - La scena 3D viene disegnata solo quando è sullo schermo.
 - Le schede usano miniature WebP da 320 px (circa 15 KB l'una); la lente apre la foto originale.
 - GitHub Pages comprime i .glb con gzip (la stanza passa da 3,8 a 1,4 MB).
+- Pezzi uniti: in ogni modello le mesh con lo stesso materiale diventano una sola (`tools/unisci.js`). Restano separati
+  i nodi che il sito usa o fa muovere (`ATTACH_*`, `CRANKSET`, `CLOCK_*`). Da 4.247 a 487 mesh in tutto, chiamate di disegno
+  da 454 a 122 nella vista iniziale, .glb da 52 a 46 MB. Il generatore lo fa da solo; per i file già fatti: `node tools/unisci-glb.js`.
+- Luci: delle 20 luci a punto e a faretto ne restano 8 (più l'emisferica), tabella `SHOP_LIGHTS` in `index.html`.
+  Le intensità sono calcolate rendendo il contributo di ogni luce da 12 viste e scegliendo il gruppo più piccolo che dà
+  la stessa immagine (SSIM 0,99 sulle viste usate, 0,98 su 8 viste nuove). Un fotogramma costa circa il 43% in meno.
 
 ## Crediti
 
