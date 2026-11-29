@@ -486,7 +486,7 @@ footer.bot b{font-family:var(--f-display);font-style:italic;font-weight:400;colo
     <nav class="fcol" aria-label="Assistenza" data-i18n-aria="foot.help"><h4 data-i18n="foot.help">Assistenza</h4><a href="#contatti" data-i18n="page.contatti.title">Contatti</a><a href="#garanzia" data-i18n="page.garanzia.title">Garanzia</a><a href="#faq" data-i18n="page.faq.title">Domande frequenti</a></nav>
     <nav class="fcol" aria-label="Informazioni legali" data-i18n-aria="foot.legalAria"><h4 data-i18n="foot.legal">Legale</h4><a href="#privacy" data-i18n="page.privacy.title">Privacy</a><a href="#cookie" data-i18n="page.cookie.title">Cookie</a><a href="#termini" data-i18n="page.termini.title">Termini e condizioni</a><a href="#note-legali" data-i18n="page.note-legali.title">Note legali</a></nav>
   </div>
-  <div class="wrap fbottom"><span><span data-i18n="foot.copy">© Dario's · P. IVA: Dario non vuole rivelarla ;(</span> · v0.0.3</span><span data-i18n="foot.prices">Prezzi indicativi, IVA inclusa. Il divertimento ce lo metti tu.</span><span><span data-i18n="foot.dog">Bassotto 3D:</span> <a href="https://sketchfab.com/3d-models/dachshund-sculpt-d3a7b645e89244939ba15c3141cf94d0">“Dachshund Sculpt”</a> <span data-i18n="foot.by">di</span> Angelina (@angelinart), <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></span><span><span data-i18n="foot.photos">Foto</span>: <a href="https://commons.wikimedia.org/wiki/File:Kontact_Bicycle_Seat_Top.png">Kontact Bicycle Seat Top</a> (Rkclx, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>) · <a href="https://commons.wikimedia.org/wiki/File:ATEM_4S_Wheel_45,60_MM.jpg">ATEM 4S Wheel</a> (NICH_CYCLING, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>) · <a href="https://polyhaven.com/a/japanese_cedar_planks">Poly Haven</a> (CC0)</span></div>
+  <div class="wrap fbottom"><span><span data-i18n="foot.copy">© Dario's · P. IVA: Dario non vuole rivelarla ;(</span> · Software v0.0.4</span><span data-i18n="foot.prices">Prezzi indicativi, IVA inclusa. Il divertimento ce lo metti tu.</span><span><span data-i18n="foot.dog">Bassotto 3D:</span> <a href="https://sketchfab.com/3d-models/dachshund-sculpt-d3a7b645e89244939ba15c3141cf94d0">“Dachshund Sculpt”</a> <span data-i18n="foot.by">di</span> Angelina (@angelinart), <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></span><span><span data-i18n="foot.photos">Foto</span>: <a href="https://commons.wikimedia.org/wiki/File:Kontact_Bicycle_Seat_Top.png">Kontact Bicycle Seat Top</a> (Rkclx, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>) · <a href="https://commons.wikimedia.org/wiki/File:ATEM_4S_Wheel_45,60_MM.jpg">ATEM 4S Wheel</a> (NICH_CYCLING, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>) · <a href="https://polyhaven.com/a/japanese_cedar_planks">Poly Haven</a> (CC0)</span></div>
 </footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -561,7 +561,7 @@ function go(v){
   // il modellino 3D si sposta dal configuratore al riepilogo del pagamento e viceversa
   if(v==='checkout') document.getElementById('sumStage').appendChild(stage);
   if(v==='config') stageHome.appendChild(stage);
-  if(v==='config' || v==='checkout') requestAnimationFrame(onResize);
+  if(v==='config' || v==='checkout'){ requestAnimationFrame(onResize); load3D(); }
   if(v==='config'){ if(!started) updatePrice(); }
   if(v==='checkout'){ if(!started) updatePrice(); renderSummary(); }
 }
@@ -666,7 +666,7 @@ function renderPanel(){
     const ob=document.createElement('div'); ob.className='optgrid'; ob.setAttribute('role','group'); ob.setAttribute('aria-label',t('aria.brandModel',{part:pl}));
     p.options.forEach(op=>{
       const b=document.createElement('button'); b.className='optc'; b.setAttribute('aria-pressed', op.id===state.opt[p.key]);
-      b.innerHTML = (op.foto && op.foto.length ? `<img src="models/${op.foto[0]}" alt="" loading="lazy">` : '') + `<b>${op.brand ? op.brand.toUpperCase() : t('opt.base')}</b><span>${op.brand ? op.model : t('model.'+op.id)}</span><small>${op.price? '+'+eur(op.price):t('opt.included')}</small>`;
+      b.innerHTML = (op.foto && op.foto.length ? `<img src="models/${op.mini||op.foto[0]}" alt="" loading="lazy" decoding="async">` : '') + `<b>${op.brand ? op.brand.toUpperCase() : t('opt.base')}</b><span>${op.brand ? op.model : t('model.'+op.id)}</span><small>${op.price? '+'+eur(op.price):t('opt.included')}</small>`;
       b.addEventListener('click',()=>{ state.opt[p.key]=op.id; fixColor(p.key); const sc=ob.scrollTop; renderPanel(); rebuild(); updatePrice(); const ng=document.querySelector('details[open] .optgrid'); if(ng) ng.scrollTop=sc; });
       if(op.foto && op.foto.length){   // lente: foto a schermo intero (bottone fratello, non dentro la scheda)
         const w=document.createElement('div'); w.className='optw'; w.appendChild(b);
@@ -841,7 +841,7 @@ const TARGET = [0, .62, 0];
 
 function init3D(){
   if(!has3D){ stage.insertAdjacentHTML('beforeend','<div class="fallback">'+t('err.no3d')+'</div>'); return; }
-  renderer = new THREE.WebGLRenderer({antialias:true, preserveDrawingBuffer:true});
+  renderer = new THREE.WebGLRenderer({antialias:true, powerPreference:'high-performance'});
   renderer.setPixelRatio(Math.min(window.devicePixelRatio,2));
   renderer.setClearColor(0x2a2018);
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
@@ -870,7 +870,9 @@ function init3D(){
   } else camera.lookAt(...TARGET);
   spinning = !reduce; document.getElementById('bSpin').setAttribute('aria-pressed', spinning);
   new ResizeObserver(onResize).observe(stage); onResize();
-  const tick = ()=>{ requestAnimationFrame(tick);
+  // disegna solo quando il modellino è sullo schermo (home, pagine e checkout sotto la piega non costano nulla)
+  new IntersectionObserver(es=>{ stageOn = es[es.length-1].isIntersecting; }).observe(stage);
+  const tick = ()=>{ requestAnimationFrame(tick); if(!stageOn) return;
     if(spinning){
       turn.rotation.y += 0.005;                       // pedana che gira
       wheels.forEach(w=>w.rotation.z -= 0.03);        // ruote
@@ -882,6 +884,7 @@ function init3D(){
     if(controls) controls.update(); renderer.render(scene,camera); };
   tick();
 }
+let stageOn = false;
 function onResize(){ if(!renderer) return; const w=stage.clientWidth, h=stage.clientHeight; if(!w||!h) return; renderer.setSize(w,h,false); camera.aspect=w/h; camera.updateProjectionMatrix(); }
 
 document.getElementById('bSpin').addEventListener('click',e=>{ spinning=!spinning; e.currentTarget.setAttribute('aria-pressed',spinning); });
@@ -1089,9 +1092,15 @@ async function boot(){
     const cat = await r.json(); CFG.parts = cat.parts; CFG.tires = cat.tires; CFG.tireByType = cat.tireByType; CFG.shop = cat.shop; CFG.dog = cat.dog; }
   catch(e){ document.getElementById('parts').innerHTML = '<p class="note">'+t('err.catalog',{msg:e.message})+'</p>'; return; }
   renderTypeCards(); renderPanel(); document.getElementById('payAmt').textContent = eur(deposit());
-  // 1) la bici configurata e la stanza, insieme; 2) poi, in parallelo e senza bloccare nulla, bassotto e bici esposte
-  await Promise.all([rebuild(), loadShop()]);
-  loadDog(); loadDisplays();
+  if(!document.getElementById('view-config').hidden || !document.getElementById('view-checkout').hidden) load3D();
+  // i modelli si scaricano entrando nel configuratore, o in anticipo appena si punta un bottone che ci porta
+  document.querySelectorAll('[data-go="config"]').forEach(b=>['pointerenter','touchstart','focus'].forEach(ev=>b.addEventListener(ev, load3D, {once:true, passive:true})));
+}
+// 1) la bici configurata e la stanza, insieme; 2) poi, senza bloccare nulla, bassotto e bici esposte
+let started3D = false;
+function load3D(){
+  if(started3D || !CFG.parts.length) return; started3D = true;
+  Promise.all([rebuild(), loadShop()]).then(()=>{ loadDog(); loadDisplays(); });
 }
 boot();
 </script>

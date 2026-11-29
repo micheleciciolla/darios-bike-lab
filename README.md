@@ -1,6 +1,6 @@
 # Configuratore bici 3D
 
-Sito: **https://micheleciciolla.github.io/darios-bike-lab/** · versione **v0.0.3**
+Sito: **https://micheleciciolla.github.io/darios-bike-lab/** · versione **v0.0.4** (in fondo al sito: "Software v0.0.4")
 
 Sito statico (un solo `index.html`) in cui il cliente sceglie tipo di bici (corsa, gravel, città), telaio, manubrio, pedali, ruote e sellino, con marca, modello e colore. La bici si vede in 3D su una pedana girevole dentro un negozio ricostruito, il prezzo si aggiorna in tempo reale, poi ci sono un pagamento simulato (metà ora, metà al ritiro in negozio) e l'email di conferma. Il sito è in sei lingue (italiano, inglese, francese, tedesco, spagnolo, russo) e c'è una pagina Contatti in cui Dario si presenta.
 
@@ -20,12 +20,12 @@ models/
   LEGGIMI.md                   regole per grafico e foto + elenco dei modelli
   <componente>/<modello>/
     info.yml                   marca, modello, prezzo, colori disponibili
-    foto/                      foto senza sfondo (foto/originali/ = foto di partenza)
+    foto/                      foto senza sfondo (foto/originali/ = foto di partenza, foto/mini/ = miniature WebP per le schede)
     3d/modello.glb             modello 3D (telai: corsa.glb, gravel.glb, citta.glb)
   gomme/<tipo>/3d/modello.glb
   ambiente/negozio/3d/modello.glb
 tools/
-  genera-catalogo.py           ricostruisce catalogo.json dai file info.yml
+  genera-catalogo.py           ricostruisce catalogo.json dai file info.yml e crea le miniature in foto/mini/
   rimuovi-sfondo.py            toglie lo sfondo dalle foto in foto/originali/ (le PNG già trasparenti restano come sono)
   email-template.html          template da incollare in EmailJS per l'email di conferma
   run.js, gen-*.js, gen.html   generatore dei modelli 3D procedurali attuali
@@ -49,6 +49,13 @@ tools/
 - I modelli dei 50 componenti di marca sono in `tools/custom/<cartella>/<modello>.js` (regole in [`tools/custom/LEGGIMI.md`](tools/custom/LEGGIMI.md)). Sono stati rifatti con un ciclo giudice/modellatore: un agente confronta il render con la foto e dà un voto su 10, un altro ridisegna (massimo 3 volte). Voti finali, novembre 2026: ruote 8,4 di media (9 su 10 sopra 8), sellini 7,5, pedali 7,4, manubri 7,1, telai 6,0.
 - `node tools/render.js <uscita> [cartella/modello …]` affianca foto e render; `node tools/run.js models <cartella>/<modello>` rigenera un solo prodotto.
 - La stanza (`tools/gen-shop.js`) è ricostruita sulle foto del negozio Circeo Be Wild di San Felice Circeo; `node tools/render-shop.js <uscita> <cartella_foto>` la confronta con le foto da quattro punti di vista (somiglianza stimata 63%).
+
+## Prestazioni
+
+- I modelli 3D (bici, stanza, bassotto, bici esposte) si scaricano solo quando si apre il configuratore, o appena si punta un bottone che ci porta. La home pesa circa 0,25 MB.
+- La scena 3D viene disegnata solo quando è sullo schermo.
+- Le schede usano miniature WebP da 320 px (circa 15 KB l'una); la lente apre la foto originale.
+- GitHub Pages comprime i .glb con gzip (la stanza passa da 3,8 a 1,4 MB).
 
 ## Crediti
 

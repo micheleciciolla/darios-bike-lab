@@ -32,7 +32,7 @@ colori:                   # colori offerti per questo modello (nomi della tavolo
 # gomma: gravel           # facoltativo, solo per le ruote: monta la gomma tassellata
 ```
 
-Dopo ogni modifica a un `info.yml` o alle foto: `python3 tools/genera-catalogo.py` (aggiorna `catalogo.json`, che è quello che il sito legge).
+Dopo ogni modifica a un `info.yml` o alle foto: `python3 tools/genera-catalogo.py` (aggiorna `catalogo.json`, che è quello che il sito legge, e le miniature WebP in `foto/mini/`).
 
 ### Foto
 

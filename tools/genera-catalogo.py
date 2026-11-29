@@ -1,10 +1,20 @@
 """Genera models/catalogo.json leggendo models/<componente>/<modello>/info.yml.
 Uso: python3 tools/genera-catalogo.py   (dalla cartella del progetto)"""
 import json, os, yaml
+from PIL import Image
 M = 'models'
 PARTS = [('frame','Telaio','telai'), ('bar','Manubrio','manubri'), ('pedals','Pedali','pedali'),
          ('wheels','Ruote','ruote'), ('saddle','Sellino','sellini')]
 IMG = ('.png', '.jpg', '.jpeg', '.webp')
+
+def mini(src):
+    # miniatura WebP da 320 px per le schede (le foto intere restano per la lente)
+    dst = os.path.join(os.path.dirname(src), 'mini', os.path.splitext(os.path.basename(src))[0] + '.webp')
+    if not os.path.exists(dst) or os.path.getmtime(dst) < os.path.getmtime(src):
+        os.makedirs(os.path.dirname(dst), exist_ok=True)
+        im = Image.open(src); im = im.convert('RGBA' if im.mode in ('RGBA', 'LA', 'P') else 'RGB'); im.thumbnail((320, 320))
+        im.save(dst, 'WEBP', quality=82, method=6)
+    return os.path.relpath(dst, M)
 cat = {'versione': 2, 'unita': 'metri', 'assi': 'Y alto, X avanti, Z lato destro', 'parts': []}
 for key, label, folder in PARTS:
     opts = []
@@ -22,6 +32,7 @@ for key, label, folder in PARTS:
         fd = os.path.join(d, 'foto')
         if os.path.isdir(fd):
             o['foto'] = [f'{folder}/{mid}/foto/{f}' for f in sorted(os.listdir(fd)) if f.lower().endswith(IMG)]
+            if o['foto']: o['mini'] = mini(os.path.join(M, o['foto'][0]))
             od = os.path.join(fd, 'originali')   # originale in alta risoluzione, per lo schermo intero
             if os.path.isdir(od):
                 orig = [f'{folder}/{mid}/foto/originali/{f}' for f in sorted(os.listdir(od)) if f.lower().endswith(IMG)]
