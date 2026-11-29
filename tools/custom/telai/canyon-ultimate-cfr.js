@@ -30,7 +30,7 @@ CUSTOM['telai/canyon-ultimate-cfr'] = {
     // Sterzo: angolo 73 gradi, asse arretrato di 45 mm (rake) sul perno anteriore; tubo sterzo corto (140-170 mm)
     const HA=73*Math.PI/180, tanH=1/Math.tan(HA), xA=G.front.x-.045/Math.sin(HA), y0=G.front.y;
     const ax=(y)=>V(xA-(y-y0)*tanH, y);
-    const htBot=G.headB.y-.01, htTop=htBot+({gravel:.155, citta:.17}[type]||.142), stem=ax(htTop+.03);
+    const htBot=G.headB.y-.01, htTop=htBot+({gravel:.155, citta:.17}[type]||.142), stem=ax(htTop).add(V(0,.03));
     // Morsetto sella alla quota del telaio generico ma arretrato: piantone a 73,5 gradi
     const dir=new THREE.Vector3().subVectors(G.seat,G.bb).normalize();
     const Ps0=G.seat.clone().addScaledVector(dir, G.post), SA=73.5*Math.PI/180;

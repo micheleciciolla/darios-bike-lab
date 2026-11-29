@@ -66,7 +66,7 @@ CUSTOM['manubri/3t-superergo-team'] = {
     g.add(half(1)); g.add(half(-1));
 
     // attacco basso e sottile (-6 gradi), nero: tiene la piega sul cannotto nel configuratore
-    g.add(tube(V(0,0), V(c.x-.012, c.y+.00126), .0105, m.dark, 1.15));
+    buildStem(g, c);
     return g;
   }
 };

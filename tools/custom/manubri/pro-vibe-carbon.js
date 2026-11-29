@@ -8,7 +8,7 @@ CUSTOM['manubri/pro-vibe-carbon'] = {
 
     // attacco sottile in un nodo separato: serve solo a collegare la piega al cannotto
     const stem = new THREE.Group(); stem.name = 'ATTACCO';
-    stem.add(tube(V(0,-.004), V(c.x-.02, c.y-.002), .0095, m.dark)); g.add(stem);
+    buildStem(stem, c); g.add(stem);
 
     /* linea d'asse di metà piega (lato +Z) per punti di controllo. Quote vista dal davanti leggermente dall'alto:
        P(x, v, z) con v = altezza apparente, convertita in y reale. */

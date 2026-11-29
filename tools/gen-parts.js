@@ -179,7 +179,7 @@ function buildBar(s){
   const g=new THREE.Group(), m=mats(), B=colorMat({metalness:.3, roughness:.45});
   const kind=s.kind, w=s.w, up=kind==='riser';
   const c = up? V(.03,.05) : V(.1,-.005), bt=.012, o=V(0,0);
-  g.add(tube(o, c, .014, kind==='integrated'? B : m.dark, kind==='integrated'? 1.8 : 1));
+  if(kind==='integrated') g.add(tube(o, c, .014, B, 1.8)); else buildStem(g, c);
   const drops=(flare)=>[-1,1].forEach(sd=>{
     const f=flare?[0,.008,.03,.05,.055]:[0,0,.005,.01,.01];
     g.add(curve([V(c.x,c.y,sd*(w+f[0])),V(c.x+.08,c.y-.005,sd*(w+f[1])),V(c.x+.11,c.y-.07,sd*(w+f[2])),V(c.x+.07,c.y-.13,sd*(w+f[3])),V(c.x-.01,c.y-.13,sd*(w+f[4]))], bt, B));
@@ -192,6 +192,44 @@ function buildBar(s){
   else if(kind==='flat'){ g.add(tube(V(c.x,c.y,-w),V(c.x,c.y,w),bt,B)); [-1,1].forEach(sd=>g.add(tube(V(c.x,c.y,sd*(w-.09)),V(c.x,c.y,sd*(w+.005)),bt*1.6,m.tire))); }
   else { g.add(curve([V(c.x-.14,c.y+.02,-w),V(c.x-.03,c.y+.01,-w*.55),V(c.x,c.y,0),V(c.x-.03,c.y+.01,w*.55),V(c.x-.14,c.y+.02,w)],bt,B));
     [-1,1].forEach(sd=>g.add(tube(V(c.x-.1,c.y+.018,sd*(w-.06)),V(c.x-.15,c.y+.02,sd*(w+.01)),bt*1.6,m.tire))); }
+  return g;
+}
+
+/* Attacco a morsetto per le pieghe senza attacco integrato; origine = centro del morsetto sul cannotto, 30 mm sopra lo sterzo.
+   Misure tipiche: pacco 40 mm sul cannotto 28,6, frontalino a 4 viti largo 42 mm, spessore da 10 mm sotto. */
+function buildStem(g, c, rc=.0159, o={}){
+  const m=mats(), M=m.dark, a=(o.tilt||17.5)*Math.PI/180, H=o.h||.04, R=.0195, W=o.w||.042;
+  const S=V(-.03*Math.tan(a),0), d=new THREE.Vector3().subVectors(c,S).normalize(), n=V(-d.y,d.x);
+  // parti allineate al cannotto (inclinato come lo sterzo): y locale = asse, x locale = avanti
+  const k=new THREE.Group(); k.position.copy(S); k.rotation.z=a; g.add(k);
+  const add=(geo,mat,x,y,z,grp=k)=>{ const e=new THREE.Mesh(geo,mat); e.position.set(x,y,z); grp.add(e); return e; };
+  const cyl=(r1,r2,h,seg=32)=>new THREE.CylinderGeometry(r1,r2,h,seg);
+  add(cyl(R,R,H),M,0,0,0);                                            // morsetto
+  add(cyl(.0172,.0186,.004),M,0,H/2+.002,0);                          // tappo della serie sterzo
+  add(cyl(.0045,.0045,.0015,12),m.metal,0,H/2+.0045,0);
+  add(cyl(.0143,.0143,.012,24),M,0,-H/2-.004,0);                      // cannotto a vista nella fessura
+  add(cyl(.0176,.0176,.0135),M,0,-H/2-.0018-.0068,0);                 // spessore da 10 mm, entra nello sterzo
+  [-1,1].forEach(sz=>add(new THREE.BoxGeometry(.011,H*.94,.0055),M,-R+.002-.0055,0,sz*.0035));   // orecchie dietro con la fessura
+  [-.0105,.0105].forEach(y=>{ const b=add(cyl(.0042,.0042,.004,14),m.metal,-R-.0035,y,.0075); b.rotation.x=Math.PI/2;
+    const t=add(cyl(.0025,.0025,.002,10),m.metal,-R-.0035,y,-.0065); t.rotation.x=Math.PI/2; });
+  // corpo: sezione a rettangolo arrotondato, più alto sul cannotto e rastremato verso la piega
+  const a0=S.clone().addScaledVector(d,R*.3), a1=c.clone().addScaledVector(d,-rc*.4), NS=10, NP=36, pos=[], idx=[];
+  const h0=o.bh||.036, h1=o.bh1||.03, w0=o.bw||.028, w1=o.bw1||.026;
+  for(let i=0;i<=NS;i++){ const t=i/NS, q=lerp(a0,a1,t), hh=(h0+(h1-h0)*t)/2, ww=(w0+(w1-w0)*t)/2;
+    for(let j=0;j<NP;j++){ const th=j/NP*Math.PI*2, cs=Math.cos(th), sn=Math.sin(th);
+      const y=Math.sign(cs)*Math.pow(Math.abs(cs),.5)*hh, z=Math.sign(sn)*Math.pow(Math.abs(sn),.5)*ww;
+      pos.push(q.x+n.x*y, q.y+n.y*y, z); } }
+  for(let i=0;i<NS;i++) for(let j=0;j<NP;j++){ const A=i*NP+j, B=i*NP+(j+1)%NP, C=A+NP, D=B+NP; idx.push(A,C,B, B,C,D); }
+  const bg=new THREE.BufferGeometry(); bg.setAttribute('position',new THREE.Float32BufferAttribute(pos,3)); bg.setIndex(idx); bg.computeVertexNormals();
+  g.add(new THREE.Mesh(bg,M));
+  // morsetto della piega: metà dietro nel corpo, frontalino davanti con 4 viti, orecchie sopra e sotto
+  const f=new THREE.Group(); f.position.copy(c); f.rotation.z=Math.atan2(d.y,d.x); g.add(f);
+  const ring=(r,t0,tl,w)=>{ const e=add(new THREE.CylinderGeometry(r,r,w,40,1,false,t0,tl),M,0,0,0,f); e.rotation.x=Math.PI/2; };
+  ring(rc+.0035,Math.PI,Math.PI,W); ring(rc+.0042,0,Math.PI,W-.003);
+  [-1,1].forEach(sy=>{ const yy=sy*(rc+.0028);
+    add(new THREE.BoxGeometry(.0085,.0075,W),M,-.0046,yy,0,f);                  // orecchia del corpo
+    add(new THREE.BoxGeometry(.0085,.0075,W-.003),M,.0047,yy,0,f);              // orecchia del frontalino (1 mm di fessura)
+    [-1,1].forEach(sz=>{ const b=add(cyl(.0031,.0031,.003,12),m.metal,.0103,yy,sz*(W/2-.0075),f); b.rotation.z=Math.PI/2; }); });
   return g;
 }
 

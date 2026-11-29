@@ -66,7 +66,7 @@ CUSTOM['manubri/enve-ses-ar-road-bar'] = {
     sweep(1); sweep(-1);
     // attacco: serve perché l'origine è sul cannotto; corpo scuro separato dalla piega
     const st = new THREE.Group(); st.name = 'ATTACCO';
-    st.add(tube(V(0, 0, 0), V(c.x - Rc + .002, c.y, 0), .0145, m.dark)); g.add(st);
+    buildStem(st, c, Rc); g.add(st);
     return g;
   }
 };

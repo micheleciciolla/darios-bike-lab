@@ -76,7 +76,7 @@ CUSTOM['manubri/easton-ec70-ax'] = {
     });
 
     // stem kept low behind the round clamp so it never shows above the tops seen from the front
-    g.add(tube(V(0,-.035), V(c.x-.01, c.y-.006), .009, m.dark));
+    buildStem(g, c);
     return g;
   }
 };

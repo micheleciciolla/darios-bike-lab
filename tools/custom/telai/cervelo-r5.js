@@ -86,10 +86,9 @@
     const cEnd=along(hBot,ax,.03), Lh=cEnd.distanceTo(hT);
     g.add(loft([cEnd, hBot, lerp(hBot,hT,.5), hT], (t,sA)=>{ const q=HTs(Math.min(1,Math.max(0,(sA-.03)/(Lh-.03)))), k=sm(1-sA/.1), b=1-sm(sA/.016);
       return {h:q.h-.0025*k-.002*b, w:q.w+.0125*k-.004*b, n:2.4+.3*k}; }, F, {ns:40}));
-    // spessori a D (retro piatto) a filo del tubo fino al tappo superiore dell'attacco integrato
-    const sp0=hT, sp1=along(hT,up,.026), Dsec=(h,w)=>()=>({h, w, n:2.6, kamm:1});
-    g.add(loft([sp0, sp1], Dsec(.0215,.0192), F, {ns:4, aft:true}));
-    g.add(loft([along(hT,up,.0085), along(hT,up,.0095)], Dsec(.0218,.0195), m.dark, {ns:1, aft:true}));   // linea tra telaio e spessore
+    // coperchio a D (retro piatto) a filo del tubo; sopra appoggiano lo spessore e l'attacco del manubrio
+    const sp0=hT, sp1=along(hT,up,.007), Dsec=(h,w)=>()=>({h, w, n:2.6, kamm:1});
+    g.add(loft([sp0, sp1], Dsec(.0215,.0192), F, {ns:2, aft:true}));
     g.add(loft([along(sp1,up,-.001), along(sp1,up,.004)], Dsec(.0205,.0182), m.dark, {ns:2, aft:true}));   // tappo a D
 
     /* ---- orizzontale sottile, sale verso lo sterzo ---- */

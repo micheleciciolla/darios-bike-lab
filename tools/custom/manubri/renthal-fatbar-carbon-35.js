@@ -33,12 +33,8 @@ CUSTOM['manubri/renthal-fatbar-carbon-35'] = {
     [-HW,HW].forEach(z=>{ const {p,t}=frame(z), cap=new THREE.Mesh(new THREE.CircleGeometry(R(z),S), B);
       cap.position.copy(p); cap.quaternion.setFromUnitVectors(V(0,0,1), z>0? t : t.clone().negate()); g.add(cap); });
 
-    // attacco corto (50 mm) con frontalino da 35 mm
-    const st=new THREE.Mesh(new THREE.CylinderGeometry(.0195,.0195,.042,24), m.dark); st.position.set(0,0,0); g.add(st);
-    g.add(tube(V(.008,.004,0), V(c.x-.012,c.y-.004,0), .016, m.dark, 1.3));
-    const fc=new THREE.Mesh(new THREE.CylinderGeometry(.0205,.0205,.04,28), m.dark); fc.rotation.x=Math.PI/2; fc.position.copy(c); g.add(fc);
-    [-1,1].forEach(sd=>[-1,1].forEach(v=>{ const bo=new THREE.Mesh(new THREE.CylinderGeometry(.003,.003,.008,8), m.metal);
-      bo.rotation.z=Math.PI/2; bo.position.set(c.x+.021,c.y+v*.012,sd*.013); g.add(bo); }));
+    // attacco corto (50 mm) da MTB con frontalino da 35 mm
+    buildStem(g, c, .0175, {w:.05, bh:.04, bh1:.034, bw:.034, bw1:.032});
 
     return g;
   }

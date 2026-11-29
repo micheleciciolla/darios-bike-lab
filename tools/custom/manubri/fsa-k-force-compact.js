@@ -5,7 +5,7 @@ CUSTOM['manubri/fsa-k-force-compact'] = {
     const g = new THREE.Group(), m = mats(), B = colorMat({metalness:.25, roughness:.4});
     const c = V(.1, -.005), o = V(0, 0);
     // Slim stem: the frame has no stem of its own, so the bar needs it to reach the steerer clamp.
-    g.add(tube(o, V(c.x - .014, c.y), .0112, m.dark));
+    buildStem(g, c);
 
     // Right half of the centreline (x forward, y up, z out), relative to c.
     // Level tops, wide smooth shoulder from |z| .14, drop c-c ~.398, ends flared gently to ~.408 and angled back-down.

@@ -1,6 +1,6 @@
 # Configuratore bici 3D
 
-Sito: **https://micheleciciolla.github.io/darios-bike-lab/** · versione **v0.0.6** (ultima riga del footer: "Software v0.0.6")
+Sito: **https://micheleciciolla.github.io/darios-bike-lab/** · versione **v0.0.7** (ultima riga del footer: "Software v0.0.7")
 
 Sito statico (un solo `index.html`) in cui il cliente sceglie tipo di bici (corsa, gravel, città), telaio, manubrio, pedali, ruote e sellino, con marca, modello e colore. La bici si vede in 3D su una pedana girevole dentro un negozio ricostruito, il prezzo si aggiorna in tempo reale, poi ci sono un pagamento simulato (metà ora, metà al ritiro in negozio) e l'email di conferma. Il sito è in sei lingue (italiano, inglese, francese, tedesco, spagnolo, russo) e c'è una pagina Contatti in cui Dario si presenta.
 
@@ -49,6 +49,7 @@ tools/
 
 - I modelli dei 50 componenti di marca sono in `tools/custom/<cartella>/<modello>.js` (regole in [`tools/custom/LEGGIMI.md`](tools/custom/LEGGIMI.md)). Sono stati rifatti con un ciclo giudice/modellatore: un agente confronta il render con la foto e dà un voto su 10, un altro ridisegna (massimo 3 volte). Voti finali, novembre 2026: ruote 8,4 di media (9 su 10 sopra 8), sellini 7,5, pedali 7,4, manubri 7,1, telai 6,0.
 - I telai Cannondale, Cervélo, Giant e Trek si vendono senza guarnitura: nel modello ne hanno una standard (`stdDrivetrain` in `tools/gen-parts.js`), perché la bici mostra sempre i pedali.
+- Le pieghe senza attacco integrato usano lo stesso attacco a morsetto (`buildStem` in `tools/gen-parts.js`): morsetto da 40 mm inclinato come lo sterzo, tappo della serie sterzo, spessore da 10 mm, corpo rastremato e frontalino a 4 viti. Lo attaccano tutti i telai nel punto `ATTACH_stem`, 30 mm sopra il tubo sterzo.
 - `node tools/render.js <uscita> [cartella/modello …]` affianca foto e render; `node tools/run.js models <cartella>/<modello>` rigenera un solo prodotto.
 - La stanza (`tools/gen-shop.js`) è ricostruita sulle foto del negozio Circeo Be Wild di San Felice Circeo; `node tools/render-shop.js <uscita> <cartella_foto>` la confronta con le foto da quattro punti di vista (somiglianza stimata 63%).
 

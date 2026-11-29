@@ -74,7 +74,7 @@ CUSTOM['manubri/zipp-service-course-sl-70-aero'] = {
 
     // slim stem in its own node: only links the bar to the steerer clamp, hidden behind the clamp in front view
     const stem = new THREE.Group(); stem.name = 'ATTACCO';
-    stem.add(tube(V(0,0), V(c.x-.015, c.y), .0112, m.dark)); g.add(stem);
+    buildStem(stem, c, .016); g.add(stem);
     return g;
   }
 };

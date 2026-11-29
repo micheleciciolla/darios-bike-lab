@@ -61,7 +61,7 @@ CUSTOM['manubri/ritchey-wcs-venturemax'] = {
     half(1); half(-1);
 
     // attacco scuro, separato dalla piega: finisce dietro il manicotto
-    g.add(tube(V(0,0), V(c.x-.017, c.y), .0135, m.dark));
+    buildStem(g, c);
     return g;
   }
 };
