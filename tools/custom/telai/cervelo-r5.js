@@ -1,6 +1,6 @@
 /* Cervélo R5 (telaio in carbonio, freni a disco): obliquo dritto e alto, sterzo lungo e rastremato con spessori integrati,
    orizzontale inclinato con raccordo ampio al piantone, foderi verticali dritti e sottili, nodo del movimento ampio e liscio, forcella rastremata con perno passante.
-   Venduto come telaio: CRANKSET contiene solo i punti dei pedali. */
+   Il telaio si vende senza guarnitura: qui ne ha una standard (stdDrivetrain). */
 (function(){
   const Zw = V(0,0,1);
   const fl = (s, len, k) => 1 + k*Math.pow(Math.max(0, 1 - s/len), 2);   // allargamento ai raccordi
@@ -182,10 +182,9 @@
       const nut=new THREE.Mesh(new THREE.CylinderGeometry(.004,.004,.004,8), m.metal); nut.position.set(k*.016,.022,0); head.add(nut); });
     [-1,1].forEach(k=>{ const clamp=new THREE.Mesh(new THREE.BoxGeometry(.036,.006,.006), m.dark); clamp.position.set(0,.015,k*.0085); head.add(clamp); });
 
-    /* ---- guarnitura: telaio venduto senza, CRANKSET con i soli punti dei pedali ---- */
+    /* ---- guarnitura standard (il telaio si vende senza, ma la bici ha i pedali) ---- */
     const cs=new THREE.Group(); cs.name='CRANKSET'; cs.position.copy(bb); g.add(cs);
-    const ang=.5;
-    [[1,ang,'R'],[-1,ang+Math.PI,'L']].forEach(([s,a,side])=>attach(cs,'pedal_'+side,V(Math.cos(a)*.17, Math.sin(a)*.17, s*.09)));
+    stdDrivetrain(g, cs, bb, G.rear, m);
 
     attach(g,'wheel_rear',G.rear); attach(g,'wheel_front',G.front);
     attach(g,'saddle',top.clone().add(V(0,.03)));

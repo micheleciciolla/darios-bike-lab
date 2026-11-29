@@ -5,8 +5,6 @@
 function P(id, brand, model, price, s){ return { id, brand, model, name: brand ? brand+' '+model : model, price, s }; }
 const CATALOG = [
   { key:'frame', label:'Telaio', folder:'telai', options:[
-    P('alu','','Alluminio (base)',0,{carbon:false}),
-    P('carbon','','Carbonio (base)',900,{carbon:true}),
     P('pinarello','Pinarello','Dogma F',6500,{carbon:true,aero:1.55,drop:.72,slope:.02,tube:1.1}),
     P('colnago','Colnago','V4Rs',5900,{carbon:true,aero:1.35,drop:.74,slope:.03}),
     P('specialized','Specialized','S-Works Tarmac SL8',5500,{carbon:true,aero:1.45,drop:.7,slope:.04}),
@@ -19,9 +17,6 @@ const CATALOG = [
     P('scott','Scott','Addict RC Ultimate',4800,{carbon:true,aero:1.2,drop:.7,slope:.04,tube:.95})
   ]},
   { key:'bar', label:'Manubrio', folder:'manubri', options:[
-    P('drop','','Curvo (base)',120,{kind:'drop',w:.21}),
-    P('flat','','Piatto (base)',60,{kind:'flat',w:.33}),
-    P('riser','','Rialzato (base)',70,{kind:'riser',w:.3}),
     P('enve','ENVE','SES AR Road Bar',380,{kind:'aero',w:.2}),
     P('zipp','Zipp','Service Course SL-70 Aero',330,{kind:'aero',w:.21}),
     P('deda','Deda','Alanera DCR',650,{kind:'integrated',w:.2}),
@@ -34,8 +29,6 @@ const CATALOG = [
     P('renthal','Renthal','FatBar Carbon 35',170,{kind:'riser',w:.38})
   ]},
   { key:'pedals', label:'Pedali', folder:'pedali', options:[
-    P('flat','','Flat (base)',40,{kind:'flat',w:1}),
-    P('clip','','Ad aggancio (base)',90,{kind:'road'}),
     P('shimano','Shimano','Dura-Ace PD-R9100',230,{kind:'road'}),
     P('look','Look','Kéo Blade Carbon',150,{kind:'road',blade:true}),
     P('time','Time','Xpro 12',250,{kind:'road'}),
@@ -48,9 +41,6 @@ const CATALOG = [
     P('raceface','Race Face','Chester',60,{kind:'flat',w:1})
   ]},
   { key:'wheels', label:'Ruote', folder:'ruote', options:[
-    P('low','','Cerchio basso (base)',350,{depth:22,spokes:24}),
-    P('deep','','Alto profilo (base)',750,{depth:60,spokes:20}),
-    P('gravel','','Tassellate (base)',420,{depth:25,spokes:24,tread:true}),
     P('zipp','Zipp','404 Firecrest',2000,{depth:58,spokes:24}),
     P('enve','ENVE','SES 4.5',2900,{depth:52,spokes:24}),
     P('campagnolo','Campagnolo','Bora Ultra WTO 45',2900,{depth:45,spokes:21}),
@@ -63,9 +53,6 @@ const CATALOG = [
     P('bontrager','Bontrager','Aeolus RSL 51',2400,{depth:51,spokes:24})
   ]},
   { key:'saddle', label:'Sellino', folder:'sellini', options:[
-    P('sport','','Sport (base)',60,{kind:'basic',sc:[.13,.026,.065]}),
-    P('comfort','','Comfort (base)',50,{kind:'basic',sc:[.12,.04,.095],springs:true}),
-    P('race','','Racing (base)',140,{kind:'basic',sc:[.14,.018,.05]}),
     P('prologo','Prologo','Dimension',179,{kind:'perf',len:.245,rw:.0715,nw:.017,hole:[.068,.0105],stripe:true}),
     P('fizik','Fizik','Antares Versus Evo',220,{kind:'perf',len:.274,rw:.067,nw:.016,hole:[.085,.006]}),
     P('selleitalia','Selle Italia','SLR Boost Superflow',200,{kind:'perf',len:.248,rw:.068,nw:.017,hole:[.06,.012]}),
@@ -281,6 +268,17 @@ function buildSaddle(S){
     rails(g,L,m.dark,m);
   }
   return g;
+}
+
+/* Guarnitura 2x con pedivelle, cassetta e catena, per i telai venduti senza (cs = gruppo CRANKSET sul movimento) */
+function stdDrivetrain(g, cs, bb, rear, m, ang=.5){
+  [[.1,.006,.07],[.076,.005,.063]].forEach(([R,t,z])=>{ const r=new THREE.Mesh(new THREE.TorusGeometry(R,t,8,64), m.dark); r.position.z=z; cs.add(r); });
+  for(let k=0;k<4;k++){ const an=ang+k*Math.PI/2+Math.PI/4; cs.add(tube(V(0,0,.068), V(Math.cos(an)*.094,Math.sin(an)*.094,.068), .006, m.dark, 2)); }
+  cs.add(tube(V(0,0,-.08), V(0,0,.08), .011, m.metal));
+  [[1,ang,'R'],[-1,ang+Math.PI,'L']].forEach(([s,a,side])=>{ const end=V(Math.cos(a)*.17, Math.sin(a)*.17, s*.09);
+    cs.add(tube(V(0,0,s*.08), end, .009, m.dark, 1.6)); attach(cs,'pedal_'+side,end); });
+  const cog=new THREE.Mesh(new THREE.CylinderGeometry(.045,.028,.035,24), m.metal); cog.rotation.x=Math.PI/2; cog.position.set(rear.x,rear.y,.065); g.add(cog);
+  const z=.07; g.add(curve([V(bb.x,bb.y+.1,z),V((bb.x+rear.x)/2,(bb.y+rear.y)/2+.07,z),V(rear.x,rear.y+.045,z),V(rear.x-.045,rear.y,z),V(rear.x,rear.y-.045,z),V((bb.x+rear.x)/2,(bb.y+rear.y)/2-.07,z),V(bb.x,bb.y-.1,z),V(bb.x+.1,bb.y,z)], .004, m.dark, true));
 }
 
 /* ---------- Esportazione ---------- */

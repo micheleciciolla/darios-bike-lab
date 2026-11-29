@@ -8,12 +8,13 @@ PARTS = [('frame','Telaio','telai'), ('bar','Manubrio','manubri'), ('pedals','Pe
 IMG = ('.png', '.jpg', '.jpeg', '.webp')
 
 def mini(src):
-    # miniatura WebP da 320 px per le schede (le foto intere restano per la lente)
-    dst = os.path.join(os.path.dirname(src), 'mini', os.path.splitext(os.path.basename(src))[0] + '.webp')
+    # miniatura JPEG da 320 px sul grigio chiaro delle schede (JPEG: lo leggono tutti i Safari, anche senza WebP)
+    dst = os.path.join(os.path.dirname(src), 'mini', os.path.splitext(os.path.basename(src))[0] + '.jpg')
     if not os.path.exists(dst) or os.path.getmtime(dst) < os.path.getmtime(src):
         os.makedirs(os.path.dirname(dst), exist_ok=True)
-        im = Image.open(src); im = im.convert('RGBA' if im.mode in ('RGBA', 'LA', 'P') else 'RGB'); im.thumbnail((320, 320))
-        im.save(dst, 'WEBP', quality=82, method=6)
+        im = Image.open(src).convert('RGBA'); im.thumbnail((320, 320))
+        bg = Image.new('RGB', im.size, (0xF4, 0xF4, 0xF4)); bg.paste(im, mask=im.split()[3])
+        bg.save(dst, 'JPEG', quality=84, optimize=True, progressive=True)
     return os.path.relpath(dst, M)
 cat = {'versione': 2, 'unita': 'metri', 'assi': 'Y alto, X avanti, Z lato destro', 'parts': []}
 for key, label, folder in PARTS:
@@ -45,5 +46,8 @@ cat['tires'] = {k: f'gomme/{k}/3d/modello.glb' for k in ('strada', 'gravel', 'ci
 cat['tireByType'] = {'corsa': 'strada', 'gravel': 'gravel', 'citta': 'citta'}
 cat['shop'] = 'ambiente/negozio/3d/modello.glb'
 cat['dog'] = 'ambiente/bassotto/3d/modello.glb'
+# dimensioni dei .glb, per la percentuale di caricamento del sito
+cat['sizes'] = {os.path.relpath(os.path.join(r, f), M): os.path.getsize(os.path.join(r, f))
+                for r, _, fs in os.walk(M) for f in fs if f.endswith('.glb')}
 json.dump(cat, open(os.path.join(M, 'catalogo.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=2)
 print('catalogo.json:', sum(len(p['options']) for p in cat['parts']), 'modelli')

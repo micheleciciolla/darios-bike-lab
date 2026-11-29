@@ -168,10 +168,9 @@
     if(G.step){ const fender=(pos,start,len)=>{ const f=new THREE.Mesh(new THREE.TorusGeometry(.365,.012,8,48,len), F); f.position.copy(pos); f.rotation.z=start; f.scale.z=3; g.add(f); };
       fender(rear,Math.PI*.18,Math.PI*.75); fender(front,Math.PI*.08,Math.PI*.7); }
 
-    /* ---- guarnitura: telaio venduto senza, CRANKSET con i soli punti dei pedali (scatola a vista) ---- */
+    /* ---- guarnitura standard (il telaio si vende senza, ma la bici ha i pedali) ---- */
     const cs=new THREE.Group(); cs.name='CRANKSET'; cs.position.copy(bb); g.add(cs);
-    const ang=.5;
-    [[1,ang,'R'],[-1,ang+Math.PI,'L']].forEach(([s,a,side])=>attach(cs,'pedal_'+side,V(Math.cos(a)*.17, Math.sin(a)*.17, s*.09)));
+    stdDrivetrain(g, cs, bb, rear, m);
 
     // ruote, sellino e manubrio seguono la geometria reale (movimento e altezza sella invariati)
     attach(g,'wheel_rear',rear); attach(g,'wheel_front',front);

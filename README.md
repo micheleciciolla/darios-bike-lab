@@ -1,6 +1,6 @@
 # Configuratore bici 3D
 
-Sito: **https://micheleciciolla.github.io/darios-bike-lab/** · versione **v0.0.5** (in fondo al sito: "Software v0.0.5")
+Sito: **https://micheleciciolla.github.io/darios-bike-lab/** · versione **v0.0.6** (in fondo al sito: "Software v0.0.6")
 
 Sito statico (un solo `index.html`) in cui il cliente sceglie tipo di bici (corsa, gravel, città), telaio, manubrio, pedali, ruote e sellino, con marca, modello e colore. La bici si vede in 3D su una pedana girevole dentro un negozio ricostruito, il prezzo si aggiorna in tempo reale, poi ci sono un pagamento simulato (metà ora, metà al ritiro in negozio) e l'email di conferma. Il sito è in sei lingue (italiano, inglese, francese, tedesco, spagnolo, russo) e c'è una pagina Contatti in cui Dario si presenta.
 
@@ -20,7 +20,7 @@ models/
   LEGGIMI.md                   regole per grafico e foto + elenco dei modelli
   <componente>/<modello>/
     info.yml                   marca, modello, prezzo, colori disponibili
-    foto/                      foto senza sfondo (foto/originali/ = foto di partenza, foto/mini/ = miniature WebP per le schede)
+    foto/                      foto senza sfondo (foto/originali/ = foto di partenza, foto/mini/ = miniature JPEG per le schede)
     3d/modello.glb             modello 3D (telai: corsa.glb, gravel.glb, citta.glb)
   gomme/<tipo>/3d/modello.glb
   ambiente/negozio/3d/modello.glb
@@ -41,20 +41,25 @@ tools/
 
 ## Foto e prezzi
 
-- Ogni componente ha una foto vera del prodotto in `foto/originali/` (da siti dei produttori e rivenditori), scontornata con `tools/rimuovi-sfondo.py`. Sellini dall'alto con il naso a destra, telai e ruote di lato. Manca solo `ruote/base-tassellate`. La lente su ogni scheda apre a schermo intero la foto originale (campo `zoom` del catalogo).
+- Il catalogo ha solo prodotti di marca (50): i componenti "base" senza marca sono stati tolti. Ogni tipo di bici parte da una combinazione di marca adatta (`CFG.defaults` in `index.html`). Cambiando tipo restano le parti già scelte.
+- Ogni componente ha una foto vera del prodotto in `foto/originali/` (da siti dei produttori e rivenditori), scontornata con `tools/rimuovi-sfondo.py`. Sellini dall'alto con il naso a destra, telai e ruote di lato. La lente su ogni scheda apre a schermo intero la foto originale (campo `zoom` del catalogo).
 - I prezzi sono i listini italiani (IVA inclusa) di novembre 2026, dai siti ufficiali dei marchi o da rivenditori italiani: telai = kit telaio, ruote = coppia, pedali = coppia. Alcuni modelli sono fuori produzione (3T Superergo Team, Zipp SL-70 Aero, Garmin Rally RS200, Fizik Antares Versus Evo, Specialized Power Pro): il prezzo è l'ultimo noto o quello del successore.
 
 ## Modelli 3D e stanza
 
 - I modelli dei 50 componenti di marca sono in `tools/custom/<cartella>/<modello>.js` (regole in [`tools/custom/LEGGIMI.md`](tools/custom/LEGGIMI.md)). Sono stati rifatti con un ciclo giudice/modellatore: un agente confronta il render con la foto e dà un voto su 10, un altro ridisegna (massimo 3 volte). Voti finali, novembre 2026: ruote 8,4 di media (9 su 10 sopra 8), sellini 7,5, pedali 7,4, manubri 7,1, telai 6,0.
+- I telai Cannondale, Cervélo, Giant e Trek si vendono senza guarnitura: nel modello ne hanno una standard (`stdDrivetrain` in `tools/gen-parts.js`), perché la bici mostra sempre i pedali.
 - `node tools/render.js <uscita> [cartella/modello …]` affianca foto e render; `node tools/run.js models <cartella>/<modello>` rigenera un solo prodotto.
 - La stanza (`tools/gen-shop.js`) è ricostruita sulle foto del negozio Circeo Be Wild di San Felice Circeo; `node tools/render-shop.js <uscita> <cartella_foto>` la confronta con le foto da quattro punti di vista (somiglianza stimata 63%).
 
 ## Prestazioni
 
 - I modelli 3D (bici, stanza, bassotto, bici esposte) si scaricano solo quando si apre il configuratore, o appena si punta un bottone che ci porta. La home pesa circa 0,25 MB.
+- Ordine di caricamento nel configuratore: prima bici e stanza in parallelo (con "In caricamento… N%"), poi le miniature dei prodotti, poi bassotto e bici esposte. Le dimensioni dei .glb per la percentuale sono in `catalogo.json` (`sizes`).
+- Telefoni, tablet e connessioni lente (modalità `LITE`): risoluzione massima 1,5×, ombre più leggere e niente bici esposte (circa 7 MB di modelli invece di 20).
+- Memoria: oltre ai modelli in scena ne restano in memoria al massimo 8 (telefono) o 16 (computer); gli altri vengono liberati. Se iOS toglie il contesto WebGL compare un bottone per ricaricare.
 - La scena 3D viene disegnata solo quando è sullo schermo.
-- Le schede usano miniature WebP da 320 px (circa 15 KB l'una); la lente apre la foto originale.
+- Le schede usano miniature JPEG da 320 px su fondo grigio chiaro (circa 12 KB l'una; JPEG perché alcuni iPhone non mostravano le WebP); la lente apre la foto originale.
 - GitHub Pages comprime i .glb con gzip (la stanza passa da 3,8 a 1,4 MB).
 - Pezzi uniti: in ogni modello le mesh con lo stesso materiale diventano una sola (`tools/unisci.js`). Restano separati
   i nodi che il sito usa o fa muovere (`ATTACH_*`, `CRANKSET`, `CLOCK_*`). Da 4.247 a 487 mesh in tutto, chiamate di disegno
@@ -67,8 +72,6 @@ tools/
 
 - Bassotto 3D: [“Dachshund Sculpt”](https://sketchfab.com/3d-models/dachshund-sculpt-d3a7b645e89244939ba15c3141cf94d0) di Angelina (@angelinart), CC BY 4.0.
 - Doghe di legno: [Japanese Cedar Planks](https://polyhaven.com/a/japanese_cedar_planks), Poly Haven, CC0.
-- Foto `sellini/base-racing`: [Kontact Bicycle Seat Top](https://commons.wikimedia.org/wiki/File:Kontact_Bicycle_Seat_Top.png) di Rkclx, CC BY-SA 3.0 (ruotata e scontornata).
-- Foto `ruote/base-alto-profilo`: [ATEM 4S Wheel 45, 60 MM](https://commons.wikimedia.org/wiki/File:ATEM_4S_Wheel_45,60_MM.jpg) di NICH_CYCLING, CC BY-SA 4.0 (ritagliata e scontornata).
 - Le altre foto dei prodotti sono dei rispettivi produttori, usate per mostrare i componenti in vendita.
 
 ## Avvio in locale

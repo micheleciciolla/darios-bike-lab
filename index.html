@@ -3,6 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Dario's Bike Lab</title>
+<link rel="icon" href="data:,">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Russo+One&family=Michroma&family=Exo+2:wght@400;600;700&display=swap">
 <style>
@@ -58,6 +59,12 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .langmenu button:hover,.langmenu button[aria-checked="true"]{background:#2A2A2A}
 .langmenu button[aria-checked="true"] span{color:var(--wood-lt)}
 @media (max-width:760px){ .top nav .link{display:none} .brand .tag{display:none} .top nav{gap:10px} }
+@media (max-width:480px){   /* telefono: carrello sempre intero anche con prezzi a 5 cifre */
+  .top .wrap{gap:10px} .brand{gap:10px} .brand .chip{width:44px;height:44px} .brand .chip svg{width:36px;height:30px}
+  .brand .name{font-size:18px} #langCode{display:none} .langbtn{padding:0 10px}
+  .pricepill{padding:0 10px;gap:6px;font-size:15px} .pricepill svg{width:18px;height:18px}
+  #stage .hint{letter-spacing:.06em} }
+@media (max-width:370px){ .brand .name{display:none} }
 
 /* Home */
 .hero{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));min-height:560px}
@@ -116,10 +123,11 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 #stage{position:relative;width:100%;aspect-ratio:4/3;max-width:100%;background:var(--studio);overflow:hidden;cursor:grab;touch-action:none}
 #stage:active{cursor:grabbing}
 #stage canvas{display:block;width:100%!important;height:100%!important}
-#stage .hint{position:absolute;left:12px;bottom:12px;font-family:var(--f-wide);font-size:10px;letter-spacing:.2em;background:rgba(255,255,255,.85);padding:6px 10px;pointer-events:none}
+#stage .hint{position:absolute;left:12px;bottom:12px;right:12px;width:fit-content;transition:opacity .4s;font-family:var(--f-wide);font-size:10px;letter-spacing:.2em;background:rgba(255,255,255,.85);padding:6px 10px;pointer-events:none}
 #stage .loading[hidden]{display:none}
-#stage .loading{position:absolute;top:12px;left:12px;display:flex;gap:8px;align-items:center;background:var(--ink);color:var(--paper);padding:8px 12px;font-weight:600;font-size:14px}
+#stage .loading{position:absolute;top:12px;left:12px;z-index:4;font-variant-numeric:tabular-nums;display:flex;gap:8px;align-items:center;background:var(--ink);color:var(--paper);padding:8px 12px;font-weight:600;font-size:14px}
 #stage .fallback{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:24px;font-weight:600}
+#stage .gllost{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:24px;width:100%;border:0;background:rgba(17,17,17,.88);color:var(--paper);font:inherit;font-weight:600;cursor:pointer;z-index:5}
 .vctl{display:flex;gap:8px;flex-wrap:wrap}
 .vctl button{min-height:44px;padding:0 14px;border:2px solid var(--ink);background:var(--paper);color:var(--ink);font-weight:700;cursor:pointer}
 .vctl button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
@@ -233,7 +241,7 @@ footer.bot h4{margin:0 0 4px;font-family:var(--f-wide);font-weight:400;font-size
 footer.bot a{color:var(--mute);text-decoration:none;padding-block:2px}
 footer.bot a:hover{color:var(--paper);text-decoration:underline}
 footer.bot .fname{font-size:24px}
-footer.bot .fbottom{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-block:16px 24px;border-top:1px solid var(--line);font-size:13px}
+footer.bot .fbottom{display:flex;flex-direction:column;gap:6px;padding-block:16px 24px;border-top:1px solid var(--line);font-size:13px}
 .contatti{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:48px;align-items:center;padding-block:72px 96px}
 .contatti img{width:100%;height:auto;display:block;border:4px solid var(--paper)}
 .contatti .ctext{display:flex;flex-direction:column;align-items:flex-start;gap:22px}
@@ -341,7 +349,7 @@ footer.bot b{font-family:var(--f-display);font-style:italic;font-weight:400;colo
             <button data-view="top" data-i18n="view.top">Alto</button>
           </div>
         </div>
-        <div id="stage"><div class="loading" id="loading" hidden><span class="spin"></span> <span data-i18n="view.loading">Carico i modelli 3D…</span></div><span class="hint" data-i18n="view.hint">Trascina per ruotare · rotella per zoom</span></div>
+        <div id="stage"><div class="loading" id="loading" hidden><span class="spin"></span> <span data-i18n="view.loading">In caricamento…</span> <span id="loadPct">0%</span></div><span class="hint" id="stageHint" data-i18n="view.hint">Trascina per ruotare · rotella per zoom</span></div>
       </div>
       <div class="panel">
         <div class="seg" role="group" aria-label="Tipo di bici" data-i18n-aria="cfg.typeAria" id="seg"></div>
@@ -403,7 +411,7 @@ footer.bot b{font-family:var(--f-display);font-style:italic;font-weight:400;colo
 <!-- CONTATTI -->
 <section id="view-contatti" hidden>
   <div class="wrap contatti">
-    <img src="img/dario.jpg" alt="Dario in bici con il casco, sorridente, davanti a un gruppo di ragazzi in bici" data-i18n-alt="c.alt" width="387" height="516" loading="lazy">
+    <img src="img/dario.jpg" alt="Dario in bici con il casco, sorridente, davanti a un gruppo di ragazzi in bici" data-i18n-alt="c.alt" width="387" height="516" decoding="async">
     <div class="ctext">
       <span class="eyebrow" id="cEyebrow">Contatti</span>
       <h2 class="disp" data-i18n="c.title">CIAO,<br>SONO<br><span>DARIO.</span></h2>
@@ -421,7 +429,7 @@ footer.bot b{font-family:var(--f-display);font-style:italic;font-weight:400;colo
     <svg width="72" height="58" role="img" aria-label="Logo pedale"><use href="#pedal"/></svg>
     <span class="eyebrow" data-i18n="cant.eyebrow">Pagina in costruzione</span>
     <h2 class="disp" id="cantiereTitle">CHI SIAMO</h2>
-    <p><span data-i18n="cant.text">Stiamo preparando questa pagina. Nel frattempo puoi configurare la tua bici o passare a trovarci in negozio.</span> <span id="cantiereFun"></span></p>
+    <p id="cantiereText"></p>
     <p class="jokehook"><span id="cantiereHook"></span> <button type="button" class="linkbtn" id="jokeOpen" data-i18n="cant.click">clicca qui</button></p>
     <div class="actions"><button class="btn btn-solid" data-go="config" data-i18n="cant.go">VAI AL CONFIGURATORE</button><button class="btn btn-ghost" data-go="home">TORNA ALLA HOME</button></div>
   </div>
@@ -486,7 +494,7 @@ footer.bot b{font-family:var(--f-display);font-style:italic;font-weight:400;colo
     <nav class="fcol" aria-label="Assistenza" data-i18n-aria="foot.help"><h4 data-i18n="foot.help">Assistenza</h4><a href="#contatti" data-i18n="page.contatti.title">Contatti</a><a href="#garanzia" data-i18n="page.garanzia.title">Garanzia</a><a href="#faq" data-i18n="page.faq.title">Domande frequenti</a></nav>
     <nav class="fcol" aria-label="Informazioni legali" data-i18n-aria="foot.legalAria"><h4 data-i18n="foot.legal">Legale</h4><a href="#privacy" data-i18n="page.privacy.title">Privacy</a><a href="#cookie" data-i18n="page.cookie.title">Cookie</a><a href="#termini" data-i18n="page.termini.title">Termini e condizioni</a><a href="#note-legali" data-i18n="page.note-legali.title">Note legali</a></nav>
   </div>
-  <div class="wrap fbottom"><span><span data-i18n="foot.copy">© Dario's · P. IVA: Dario non vuole rivelarla ;(</span> · Software v0.0.5</span><span data-i18n="foot.prices">Prezzi indicativi, IVA inclusa. Il divertimento ce lo metti tu.</span><span><span data-i18n="foot.dog">Bassotto 3D:</span> <a href="https://sketchfab.com/3d-models/dachshund-sculpt-d3a7b645e89244939ba15c3141cf94d0">“Dachshund Sculpt”</a> <span data-i18n="foot.by">di</span> Angelina (@angelinart), <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></span><span><span data-i18n="foot.photos">Foto</span>: <a href="https://commons.wikimedia.org/wiki/File:Kontact_Bicycle_Seat_Top.png">Kontact Bicycle Seat Top</a> (Rkclx, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>) · <a href="https://commons.wikimedia.org/wiki/File:ATEM_4S_Wheel_45,60_MM.jpg">ATEM 4S Wheel</a> (NICH_CYCLING, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>) · <a href="https://polyhaven.com/a/japanese_cedar_planks">Poly Haven</a> (CC0)</span></div>
+  <div class="wrap fbottom"><span><span data-i18n="foot.copy">© Dario's · P. IVA: Dario non vuole rivelarla ;(</span> · Software v0.0.6</span><span data-i18n="foot.prices">Prezzi indicativi, IVA inclusa. Il divertimento ce lo metti tu.</span><span><span data-i18n="foot.dog">Bassotto 3D:</span> <a href="https://sketchfab.com/3d-models/dachshund-sculpt-d3a7b645e89244939ba15c3141cf94d0">“Dachshund Sculpt”</a> <span data-i18n="foot.by">di</span> Angelina (@angelinart), <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></span><span><span data-i18n="foot.photos">Foto</span>: <a href="https://polyhaven.com/a/japanese_cedar_planks">Poly Haven</a> (CC0)</span></div>
 </footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -508,10 +516,10 @@ const CFG = {
     {id:'blu',name:'Blu',hex:'#2B5A8C',price:0},{id:'bosco',name:'Verde bosco',hex:'#2F5D3A',price:0},
     {id:'legno',name:'Legno',hex:'#8C5C35',price:39},{id:'sabbia',name:'Sabbia',hex:'#D9B48A',price:39}
   ],
-  defaults: {
-    corsa:  { opt:{frame:'base-alluminio',bar:'base-curvo', pedals:'base-ad-aggancio',wheels:'base-cerchio-basso',saddle:'base-sport'},   col:{frame:'legno', bar:'nero',pedals:'nero',wheels:'nero',saddle:'nero'} },
-    gravel: { opt:{frame:'base-alluminio',bar:'base-curvo', pedals:'base-flat',wheels:'base-tassellate',saddle:'base-sport'},   col:{frame:'bosco', bar:'nero',pedals:'nero',wheels:'nero',saddle:'sabbia'} },
-    citta:  { opt:{frame:'base-alluminio',bar:'base-rialzato',pedals:'base-flat',wheels:'base-cerchio-basso',saddle:'base-comfort'}, col:{frame:'bianco',bar:'nero',pedals:'nero',wheels:'nero',saddle:'legno'} }
+  defaults: {   // solo prodotti di marca: per ogni tipo una combinazione adatta
+    corsa:  { opt:{frame:'canyon-ultimate-cfr',bar:'3t-superergo-team',pedals:'look-keo-blade-carbon',wheels:'fulcrum-racing-zero',saddle:'fizik-antares-versus-evo'}, col:{frame:'legno', bar:'nero',pedals:'nero',wheels:'nero',saddle:'nero'} },
+    gravel: { opt:{frame:'giant-tcr-advanced-sl',bar:'ritchey-wcs-venturemax',pedals:'crankbrothers-candy-7',wheels:'fulcrum-racing-zero',saddle:'wtb-volt'}, col:{frame:'bosco', bar:'nero',pedals:'nero',wheels:'nero',saddle:'nero'} },
+    citta:  { opt:{frame:'giant-tcr-advanced-sl',bar:'renthal-fatbar-carbon-35',pedals:'race-face-chester',wheels:'fulcrum-racing-zero',saddle:'brooks-b17'}, col:{frame:'bianco',bar:'nero',pedals:'nero',wheels:'nero',saddle:'nero'} }
   }
 };
 /* ---------- Lingue: testi in lang/<codice>.json, barzellette in lang/barzellette.<codice>.json (italiano: models/barzellette.json) ---------- */
@@ -520,7 +528,8 @@ let LANG = 'it', L = {};
 const t = (k, v={}) => (L[k] ?? k).replace(/\{(\w+)\}/g, (_, x) => v[x] ?? '');
 async function loadLang(code){
   if(!LANGS[code]) code = 'it';
-  const r = await fetch(`lang/${code}.json`, {cache:'no-cache'});   // ricontrolla sempre: i testi cambiano spesso if(!r.ok) throw new Error('HTTP '+r.status);
+  const r = await fetch(`lang/${code}.json`, {cache:'no-cache'});   // ricontrolla sempre: i testi cambiano spesso
+  if(!r.ok) throw new Error('HTTP '+r.status);
   L = await r.json(); LANG = code; document.documentElement.lang = code;
   document.querySelectorAll('[data-i18n]').forEach(el => { const v = L[el.dataset.i18n]; if(v!=null) el.innerHTML = v; });
   [['aria','aria-label'],['alt','alt'],['ph','placeholder']].forEach(([d,a]) => document.querySelectorAll(`[data-i18n-${d}]`).forEach(el => { const v = L[el.getAttribute('data-i18n-'+d)]; if(v!=null) el.setAttribute(a, v); }));
@@ -534,12 +543,16 @@ const eur = n => new Intl.NumberFormat(LANGS[LANG],{style:'currency',currency:'E
 const typeName = k => t(`type.${k}.name`);
 const lcFirst = x => LANG==='de' ? x : x.charAt(0).toLowerCase()+x.slice(1);   // in tedesco i nomi restano maiuscoli
 const colName = c => t('color.'+c.id);
-const optName = o => o.brand ? `${o.brand} ${o.model}` : `${t('model.'+o.id)} ${t('opt.baseSuffix')}`;
+const optName = o => `${o.brand} ${o.model}`;
 const colorById = id => CFG.colors.find(c=>c.id===id);
 const optOf = (key,id) => CFG.parts.find(p=>p.key===key).options.find(o=>o.id===id);
 
 let state = { type:'corsa', opt:{...CFG.defaults.corsa.opt}, col:{...CFG.defaults.corsa.col} };
-function setType(t){ state = { type:t, opt:{...CFG.defaults[t].opt}, col:{...CFG.defaults[t].col} }; renderPanel(); rebuild(); updatePrice(); }
+const touched = { opt:new Set(), col:new Set() };   // parti scelte dal cliente: restano cambiando tipo di bici
+function setType(t){
+  const opt = {...CFG.defaults[t].opt}, col = {...CFG.defaults[t].col};
+  touched.opt.forEach(k=>opt[k]=state.opt[k]); touched.col.forEach(k=>col[k]=state.col[k]);
+  state = { type:t, opt, col }; CFG.parts.forEach(p=>fixColor(p.key)); syncPanel(); rebuild(); updatePrice(); }
 
 function lines(){
   const out = [{label:t('line.bike',{type:typeName(state.type)}), detail:t('line.base'), price:CFG.types[state.type].base, hex:null}];
@@ -572,7 +585,11 @@ function route(){ const k=location.hash.slice(1);
   if(k==='contatti' || k==='chi-siamo'){   // stessa pagina di Dario, cambia solo l'occhiello
     document.getElementById('cEyebrow').textContent = k==='contatti' ? t('c.eyebrow') : t('page.chi-siamo.title'); go('contatti'); return; } if(!PAGES[k]) return;
   document.getElementById('cantiereTitle').textContent=t(`page.${k}.title`).toUpperCase();
-  document.getElementById('cantiereFun').textContent=t(`page.${k}.fun`); document.getElementById('cantiereHook').textContent=t(`page.${k}.hook`); go('cantiere'); }
+  const hook=t(`page.${k}.hook`);
+  document.getElementById('cantiereText').innerHTML=perRiga(t('cant.text'))+'<br>'+perRiga(t(`page.${k}.fun`));
+  document.getElementById('cantiereHook').innerHTML=perRiga(hook)+(/:\s*$/.test(hook)?'<br>':''); go('cantiere'); }
+// una frase per riga (testi nostri, da lang/*.json)
+const perRiga = x => x.replace(/([.!?…»])\s+(?=[«"§A-ZÀ-ÖØ-ÞА-ЯЁ¡¿])/g, '$1<br>');
 /* Barzellette: una a caso da models/barzellette.json, senza ripetere l'ultima */
 let jokes = null, lastJoke = -1, jokeOpener = null;
 async function showJoke(){
@@ -654,23 +671,21 @@ let openPart = 'frame';
 // colori disponibili per il modello (campo "colori" di info.yml); se manca, tutti
 const availColors = o => { const l = o && o.colori; return (l && l.length) ? CFG.colors.filter(c => l.includes(c.name)) : CFG.colors; };
 function fixColor(key){ const av = availColors(optOf(key, state.opt[key])); if(!av.some(c=>c.id===state.col[key])) state.col[key] = av[0].id; }
+// pannello costruito una volta (e a ogni cambio lingua); i clic aggiornano solo testi, aria-pressed e colori
 function renderPanel(){
-  seg.querySelectorAll('button').forEach(b=>{ b.setAttribute('aria-pressed', b.dataset.type===state.type); b.textContent=typeName(b.dataset.type); });
-  document.getElementById('vTitle').textContent = t('viewer.title',{type:typeName(state.type)});
   const wrap = document.getElementById('parts'); wrap.innerHTML='';
   CFG.parts.forEach(p=>{
-    const d=document.createElement('details'); d.className='part'; d.open = openPart===p.key;
+    const d=document.createElement('details'); d.className='part'; d.dataset.key=p.key; d.open = openPart===p.key;
     d.addEventListener('toggle',()=>{ if(d.open){ openPart=p.key; wrap.querySelectorAll('details').forEach(x=>{ if(x!==d) x.open=false; }); } });
-    const o=optOf(p.key,state.opt[p.key]); const c=colorById(state.col[p.key]);
-    const pl=t('part.'+p.key); d.innerHTML = `<summary><span class="ph"><h3>${pl.toUpperCase()}</h3><span class="sub">${optName(o)} · ${colName(c)} · ${eur(o.price+c.price)}</span></span></summary>`;
+    const pl=t('part.'+p.key); d.innerHTML = `<summary><span class="ph"><h3>${pl.toUpperCase()}</h3><span class="sub"></span></span></summary>`;
     const ob=document.createElement('div'); ob.className='optgrid'; ob.setAttribute('role','group'); ob.setAttribute('aria-label',t('aria.brandModel',{part:pl}));
     p.options.forEach(op=>{
-      const b=document.createElement('button'); b.className='optc'; b.setAttribute('aria-pressed', op.id===state.opt[p.key]);
-      b.innerHTML = (op.foto && op.foto.length ? `<img src="models/${op.mini||op.foto[0]}" alt="" loading="lazy" decoding="async">` : '') + `<b>${op.brand ? op.brand.toUpperCase() : t('opt.base')}</b><span>${op.brand ? op.model : t('model.'+op.id)}</span><small>${op.price? '+'+eur(op.price):t('opt.included')}</small>`;
-      b.addEventListener('click',()=>{ state.opt[p.key]=op.id; fixColor(p.key); const sc=ob.scrollTop; renderPanel(); rebuild(); updatePrice(); const ng=document.querySelector('details[open] .optgrid'); if(ng) ng.scrollTop=sc; });
+      const b=document.createElement('button'); b.className='optc'; b.dataset.id=op.id;
+      b.innerHTML = (op.foto && op.foto.length ? `<img ${thumbsOn?'src':'data-src'}="models/${op.mini||op.foto[0]}" alt="" width="320" height="240" decoding="async">` : '') + `<b>${op.brand.toUpperCase()}</b><span>${op.model}</span><small>${op.price? '+'+eur(op.price):t('opt.included')}</small>`;
+      b.addEventListener('click',()=>{ state.opt[p.key]=op.id; touched.opt.add(p.key); fixColor(p.key); syncPanel(); rebuild(); updatePrice(); });
       if(op.foto && op.foto.length){   // lente: foto a schermo intero (bottone fratello, non dentro la scheda)
         const w=document.createElement('div'); w.className='optw'; w.appendChild(b);
-        const z=document.createElement('button'); z.type='button'; z.className='zoom'; const nm=op.brand ? `${op.brand} ${op.model}` : t('model.'+op.id);
+        const z=document.createElement('button'); z.type='button'; z.className='zoom'; const nm=optName(op);
         z.setAttribute('aria-label', t('zoom.open',{name:nm})); z.title=z.getAttribute('aria-label');
         z.innerHTML='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M10.5 7.5v6M7.5 10.5h6"/></svg>';
         z.addEventListener('click',()=>openZoom('models/'+(op.zoom||op.foto[0]), nm));
@@ -678,14 +693,24 @@ function renderPanel(){
       } else ob.appendChild(b);
     });
     const sw=document.createElement('div'); sw.className='sw'; sw.setAttribute('role','group'); sw.setAttribute('aria-label',t('aria.color',{part:pl}));
-    availColors(o).forEach(cl=>{
-      const b=document.createElement('button'); b.style.background=cl.hex; if(cl.price) b.classList.add('prem');
-      b.setAttribute('aria-label', colName(cl)+(cl.price?' (+'+eur(cl.price)+')':'')); b.title=b.getAttribute('aria-label');
-      b.setAttribute('aria-pressed', cl.id===state.col[p.key]);
-      b.addEventListener('click',()=>{ state.col[p.key]=cl.id; renderPanel(); recolor(); updatePrice(); });
-      sw.appendChild(b);
-    });
     d.appendChild(ob); d.appendChild(sw); wrap.appendChild(d);
+  });
+  syncPanel();
+}
+function syncPanel(){
+  seg.querySelectorAll('button').forEach(b=>{ b.setAttribute('aria-pressed', b.dataset.type===state.type); b.textContent=typeName(b.dataset.type); });
+  document.getElementById('vTitle').textContent = t('viewer.title',{type:typeName(state.type)});
+  document.querySelectorAll('#parts details.part').forEach(d=>{
+    const key=d.dataset.key, o=optOf(key,state.opt[key]), c=colorById(state.col[key]);
+    d.querySelector('.sub').textContent = `${optName(o)} · ${colName(c)} · ${eur(o.price+c.price)}`;
+    d.querySelectorAll('.optc').forEach(b=>b.setAttribute('aria-pressed', b.dataset.id===state.opt[key]));
+    const sw=d.querySelector('.sw'), av=availColors(o), ids=av.map(x=>x.id).join();
+    if(sw.dataset.ids!==ids){ sw.dataset.ids=ids; sw.innerHTML='';   // i colori cambiano solo se cambia il modello
+      av.forEach(cl=>{ const b=document.createElement('button'); b.style.background=cl.hex; b.dataset.id=cl.id; if(cl.price) b.classList.add('prem');
+        b.setAttribute('aria-label', colName(cl)+(cl.price?' (+'+eur(cl.price)+')':'')); b.title=b.getAttribute('aria-label');
+        b.addEventListener('click',()=>{ state.col[key]=cl.id; touched.col.add(key); syncPanel(); recolor(); updatePrice(); });
+        sw.appendChild(b); }); }
+    sw.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed', b.dataset.id===state.col[key]));
   });
 }
 
@@ -838,11 +863,18 @@ let renderer, scene, camera, controls, bike, turn, wheels=[], cranks=[], spinnin
 const has3D = typeof THREE !== 'undefined';
 const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const TARGET = [0, .62, 0];
+// telefoni e tablet (o connessione lenta / risparmio dati): meno pixel, ombre più leggere, niente bici esposte
+const NET = navigator.connection || {};
+const LITE = matchMedia('(pointer:coarse)').matches || Math.min(screen.width, screen.height) < 600 || NET.saveData || /(^|-)2g|3g/.test(NET.effectiveType||'');
 
 function init3D(){
   if(!has3D){ stage.insertAdjacentHTML('beforeend','<div class="fallback">'+t('err.no3d')+'</div>'); return; }
-  renderer = new THREE.WebGLRenderer({antialias:true, powerPreference:'high-performance'});
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio,2));
+  try{ renderer = new THREE.WebGLRenderer({antialias:true, powerPreference:'high-performance'}); }
+  catch(e){ renderer = null; stage.insertAdjacentHTML('beforeend','<div class="fallback">'+t('err.no3d')+'</div>'); return; }   // WebGL spento o non disponibile
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, LITE ? 1.5 : 2));
+  // iOS può togliere il contesto WebGL quando manca memoria: avviso con ricarica invece di un riquadro nero
+  renderer.domElement.addEventListener('webglcontextlost', e=>{ e.preventDefault(); glLost(true); });
+  renderer.domElement.addEventListener('webglcontextrestored', ()=>{ glLost(false); rebuild(); });
   renderer.setClearColor(0x2a2018);
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   renderer.outputEncoding = THREE.sRGBEncoding;
@@ -854,7 +886,7 @@ function init3D(){
   hemiL = new THREE.HemisphereLight(0xfff1e0, 0x3a2614, 0.55); scene.add(hemiL);
   // luce principale dall'alto sulla pedana (ombre)
   const key = new THREE.SpotLight(0xfff4e6, 1.6, 9, Math.PI/5, .5, 1.2); key.position.set(.8,3.1,1.2); key.target.position.set(0,.4,0);
-  key.castShadow = true; key.shadow.mapSize.set(1024,1024); key.shadow.bias = -0.0005; scene.add(key, key.target); keyL = key;
+  key.castShadow = true; key.shadow.mapSize.setScalar(LITE ? 512 : 1024); key.shadow.bias = -0.0005; scene.add(key, key.target); keyL = key;
   const fill = new THREE.DirectionalLight(0xffffff,.35); fill.position.set(-2,2,2); scene.add(fill); fillL = fill;
   // pedana girevole: la bici sta dentro "turn"
   turn = new THREE.Group(); turn.position.y = .06; scene.add(turn);
@@ -885,6 +917,12 @@ function init3D(){
   tick();
 }
 let stageOn = false;
+let glIsLost = false;
+function glLost(on){
+  glIsLost = on; let el=document.getElementById('glLost');
+  if(!on){ if(el) el.remove(); return; }
+  if(!el){ el=document.createElement('button'); el.id='glLost'; el.type='button'; el.className='gllost'; el.addEventListener('click',()=>location.reload()); stage.appendChild(el); }
+  el.textContent=t('err.glLost'); }
 function onResize(){ if(!renderer) return; const w=stage.clientWidth, h=stage.clientHeight; if(!w||!h) return; renderer.setSize(w,h,false); camera.aspect=w/h; camera.updateProjectionMatrix(); }
 
 document.getElementById('bSpin').addEventListener('click',e=>{ spinning=!spinning; e.currentTarget.setAttribute('aria-pressed',spinning); });
@@ -901,13 +939,23 @@ const V = (x,y,z=0)=>new THREE.Vector3(x,y,z);
 
 /* ---------- Modelli 3D dai file .glb in models/ ---------- */
 const loader = (has3D && THREE.GLTFLoader) ? new THREE.GLTFLoader() : null;
-const cache = {};
+const cache = {}, cacheUse = {}; let cacheTick = 0;
+const CACHE_MAX = LITE ? 8 : 16;   // modelli tenuti in memoria oltre a quelli in scena
 // Legge models/<file>.glb; dove l'hosting non serve i .glb usa la copia in base64 <file>.glb.txt
 let glbAsText = null;
-async function fetchGLB(path){
-  const url = 'models/'+path;
+// legge la risposta a pezzi per mostrare la percentuale (le dimensioni vere sono in catalogo.json: gzip falsa Content-Length)
+async function readTracked(r, size, gen){
+  const live = () => gen===LOADP.gen && LOADP.busy;   // tornata finita: i byte che arrivano dopo non contano
+  if(!live() || !size || !r.body || !r.body.getReader) return r.arrayBuffer();
+  LOADP.total += size; paintLoading();
+  const rd = r.body.getReader(), parts = []; let n = 0;
+  for(;;){ const {done, value} = await rd.read(); if(done) break; parts.push(value); n += value.length; if(live()){ LOADP.got += value.length; paintLoading(); } }
+  if(live()) LOADP.got += Math.max(0, size-n); const out = new Uint8Array(n); let o = 0; parts.forEach(v=>{ out.set(v,o); o += v.length; }); return out.buffer;
+}
+async function fetchGLB(path, track){
+  const url = 'models/'+path, gen = track && LOADP.busy ? LOADP.gen : -1;
   if(glbAsText !== true){
-    try{ const r = await fetch(url); if(r.ok){ glbAsText = false; return await r.arrayBuffer(); } } catch(e){}
+    try{ const r = await fetch(url); if(r.ok){ glbAsText = false; return await readTracked(r, CFG.sizes && CFG.sizes[path], gen); } } catch(e){}
     if(glbAsText === false) throw new Error('file mancante: '+url);
   }
   const r = await fetch(url+'.txt'); if(!r.ok) throw new Error('file mancante: '+url);
@@ -916,8 +964,11 @@ async function fetchGLB(path){
   for(let i=0;i<bin.length;i++) u8[i] = bin.charCodeAt(i);
   return u8.buffer;
 }
-function loadModel(path){
-  if(!cache[path]) cache[path] = fetchGLB(path).then(buf => new Promise((res,rej)=>loader.parse(buf, '', g=>res(g.scene), e=>rej(new Error('modello non valido: '+path)))));
+// track: conta nella percentuale (bici e stanza); un caricamento fallito esce dalla cache e si riprova
+function loadModel(path, track){
+  cacheUse[path] = ++cacheTick;
+  if(!cache[path]){ const p = fetchGLB(path, track).then(buf => new Promise((res,rej)=>loader.parse(buf, '', g=>res(g.scene), e=>rej(new Error('modello non valido: '+path)))))
+    .catch(e=>{ if(cache[path]===p){ delete cache[path]; delete cacheUse[path]; } throw e; }); cache[path] = p; }
   return cache[path];
 }
 // Clona il modello; i materiali "COLOR" diventano ricolorabili e finiscono in colorMats[key]
@@ -927,15 +978,30 @@ function instance(src, key, colorMats){
     if(n.material && n.material.name==='COLOR'){ n.material = n.material.clone(); (colorMats[key] = colorMats[key] || []).push(n.material); } } });
   return o;
 }
-function setLoading(on){ const el=document.getElementById('loading'); if(el) el.hidden=!on; }
+// libera i modelli non in scena usati meno di recente (geometrie, materiali e texture)
+function trimCache(inUse){
+  const free = Object.keys(cache).filter(k=>!inUse.has(k)).sort((a,b)=>cacheUse[a]-cacheUse[b]);
+  free.slice(0, Math.max(0, free.length-CACHE_MAX)).forEach(k=>{ const pr=cache[k]; delete cache[k]; delete cacheUse[k];
+    pr.then(src=>src.traverse(n=>{ if(n.isMesh){ n.geometry.dispose(); [].concat(n.material).forEach(m=>{ Object.values(m).forEach(v=>{ if(v && v.isTexture) v.dispose(); }); m.dispose(); }); } })).catch(()=>{}); });
+}
+const bikeFiles = (type, opt) => { const WO = optOf('wheels', opt.wheels), tk = (WO.tread || type==='gravel') ? 'gravel' : CFG.tireByType[type];
+  return [...CFG.parts.map(p=>optOf(p.key,opt[p.key]).file.replace('{type}', type)), CFG.tires[tk]]; };
+let displaysShown = false;
+// "In caricamento… 42%": resta finché c'è qualcosa in corso (bici e stanza contano insieme)
+const LOADP = {busy:0, total:0, got:0, pct:0, gen:0};
+function setLoading(on){ LOADP.busy = Math.max(0, LOADP.busy + (on?1:-1)); if(!LOADP.busy){ LOADP.total = LOADP.got = LOADP.pct = 0; LOADP.gen++; } paintLoading(); }
+function paintLoading(){ const el=document.getElementById('loading'); if(!el) return;
+  el.hidden = !(LOADP.busy && LOADP.total);
+  if(LOADP.total) LOADP.pct = Math.max(LOADP.pct, Math.min(99, Math.floor(LOADP.got/LOADP.total*100)));   // non torna mai indietro
+  document.getElementById('loadPct').textContent = LOADP.pct + '%'; }
 function showStageMsg(t){ let el=stage.querySelector('.fallback'); if(!el){ el=document.createElement('div'); el.className='fallback'; stage.appendChild(el); } el.textContent=t; }
 
 /* Monta una bici completa dai file: telaio + ruote/gomme, sellino, manubrio, pedali sui punti ATTACH_ */
-async function assemble(type, opt, col){
+async function assemble(type, opt, col, track){
   const fp = key => optOf(key, opt[key]).file.replace('{type}', type);
   const WO = optOf('wheels', opt.wheels);
   const tireKey = (WO.tread || type==='gravel') ? 'gravel' : CFG.tireByType[type];
-  const [fr, wh, ti, sa, ba, pe] = await Promise.all([fp('frame'), fp('wheels'), CFG.tires[tireKey], fp('saddle'), fp('bar'), fp('pedals')].map(loadModel));
+  const [fr, wh, ti, sa, ba, pe] = await Promise.all([fp('frame'), fp('wheels'), CFG.tires[tireKey], fp('saddle'), fp('bar'), fp('pedals')].map(f=>loadModel(f, track)));
   const colorMats = {}, g = new THREE.Group(), ws = [];
   const frame = instance(fr, 'frame', colorMats); g.add(frame); frame.updateMatrixWorld(true);
   const at = n => { const o=frame.getObjectByName('ATTACH_'+n); return o ? o.getWorldPosition(new THREE.Vector3()) : null; };
@@ -949,21 +1015,24 @@ async function assemble(type, opt, col){
     const m=instance(pe,'pedals',colorMats); if(s<0) m.scale.z=-1; a.add(m); pedals.push(m); });
   Object.entries(colorMats).forEach(([k,list])=>{ const c = col[k] && colorById(col[k]); if(c) list.forEach(m=>m.color.set(c.hex).convertSRGBToLinear()); });
   g.position.x = -.05;   // centro della bici sull'asse della pedana
-  return { group:g, wheels:ws, crank: crank ? {crank, pedals} : null, colorMats };
+  return { group:g, wheels:ws, crank: crank ? {crank, pedals} : null, colorMats, ownMats: Object.values(colorMats).flat() };
 }
 
 let current = null, buildSeq = 0;
 async function rebuild(){
-  if(!loader) return;
+  if(!loader || !renderer || glIsLost) return;
   const seq = ++buildSeq; setLoading(true);
   try{
-    const b = await assemble(state.type, state.opt, state.col);
+    const b = await assemble(state.type, state.opt, state.col, true);
     if(seq !== buildSeq) return;
-    if(bike) turn.remove(bike);   // le geometrie restano in cache, non vanno eliminate
+    if(bike){ turn.remove(bike); current.ownMats.forEach(m=>m.dispose()); }   // le geometrie restano in cache: si liberano in trimCache
     bike = b.group; turn.add(bike); current = b; wheels = b.wheels; cranks = b.crank ? [b.crank] : [];
+    const inUse = new Set([...bikeFiles(state.type, state.opt), CFG.shop, CFG.dog]);
+    if(displaysShown) DISPLAY.forEach(d=>bikeFiles(d.type, d.opt).forEach(f=>inUse.add(f)));
+    trimCache(inUse);
     const f = stage.querySelector('.fallback'); if(f) f.remove();
   } catch(e){ console.error(e); showStageMsg(t('err.model',{msg:e.message})); }
-  finally{ if(seq===buildSeq) setLoading(false); }
+  finally{ setLoading(false); }
 }
 function recolor(){
   if(!current) return;
@@ -972,11 +1041,11 @@ function recolor(){
 
 /* Negozio: ambiente, lampade e bici esposte */
 const DISPLAY = [
-  { type:'gravel', opt:{frame:'canyon-ultimate-cfr',bar:'ritchey-wcs-venturemax',pedals:'crankbrothers-candy-7',wheels:'base-tassellate',saddle:'ergon-sr-pro'}, col:{frame:'bosco',bar:'nero',pedals:'nero',wheels:'nero',saddle:'nero'} },
+  { type:'gravel', opt:{frame:'canyon-ultimate-cfr',bar:'ritchey-wcs-venturemax',pedals:'crankbrothers-candy-7',wheels:'hunt-44-aerodynamicist',saddle:'ergon-sr-pro'}, col:{frame:'bosco',bar:'nero',pedals:'nero',wheels:'nero',saddle:'nero'} },
   { type:'corsa',  opt:{frame:'colnago-v4rs',bar:'deda-alanera-dcr',pedals:'look-keo-blade-carbon',wheels:'campagnolo-bora-ultra-wto-45',saddle:'selle-italia-slr-boost-superflow'}, col:{frame:'rosso',bar:'nero',pedals:'nero',wheels:'nero',saddle:'nero'} },
-  { type:'citta',  opt:{frame:'base-alluminio',bar:'base-rialzato',pedals:'base-flat',wheels:'base-cerchio-basso',saddle:'brooks-b17'}, col:{frame:'bianco',bar:'nero',pedals:'nero',wheels:'grigio',saddle:'legno'} },
+  { type:'citta',  opt:{frame:'bianchi-specialissima-rc',bar:'renthal-fatbar-carbon-35',pedals:'dmr-vault',wheels:'mavic-cosmic-slr-45',saddle:'brooks-b17'}, col:{frame:'bianco',bar:'nero',pedals:'nero',wheels:'grigio',saddle:'legno'} },
   { type:'corsa',  opt:{frame:'cervelo-r5',bar:'enve-ses-ar-road-bar',pedals:'shimano-dura-ace-pd-r9100',wheels:'zipp-404-firecrest',saddle:'fizik-antares-versus-evo'}, col:{frame:'blu',bar:'nero',pedals:'nero',wheels:'nero',saddle:'nero'} },
-  { type:'gravel', opt:{frame:'base-alluminio',bar:'easton-ec70-ax',pedals:'ht-components-x2',wheels:'base-tassellate',saddle:'wtb-volt'}, col:{frame:'sabbia',bar:'nero',pedals:'nero',wheels:'nero',saddle:'nero'} }
+  { type:'gravel', opt:{frame:'scott-addict-rc-ultimate',bar:'easton-ec70-ax',pedals:'ht-components-x2',wheels:'dt-swiss-arc-1100-dicut-50',saddle:'wtb-volt'}, col:{frame:'sabbia',bar:'nero',pedals:'nero',wheels:'nero',saddle:'nero'} }
 ];
 /* Luci della stanza: delle 20 originali ne restano 8 (+ emisferica), con intensità ricalcolate perché
    l'immagine resti uguale (SSIM 0,99 su 12 viste). Moltiplicatori per nome; le luci non elencate si tolgono. */
@@ -984,9 +1053,9 @@ const SHOP_LIGHTS = { hemi:1.73, key:.9, fill:1.29, luce_lampada_1:5.07, luce_gi
   ATTACH_light_2:1.3, ATTACH_light_3:1.36, ATTACH_light_8:8.39 };
 let hemiL = null, keyL = null, fillL = null;
 async function loadShop(){
-  if(!loader || !CFG.shop) return;
+  if(!loader || !renderer || !CFG.shop) return;
   try{
-    const shop = (await loadModel(CFG.shop)).clone(true);
+    const shop = (await loadModel(CFG.shop, true)).clone(true);
     shop.traverse(n=>{ if(n.isMesh){ n.receiveShadow = true; } });
     scene.add(shop); shop.updateMatrixWorld(true);
     const off = [];
@@ -1004,7 +1073,8 @@ async function loadShop(){
 let shopRoot = null;
 // Bici esposte: dopo la stanza, tutte in parallelo
 async function loadDisplays(){
-  if(!shopRoot) return;
+  if(!shopRoot || LITE) return;   // su telefono le bici esposte costano 12 MB e memoria: si vede solo la stanza
+  displaysShown = true;
   await Promise.all(DISPLAY.map(async (d,i)=>{
     const a = shopRoot.getObjectByName('ATTACH_display_'+(i+1)); if(!a) return;
     try{ const b = await assemble(d.type, d.opt, d.col); b.group.position.set(-.05,0,0);
@@ -1095,11 +1165,14 @@ langMenu.addEventListener('click', e=>{ const b=e.target.closest('[data-lang]');
 document.addEventListener('click', e=>{ if(!langMenu.hidden && !e.target.closest('.langsw')) toggleLang(false); });
 document.addEventListener('keydown', e=>{ if(e.key==='Escape' && !langMenu.hidden){ toggleLang(false); langBtn.focus(); } });
 async function boot(){
+  const hint = document.getElementById('stageHint');   // sul touch niente "rotella"; il suggerimento sparisce al primo tocco
+  if(matchMedia('(pointer:coarse)').matches) hint.dataset.i18n = 'view.hintTouch';
+  stage.addEventListener('pointerdown', ()=>{ hint.style.opacity = 0; }, {once:true});
   try{ await loadLang(savedLang()); }catch(e){ try{ await loadLang('it'); }catch(e2){} }
   route();   // dopo i testi: le pagine del footer li usano
   init3D(); resetPrice();
   try{ const r = await fetch('models/catalogo.json', {cache:'no-cache'}); if(!r.ok) throw new Error('HTTP '+r.status);
-    const cat = await r.json(); CFG.parts = cat.parts; CFG.tires = cat.tires; CFG.tireByType = cat.tireByType; CFG.shop = cat.shop; CFG.dog = cat.dog; }
+    const cat = await r.json(); CFG.parts = cat.parts; CFG.tires = cat.tires; CFG.tireByType = cat.tireByType; CFG.shop = cat.shop; CFG.dog = cat.dog; CFG.sizes = cat.sizes || {}; }
   catch(e){ document.getElementById('parts').innerHTML = '<p class="note">'+t('err.catalog',{msg:e.message})+'</p>'; return; }
   renderTypeCards(); renderPanel(); document.getElementById('payAmt').textContent = eur(deposit());
   if(!document.getElementById('view-config').hidden || !document.getElementById('view-checkout').hidden) load3D();
@@ -1110,7 +1183,18 @@ async function boot(){
 let started3D = false;
 function load3D(){
   if(started3D || !CFG.parts.length) return; started3D = true;
-  Promise.all([rebuild(), loadShop()]).then(()=>{ loadDog(); loadDisplays(); });
+  if(!loader || !renderer){ loadThumbs(); return; }
+  setTimeout(loadThumbs, 6000);   // rete lenta o un .glb bloccato: le miniature arrivano comunque
+  setLoading(true);   // tiene la percentuale unica finché non sono pronte entrambe
+  Promise.all([rebuild(), loadShop().finally(()=>setLoading(false))]).then(loadThumbs).then(()=>{ loadDog(); loadDisplays(); });
+}
+// miniature delle schede: partono dopo bici e stanza, così su telefono non rubano banda al 3D
+let thumbsOn = false;
+function loadThumbs(){
+  thumbsOn = true;
+  const im = [...document.querySelectorAll('#parts img[data-src]')];
+  im.forEach(i=>{ i.src = i.dataset.src; i.removeAttribute('data-src'); });
+  return Promise.race([Promise.all(im.map(i=>i.decode ? i.decode().catch(()=>{}) : 0)), new Promise(r=>setTimeout(r, 4000))]);
 }
 boot();
 </script>

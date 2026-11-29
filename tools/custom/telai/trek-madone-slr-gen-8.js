@@ -153,9 +153,9 @@ CUSTOM['telai/trek-madone-slr-gen-8'] = {
     const fm=new THREE.Mesh(new THREE.BoxGeometry(.045,.012,.014),F); fm.position.copy(lerp(G.rear,bbm,.12)).add(V(0,.018,-.06)); fm.rotation.z=Math.atan2(bbm.y-G.rear.y,bbm.x-G.rear.x); g.add(fm);
     const fm2=new THREE.Mesh(new THREE.BoxGeometry(.012,.04,.012),F); fm2.position.copy(G.front).add(V(-.016,.045,-.054)); g.add(fm2);
 
-    // gruppo CRANKSET vuoto (telaio venduto senza guarnitura) con i punti dei pedali
+    // guarnitura standard (il telaio si vende senza, ma la bici ha i pedali)
     const cs=new THREE.Group(); cs.name='CRANKSET'; cs.position.copy(G.bb); g.add(cs);
-    const a=.5; [[1,a,'R'],[-1,a+Math.PI,'L']].forEach(([sd,ang,side])=>attach(cs,'pedal_'+side,V(Math.cos(ang)*.17,Math.sin(ang)*.17,sd*.09)));
+    stdDrivetrain(g, cs, G.bb, G.rear, m);
     attach(g,'wheel_rear',G.rear); attach(g,'wheel_front',G.front);
     attach(g,'saddle',top.clone().add(V(0,.03)));
     attach(g,'stem',G.headT.clone().add(V(0,.03)));

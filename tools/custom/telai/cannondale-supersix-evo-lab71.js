@@ -158,10 +158,9 @@ CUSTOM['telai/cannondale-supersix-evo-lab71'] = {
     });
     cyl(front, .006, .118, m.dark, 12);                                         // perno passante (dentro le lame)
 
-    /* ---- guarnitura: telaio venduto senza, CRANKSET con i soli punti dei pedali ---- */
+    /* ---- guarnitura standard (il telaio si vende senza, ma la bici ha i pedali) ---- */
     const cs=new THREE.Group(); cs.name='CRANKSET'; cs.position.copy(bb); g.add(cs);
-    const ang=.5;
-    [[1,ang,'R'],[-1,ang+Math.PI,'L']].forEach(([sd,a,side])=>attach(cs,'pedal_'+side,V(Math.cos(a)*.17, Math.sin(a)*.17, sd*.09)));
+    stdDrivetrain(g, cs, bb, rear, m);
 
     attach(g,'wheel_rear',rear); attach(g,'wheel_front',front);
     attach(g,'saddle',A);

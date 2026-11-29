@@ -17,7 +17,7 @@ Componenti: `telai`, `manubri`, `pedali`, `ruote`, `sellini`. In più ci sono `g
 ### info.yml
 
 ```yaml
-marca: "Pinarello"        # "Base" per i componenti base del negozio
+marca: "Pinarello"        # solo prodotti di marca
 modello: "Dogma F"
 prezzo: 6500              # euro, IVA inclusa
 colori:                   # colori offerti per questo modello (nomi della tavolozza del sito)
@@ -32,7 +32,7 @@ colori:                   # colori offerti per questo modello (nomi della tavolo
 # gomma: gravel           # facoltativo, solo per le ruote: monta la gomma tassellata
 ```
 
-Dopo ogni modifica a un `info.yml` o alle foto: `python3 tools/genera-catalogo.py` (aggiorna `catalogo.json`, che è quello che il sito legge, e le miniature WebP in `foto/mini/`).
+Dopo ogni modifica a un `info.yml` o alle foto: `python3 tools/genera-catalogo.py` (aggiorna `catalogo.json`, che è quello che il sito legge, e le miniature JPEG in `foto/mini/`).
 
 ### Foto
 
@@ -66,8 +66,6 @@ Requisiti: `pip install "rembg[cpu]" pillow pyyaml` (al primo avvio scarica il m
 
 | Marca e modello | Cartella | Prezzo indicativo |
 |---|---|---|
-| Alluminio (base) | `telai/base-alluminio/` | 0 € |
-| Carbonio (base) | `telai/base-carbonio/` | 900 € |
 | Bianchi Specialissima RC | `telai/bianchi-specialissima-rc/` | 5200 € |
 | Cannondale SuperSix EVO LAB71 | `telai/cannondale-supersix-evo-lab71/` | 6000 € |
 | Canyon Ultimate CFR | `telai/canyon-ultimate-cfr/` | 4000 € |
@@ -83,9 +81,6 @@ Requisiti: `pip install "rembg[cpu]" pillow pyyaml` (al primo avvio scarica il m
 
 | Marca e modello | Cartella | Prezzo indicativo |
 |---|---|---|
-| Curvo (base) | `manubri/base-curvo/` | 120 € |
-| Piatto (base) | `manubri/base-piatto/` | 60 € |
-| Rialzato (base) | `manubri/base-rialzato/` | 70 € |
 | 3T Superergo Team | `manubri/3t-superergo-team/` | 280 € |
 | Deda Alanera DCR | `manubri/deda-alanera-dcr/` | 970 € |
 | Easton EC70 AX | `manubri/easton-ec70-ax/` | 170 € |
@@ -101,8 +96,6 @@ Requisiti: `pip install "rembg[cpu]" pillow pyyaml` (al primo avvio scarica il m
 
 | Marca e modello | Cartella | Prezzo indicativo |
 |---|---|---|
-| Ad aggancio (base) | `pedali/base-ad-aggancio/` | 90 € |
-| Flat (base) | `pedali/base-flat/` | 40 € |
 | Crankbrothers Candy 7 | `pedali/crankbrothers-candy-7/` | 180 € |
 | DMR Vault | `pedali/dmr-vault/` | 160 € |
 | Favero Assioma Duo (misuratore di potenza) | `pedali/favero-assioma-duo/` | 475 € |
@@ -118,9 +111,6 @@ Requisiti: `pip install "rembg[cpu]" pillow pyyaml` (al primo avvio scarica il m
 
 | Marca e modello | Cartella | Prezzo indicativo |
 |---|---|---|
-| Alto profilo (base) | `ruote/base-alto-profilo/` | 750 € |
-| Cerchio basso (base) | `ruote/base-cerchio-basso/` | 350 € |
-| Tassellate (base) | `ruote/base-tassellate/` | 420 € |
 | Bontrager Aeolus RSL 51 | `ruote/bontrager-aeolus-rsl-51/` | 2600 € |
 | Campagnolo Bora Ultra WTO 45 | `ruote/campagnolo-bora-ultra-wto-45/` | 3690 € |
 | DT Swiss ARC 1100 Dicut 50 | `ruote/dt-swiss-arc-1100-dicut-50/` | 2500 € |
@@ -136,9 +126,6 @@ Requisiti: `pip install "rembg[cpu]" pillow pyyaml` (al primo avvio scarica il m
 
 | Marca e modello | Cartella | Prezzo indicativo |
 |---|---|---|
-| Comfort (base) | `sellini/base-comfort/` | 50 € |
-| Racing (base) | `sellini/base-racing/` | 140 € |
-| Sport (base) | `sellini/base-sport/` | 60 € |
 | Brooks B17 (cuoio) | `sellini/brooks-b17/` | 150 € |
 | Ergon SR Pro | `sellini/ergon-sr-pro/` | 135 € |
 | Fabric Scoop | `sellini/fabric-scoop/` | 80 € |
