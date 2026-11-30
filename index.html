@@ -610,6 +610,7 @@ let ph = null; const phQueue = [];   // eventi in attesa che lo script di PostHo
 function track(ev, props={}){ log('debug', 'evento', ev, props); if(!POSTHOG.key || consent()==='no') return; ph ? ph.capture(ev, props) : phQueue.push([ev, props]); }
 // problema serio: va a PostHog come eccezione, con il diario e la bici configurata
 function report(kind, err){ log('error', kind, err); if(!POSTHOG.key || consent()==='no') return;
+  if((report.n = (report.n||0)+1) > 10) return;   // al massimo 10 errori per visita: un guasto ripetuto non consuma la quota gratuita
   const a = [err instanceof Error ? err : new Error(logText(err)), { kind, ...bikeProps(), recent_logs:LOGBUF.slice(-60) }];
   ph ? ph.captureException(...a) : phQueue.push(['$exc', a]); }
 function bikeProps(){
@@ -633,6 +634,7 @@ function startAnalytics(){
       api_host:POSTHOG.host, ui_host:'https://eu.posthog.com', defaults:'2025-05-24', person_profiles:'identified_only',
       persistence: yes ? 'localStorage+cookie' : 'memory',
       capture_pageview:false, capture_pageleave:true, autocapture:true,
+      rate_limiting:{ events_per_second:10, events_burst_limit:100 },   // tetto per visita (quota gratuita: 1 milione di eventi al mese)
       capture_heatmaps:true, capture_dead_clicks:true, capture_exceptions:true, capture_performance:{ web_vitals:true },
       disable_session_recording: !yes, enable_recording_console_log:true,
       session_recording:{ maskAllInputs:true, maskTextSelector:'.ph-mask' },
