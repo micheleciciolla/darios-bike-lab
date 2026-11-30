@@ -1,6 +1,9 @@
 <!doctype html>
 <html lang="it">
 <meta charset="utf-8">
+<!-- Sicurezza: GitHub Pages non permette intestazioni HTTP, quindi la politica sta qui. Un nuovo servizio esterno va aggiunto anche qui. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://eu-assets.i.posthog.com https://eu.posthog.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://eu-assets.i.posthog.com https://eu.posthog.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://eu-assets.i.posthog.com https://eu.posthog.com; connect-src 'self' blob: data: https://eu.i.posthog.com https://eu-assets.i.posthog.com https://eu.posthog.com https://api.emailjs.com https://cloudflare-dns.com; worker-src 'self' blob:; media-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Dario's Bike Lab</title>
 <link rel="icon" href="data:,">
@@ -508,10 +511,10 @@ footer.bot b{font-family:var(--f-display);font-style:italic;font-weight:400;colo
   <div class="wrap fbottom"><span data-i18n="foot.copy">© Dario's · P. IVA: Dario non vuole rivelarla ;(</span><span data-i18n="foot.prices">Prezzi indicativi, IVA inclusa. Il divertimento ce lo metti tu.</span><span><span data-i18n="foot.dog">Bassotto 3D:</span> <a href="https://sketchfab.com/3d-models/dachshund-sculpt-d3a7b645e89244939ba15c3141cf94d0">“Dachshund Sculpt”</a> <span data-i18n="foot.by">di</span> Angelina (@angelinart), <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></span><span><span data-i18n="foot.photos">Foto</span>: <a href="https://polyhaven.com/a/japanese_cedar_planks">Poly Haven</a> (CC0)</span><span id="ver">Software v0.0.8</span></div>
 </footer>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4.4.1/dist/email.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" integrity="sha384-CI3ELBVUz9XQO+97x6nwMDPosPR5XvsxW2ua7N1Xeygeh1IxtgqtCkGfQY9WWdHu" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js" integrity="sha384-wagZhIFgY4hD+7awjQjR4e2E294y6J2HSnd8eTNc15ZubTeQeVRZwhQJ+W6hnBsf" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js" integrity="sha384-fljlqkjWlmSFjkESkQvm77heIZpoWmXEOzlCA7kOpGUH+95Zk0yGfQieWM2q136E" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4.4.1/dist/email.min.js" integrity="sha384-SALc35EccAf6RzGw4iNsyj7kTPr33K7RoGzYu+7heZhT8s0GZouafRiCg1qy44AS" crossorigin="anonymous"></script>
 <script>
 /* ---------- Catalogo: componenti, prezzi e file 3D stanno in models/catalogo.json ---------- */
 const CFG = {

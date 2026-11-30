@@ -131,6 +131,14 @@ Diario tecnico (per capire cosa è successo quando qualcosa va storto):
 - `?debug=1` nell'indirizzo stampa in console anche i messaggi di debug e i log di PostHog; `darioLog()` nella console del browser scarica il diario in `darios-log.json`.
 - Chi ha un blocco pubblicità di solito blocca anche PostHog: per contarli servirebbe un proxy inverso sul proprio dominio.
 
+## Sicurezza
+
+- **Content Security Policy** (`<meta http-equiv="Content-Security-Policy">` in testa a `index.html`, perché GitHub Pages non permette intestazioni HTTP): script, stili, font e connessioni solo dal sito e dai servizi usati (cdnjs, jsDelivr, Google Fonts, PostHog UE, EmailJS, DNS di Cloudflare). Niente iframe, plugin o invio di moduli altrove. **Un nuovo servizio esterno va aggiunto lì**, altrimenti il browser lo blocca (in console: "violates the following Content Security Policy directive").
+- **Subresource Integrity**: three.js, OrbitControls, GLTFLoader ed EmailJS hanno l'impronta `sha384` (`integrity`): se il CDN servisse un file diverso, il browser non lo esegue. Cambiando versione di una libreria va ricalcolata: `curl -sL <url> | openssl dgst -sha384 -binary | openssl base64 -A`. Lo script di PostHog non ha versione fissa e non può averla.
+- **Referrer**: agli altri siti arriva solo il dominio, mai la pagina completa.
+- **Repository GitHub**: HTTPS obbligatorio sul sito, avvisi e aggiornamenti di sicurezza Dependabot, scansione dei segreti con blocco del push, segnalazione privata delle vulnerabilità, ramo `main` protetto da force push e cancellazione (anche per gli amministratori). Wiki e Projects disattivati.
+- Non si può fare su GitHub Pages: intestazioni HTTP vere (`X-Frame-Options`, `frame-ancestors`, HSTS personalizzato). Per averle servirebbe un proxy come Cloudflare davanti al sito.
+
 ## Email di conferma
 
 - Con `prova@prova.it` non parte nessuna email: il sito mostra solo l'anteprima.
