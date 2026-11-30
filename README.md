@@ -130,7 +130,8 @@ Diario tecnico (per capire cosa è successo quando qualcosa va storto):
 - Il sito tiene gli ultimi 200 messaggi (avvisi, errori, eventi, cambi di pagina) in memoria e nel browser (`localStorage`, chiave `darios-log`), quindi sopravvivono a un ricaricamento.
 - A ogni errore (JavaScript, catalogo, modello 3D, WebGL perso, lingua, invio email) PostHog riceve un'eccezione con gli ultimi 60 messaggi (`recent_logs`) e la bici configurata in quel momento: in PostHog → **Error tracking**.
 - `?debug=1` nell'indirizzo stampa in console anche i messaggi di debug e i log di PostHog; `darioLog()` nella console del browser scarica il diario in `darios-log.json`.
-- Chi ha un blocco pubblicità di solito blocca anche PostHog: per contarli servirebbe un proxy inverso sul proprio dominio.
+- **Proxy contro i blocchi pubblicità**: il sito non parla con `*.posthog.com` (che i blocchi pubblicità fermano) ma con `https://dario-bici.mikele-04.workers.dev`, un Cloudflare Worker gratuito (`tools/proxy/worker.js`) che inoltra script ed eventi al server UE di PostHog. Accetta eventi solo da `micheleciciolla.github.io` (e `localhost:8000` per le prove) e passa a PostHog l'IP del visitatore, così paese e città restano giusti. Per aggiornarlo: `cd tools/proxy && npx wrangler deploy` (serve `npx wrangler login` con l'account Cloudflare).
+- **Le prove automatiche non contano**: in PostHog i filtri "test account" (attivi di default in ogni grafico) escludono `HeadlessChrome` e `localhost`.
 
 ## Sicurezza
 

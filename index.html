@@ -2,7 +2,7 @@
 <html lang="it">
 <meta charset="utf-8">
 <!-- Sicurezza: GitHub Pages non permette intestazioni HTTP, quindi la politica sta qui. Un nuovo servizio esterno va aggiunto anche qui. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://eu-assets.i.posthog.com https://eu.posthog.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://eu-assets.i.posthog.com https://eu.posthog.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://eu-assets.i.posthog.com https://eu.posthog.com; connect-src 'self' blob: data: https://eu.i.posthog.com https://eu-assets.i.posthog.com https://eu.posthog.com https://api.emailjs.com https://cloudflare-dns.com; worker-src 'self' blob:; media-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://dario-bici.mikele-04.workers.dev https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://eu-assets.i.posthog.com https://eu.posthog.com; style-src 'self' 'unsafe-inline' https://dario-bici.mikele-04.workers.dev https://fonts.googleapis.com https://eu-assets.i.posthog.com https://eu.posthog.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://eu-assets.i.posthog.com https://eu.posthog.com; connect-src 'self' blob: data: https://dario-bici.mikele-04.workers.dev https://eu.i.posthog.com https://eu-assets.i.posthog.com https://eu.posthog.com https://api.emailjs.com https://cloudflare-dns.com; worker-src 'self' blob:; media-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Dario's Bike Lab</title>
@@ -602,7 +602,8 @@ window.addEventListener('unhandledrejection', e=>log('error', 'Promise non gesti
 /* ---------- Statistiche: PostHog (server UE) ----------
    Senza scelta: dati anonimi, senza cookie e senza registrazioni. "Accetto": cookie e registrazione della visita (moduli mascherati).
    "No grazie": PostHog non si carica. Senza chiave non si carica nulla. La chiave del progetto è pubblica per scelta di PostHog. */
-const POSTHOG = { key:'phc_zuiu2de98freC3oKgCCVTseVCc7dyUjeEaaWZZpLmLEs', host:'https://eu.i.posthog.com' };   // da https://eu.posthog.com → Settings → Project → Project API key
+// host: il nostro proxy su Cloudflare (tools/proxy), così i blocchi pubblicità non fermano le statistiche
+const POSTHOG = { key:'phc_zuiu2de98freC3oKgCCVTseVCc7dyUjeEaaWZZpLmLEs', host:'https://dario-bici.mikele-04.workers.dev' };   // chiave: eu.posthog.com → Settings → Project
 const CONSENT_KEY = 'darios-consent';
 const consent = () => { try{ return localStorage.getItem(CONSENT_KEY); }catch(e){ return null; } };   // 'si' | 'no' | null
 let ph = null; const phQueue = [];   // eventi in attesa che lo script di PostHog arrivi
@@ -624,7 +625,7 @@ function trackView(v){
 function startAnalytics(){
   if(!POSTHOG.key || consent()==='no' || ph || startAnalytics.busy) return; startAnalytics.busy = true;
   const s = document.createElement('script'); s.async = true; s.crossOrigin = 'anonymous';
-  s.src = POSTHOG.host.replace('.i.posthog.com', '-assets.i.posthog.com') + '/static/array.js';
+  s.src = POSTHOG.host + '/static/array.js';
   s.onerror = () => { startAnalytics.busy = false; log('warn', 'PostHog non caricato (blocco pubblicità?)'); };
   s.onload = () => {
     const yes = consent()==='si';
