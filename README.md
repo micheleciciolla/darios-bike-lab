@@ -8,6 +8,7 @@ Sito statico (un solo `index.html`) in cui il cliente sceglie tipo di bici (cors
 
 ```
 index.html                     il sito (Dario's, San Felice Circeo)
+ARCHITETTURA.md                statistiche, proxy, diario degli errori, sicurezza, quote: come sono collegati e come gestirli
 img/
   legno.jpg                    doghe di cedro della fascia "Scegli la tua bici" (Poly Haven, CC0)
   dario.jpg                    foto di Dario nella pagina Contatti
@@ -30,6 +31,7 @@ tools/
   email-template.html          template da incollare in EmailJS per l'email di conferma
   run.js, gen-*.js, gen.html   generatore dei modelli 3D procedurali attuali
   foto/                        foto del negozio usate come quadri nella stanza 3D
+  proxy/                       Cloudflare Worker che inoltra le statistiche a PostHog (worker.js, wrangler.toml)
 ```
 
 ## Lingue
@@ -104,6 +106,8 @@ Attenzione: sovrascrive i `.glb` in `models/`, compresi quelli consegnati dal gr
 - Telefono ed email del negozio sono ancora segnaposto (`[TELEFONO]`, `[EMAIL]`).
 
 ## Statistiche, mappe di calore e diario degli errori
+
+Come è costruito e come gestirlo (account, impostazioni, prove, problemi già visti): [`ARCHITETTURA.md`](ARCHITETTURA.md).
 
 Il sito usa [PostHog](https://posthog.com) (server UE, gratuito fino a 1 milione di eventi e 5.000 registrazioni al mese). Finché `POSTHOG.key` in `index.html` è vuota non si carica nulla e il banner non compare.
 
