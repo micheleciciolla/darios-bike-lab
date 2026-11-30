@@ -660,6 +660,8 @@ document.getElementById('consentOpen').addEventListener('click', e=>{ e.preventD
 /* ---------- UI ---------- */
 const views =['home','config','checkout','done','cantiere','contatti'];
 function go(v){
+  const was = views.find(x=>!document.getElementById('view-'+x).hidden);
+  if((was==='config' || was==='checkout') && v!=='config' && v!=='checkout') stageSummary();
   views.forEach(x=>document.getElementById('view-'+x).hidden = x!==v);
   trackView(v);
   if(v!=='cantiere' && v!=='contatti' && PAGES[location.hash.slice(1)]){ try{ history.replaceState(null,'',location.pathname+location.search); }catch(e){} }
@@ -999,10 +1001,12 @@ function init3D(){
     controls.maxPolarAngle = Math.PI/2 - 0.05; controls.enablePan=false;
   } else camera.lookAt(...TARGET);
   spinning = !reduce; document.getElementById('bSpin').setAttribute('aria-pressed', spinning);
-  new ResizeObserver(onResize).observe(stage); onResize();
+  new ResizeObserver(onResize).observe(stage); onResize(); watchStage();
   // disegna solo quando il modellino è sullo schermo (home, pagine e checkout sotto la piega non costano nulla)
   new IntersectionObserver(es=>{ stageOn = es[es.length-1].isIntersecting; }).observe(stage);
-  const tick = ()=>{ requestAnimationFrame(tick); if(!stageOn) return;
+  let last = performance.now();
+  const tick = ()=>{ requestAnimationFrame(tick); const now = performance.now(), dt = now-last; last = now; if(!stageOn) return;
+    if(dt < 1000) S3D.visibleMs += dt;   // tempo con il 3D sullo schermo (salti lunghi = scheda in background)
     if(spinning){
       turn.rotation.y += 0.005;                       // pedana che gira
       wheels.forEach(w=>w.rotation.z -= 0.03);        // ruote
@@ -1016,6 +1020,56 @@ function init3D(){
 }
 let stageOn = false;
 let glIsLost = false;
+
+/* ---------- Cosa fa il cliente nel 3D: giri, zoom, clic (con la parte colpita) ----------
+   I gesti si raccolgono e partono a gruppi dopo 2 s di pausa; il riepilogo parte uscendo dal configuratore. */
+const S3D = { visibleMs:0, gestures:0, rotateDeg:0, zoomIn:0, zoomOut:0, clicks:0, minDist:9, first:false };
+let gest = null, gestT = 0;
+const camPolar = () => { const v = camera.position.clone().sub(controls.target); return { d:v.length(), az:Math.atan2(v.x, v.z), po:Math.acos(Math.max(-1, Math.min(1, v.y/v.length()))) }; };
+function firstTouch(kind){ if(S3D.first) return; S3D.first = true; track('stage_first_interaction', { kind, after_s:Math.round(S3D.visibleMs/1000) }); }
+function watchStage(){
+  if(!controls) return;
+  let g0 = null;
+  controls.addEventListener('start', ()=>{ g0 = { ...camPolar(), t:performance.now() }; });
+  controls.addEventListener('end', ()=>{ if(!g0) return; const g1 = camPolar();
+    let da = Math.abs(g1.az-g0.az); if(da > Math.PI) da = 2*Math.PI-da;
+    const deg = Math.round((da + Math.abs(g1.po-g0.po)) * 180/Math.PI), dd = g1.d-g0.d;
+    if(deg < 2 && Math.abs(dd) < .02){ g0 = null; return; }   // tocco senza movimento: lo conta il clic
+    gest = gest || { rotate_deg:0, zoom_in:0, zoom_out:0, gestures:0, ms:0 };
+    gest.gestures++; gest.rotate_deg += deg; gest.ms += Math.round(performance.now()-g0.t);
+    if(dd < -.02) gest.zoom_in++; if(dd > .02) gest.zoom_out++;
+    S3D.gestures++; S3D.rotateDeg += deg; if(dd < -.02) S3D.zoomIn++; if(dd > .02) S3D.zoomOut++; S3D.minDist = Math.min(S3D.minDist, g1.d);
+    firstTouch(deg >= 2 ? 'rotate' : 'zoom'); g0 = null;
+    clearTimeout(gestT); gestT = setTimeout(flushGest, 2000);
+  });
+  // clic: pressione breve senza trascinare; il raggio dice cosa c'era sotto il dito
+  const el = renderer.domElement; let down = null;
+  el.addEventListener('pointerdown', e=>{ down = { x:e.clientX, y:e.clientY, t:performance.now() }; });
+  el.addEventListener('pointerup', e=>{ if(!down) return; const moved = Math.hypot(e.clientX-down.x, e.clientY-down.y), ms = performance.now()-down.t; down = null;
+    if(moved > 6 || ms > 600) return;
+    S3D.clicks++; firstTouch('click'); track('stage_click', { ...stageHit(e), view:views.find(v=>!document.getElementById('view-'+v).hidden), bike_type:state.type });
+  });
+}
+function stageHit(e){
+  const r = renderer.domElement.getBoundingClientRect(), rc = new THREE.Raycaster();
+  rc.setFromCamera(new THREE.Vector2((e.clientX-r.left)/r.width*2-1, -(e.clientY-r.top)/r.height*2+1), camera);
+  const hit = rc.intersectObjects(scene.children, true).find(h=>h.object.visible && h.object.isMesh);
+  if(!hit) return { target:'empty' };
+  let n = hit.object, part = null, onBike = false, onTurn = false, onDog = false;
+  for(let o = n; o; o = o.parent){ if(!part && o.userData.part) part = o.userData.part; if(o===bike) onBike = true; if(o===turn) onTurn = true; if(o===dogStatic) onDog = true; }
+  if(onDog) return { target:'dog' };
+  if(onBike) return { target:'bike', part:part==='tire' ? 'wheels' : part, option:part && state.opt[part==='tire' ? 'wheels' : part] };
+  if(part) return { target:'display_bike', part:part==='tire' ? 'wheels' : part };   // bici esposte nel negozio
+  if(onTurn) return { target:'turntable' };
+  return { target:'shop', object:(n.name || (n.parent && n.parent.name) || '').slice(0,60) };
+}
+function flushGest(){ clearTimeout(gestT); if(!gest) return; track('stage_interaction', { ...gest, distance:+camPolar().d.toFixed(2), bike_type:state.type }); gest = null; }
+function stageSummary(){
+  flushGest(); if(!S3D.visibleMs || S3D.sent === Math.round(S3D.visibleMs/1000)) return; S3D.sent = Math.round(S3D.visibleMs/1000);
+  track('stage_summary', { visible_s:S3D.sent, gestures:S3D.gestures, rotate_deg:S3D.rotateDeg, zoom_in:S3D.zoomIn, zoom_out:S3D.zoomOut, clicks:S3D.clicks,
+    closest:S3D.minDist < 9 ? +S3D.minDist.toFixed(2) : null, interacted:S3D.first, spin_on:spinning });
+}
+addEventListener('pagehide', stageSummary);
 function glLost(on){ if(on) report('webgl_lost', new Error('Contesto WebGL perso')); else log('warn', 'Contesto WebGL ripristinato');
   glIsLost = on; let el=document.getElementById('glLost');
   if(!on){ if(el) el.remove(); return; }
@@ -1072,7 +1126,7 @@ function loadModel(path, track){
 }
 // Clona il modello; i materiali "COLOR" diventano ricolorabili e finiscono in colorMats[key]
 function instance(src, key, colorMats){
-  const o = src.clone(true);
+  const o = src.clone(true); o.userData.part = key;   // per sapere quale parte si clicca nel 3D
   o.traverse(n=>{ if(n.isMesh){ n.castShadow = true; n.receiveShadow = true;
     if(n.material && n.material.name==='COLOR'){ n.material = n.material.clone(); (colorMats[key] = colorMats[key] || []).push(n.material); } } });
   return o;
