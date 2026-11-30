@@ -178,7 +178,7 @@
  "page.privacy.fun": "I tuoi dati li custodiamo meglio delle chiavi del lucchetto. Che, a proposito, non troviamo da martedì.",
  "page.privacy.hook": "Una barzelletta invece la raccontiamo a tutti, senza consenso informato:",
  "page.cookie.title": "Cookie",
- "page.cookie.fun": "Usiamo solo i cookie tecnici necessari. Quelli al cioccolato li ha finiti Dario stamattina.",
+ "page.cookie.fun": "Usiamo i cookie tecnici necessari e, solo se accetti, quello delle statistiche (PostHog). Quelli al cioccolato li ha finiti Dario stamattina.",
  "page.cookie.hook": "Al posto dei biscotti, ti offriamo una barzelletta:",
  "page.termini.title": "Termini e condizioni",
  "page.termini.fun": "Art. 1: chi rompe paga. Art. 2: chi buca ripara. Art. 3: chi arriva primo in cima offre il caffè a tutti.",
@@ -188,5 +188,10 @@
  "page.note-legali.hook": "Nel frattempo, sentenza inappellabile: barzelletta!",
  "hero.text": "Scegli telaio, manubrio, pedali, ruote e sellino.<br>Ruota la bici in 3D, cambia ogni colore e guarda il prezzo aggiornarsi mentre la costruisci.<br>Paghi metà ora e metà alla consegna, e la ritiri in negozio montata e regolata su di te.<br>E se fai la brava o il bravo, ti diamo anche un cioccolatino senza glutine.",
  "zoom.open": "Ingrandisci la foto: {name}",
- "err.glLost": "Il modellino 3D si è fermato (memoria piena). Tocca per ricaricarlo."
+ "err.glLost": "Il modellino 3D si è fermato (memoria piena). Tocca per ricaricarlo.",
+ "consent.title": "Statistiche",
+ "consent.text": "Per migliorare il sito usiamo PostHog, con server in Europa: da quale paese arrivi, che pagine apri e cosa scegli nel configuratore. Se accetti salviamo anche un cookie e registriamo la visita, con i dati dei moduli sempre nascosti. Finché non scegli contiamo solo dati anonimi, senza cookie; con «No grazie» nessun dato.",
+ "consent.yes": "ACCETTO",
+ "consent.no": "NO GRAZIE",
+ "consent.manage": "Preferenze statistiche"
 }

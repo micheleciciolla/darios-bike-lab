@@ -178,7 +178,7 @@
  "page.privacy.fun": "We look after your data better than the keys to the bike lock. Which, now you mention it, we haven't seen since Tuesday.",
  "page.privacy.hook": "Jokes, however, we share with everyone, no informed consent required:",
  "page.cookie.title": "Cookies",
- "page.cookie.fun": "We only use strictly necessary technical cookies. Dario polished off the chocolate ones this morning.",
+ "page.cookie.fun": "We use strictly necessary technical cookies and, only if you accept, the analytics one (PostHog). Dario polished off the chocolate ones this morning.",
  "page.cookie.hook": "Instead of a biscuit, have a joke:",
  "page.termini.title": "Terms and conditions",
  "page.termini.fun": "Art. 1: you break it, you pay for it. Art. 2: you puncture it, you fix it. Art. 3: first to the top buys everyone a coffee.",
@@ -188,5 +188,10 @@
  "page.note-legali.hook": "In the meantime, final ruling, no appeal: a joke!",
  "hero.text": "Choose your frame, handlebar, pedals, wheels and saddle.<br>Spin the bike in 3D, change every colour and watch the price update as you build it.<br>Pay half now and half on delivery, then collect it from the shop, assembled and set up just for you.<br>And if you behave, we'll even throw in a gluten-free chocolate.",
  "zoom.open": "Enlarge photo: {name}",
- "err.glLost": "The 3D model stopped (out of memory). Tap to reload it."
+ "err.glLost": "The 3D model stopped (out of memory). Tap to reload it.",
+ "consent.title": "Analytics",
+ "consent.text": "To improve the site we use PostHog, with servers in Europe: which country you visit from, which pages you open and what you pick in the configurator. If you accept, we also set a cookie and record the visit, with form fields always hidden. Until you choose we only count anonymous data, without cookies; with “No thanks”, nothing at all.",
+ "consent.yes": "ACCEPT",
+ "consent.no": "NO THANKS",
+ "consent.manage": "Analytics preferences"
 }

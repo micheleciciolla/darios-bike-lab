@@ -1,6 +1,6 @@
 # Configuratore bici 3D
 
-Sito: **https://micheleciciolla.github.io/darios-bike-lab/** · versione **v0.0.7** (ultima riga del footer: "Software v0.0.7")
+Sito: **https://micheleciciolla.github.io/darios-bike-lab/** · versione **v0.0.8** (ultima riga del footer: "Software v0.0.8")
 
 Sito statico (un solo `index.html`) in cui il cliente sceglie tipo di bici (corsa, gravel, città), telaio, manubrio, pedali, ruote e sellino, con marca, modello e colore. La bici si vede in 3D su una pedana girevole dentro un negozio ricostruito, il prezzo si aggiorna in tempo reale, poi ci sono un pagamento simulato (metà ora, metà al ritiro in negozio) e l'email di conferma. Il sito è in sei lingue (italiano, inglese, francese, tedesco, spagnolo, russo) e c'è una pagina Contatti in cui Dario si presenta.
 
@@ -55,7 +55,7 @@ tools/
 
 ## Prestazioni
 
-- I modelli 3D (bici, stanza, bassotto, bici esposte) si scaricano solo quando si apre il configuratore, o appena si punta un bottone che ci porta. La home pesa circa 0,25 MB.
+- I modelli 3D (bici, stanza, bassotto, bici esposte) si scaricano solo quando si apre il configuratore, o appena si punta un bottone che ci porta. La home pesa circa 0,25 MB, più circa 130 KB di PostHog (se attivo), che si scarica dopo il resto della pagina.
 - Ordine di caricamento nel configuratore: prima bici e stanza in parallelo (con "In caricamento… N%"), poi le miniature dei prodotti, poi bassotto e bici esposte. Le dimensioni dei .glb per la percentuale sono in `catalogo.json` (`sizes`).
 - Telefoni, tablet e connessioni lente (modalità `LITE`): risoluzione massima 1,5×, ombre più leggere e niente bici esposte (circa 7 MB di modelli invece di 20).
 - Memoria: oltre ai modelli in scena ne restano in memoria al massimo 8 (telefono) o 16 (computer); gli altri vengono liberati. Se iOS toglie il contesto WebGL compare un bottone per ricaricare.
@@ -102,6 +102,34 @@ Attenzione: sovrascrive i `.glb` in `models/`, compresi quelli consegnati dal gr
 - I prezzi sono indicativi e vanno verificati con i listini dei fornitori.
 - I modelli 3D riproducono la forma tipica di ogni componente, senza loghi.
 - Telefono ed email del negozio sono ancora segnaposto (`[TELEFONO]`, `[EMAIL]`).
+
+## Statistiche, mappe di calore e diario degli errori
+
+Il sito usa [PostHog](https://posthog.com) (server UE, gratuito fino a 1 milione di eventi e 5.000 registrazioni al mese). Finché `POSTHOG.key` in `index.html` è vuota non si carica nulla e il banner non compare.
+
+Per attivarlo:
+1. Crea un account su **eu.posthog.com** (scegli il server europeo) e un progetto per il sito.
+2. In **Settings → Project** copia la **Project API key** (`phc_…`) e mettila in `POSTHOG.key` (è pubblica per scelta di PostHog, si può committare).
+3. Sempre nelle impostazioni del progetto: attiva **Session replay** (registrazioni), **Heatmaps** e **Exception autocapture**; in **Authorized URLs** metti `https://micheleciciolla.github.io`; in **Toolbar** abilita lo stesso dominio per vedere le mappe di calore sopra il sito.
+
+Consenso (banner in basso, sei lingue; si riapre da "Preferenze statistiche" nel footer):
+- **Nessuna scelta**: eventi anonimi senza cookie (ogni visita è un visitatore nuovo), niente registrazioni.
+- **Accetto**: cookie di PostHog, visitatore riconosciuto tra una visita e l'altra, registrazione della visita. I campi dei moduli e i testi con nome ed email (classe `ph-mask`) sono sempre mascherati.
+- **No grazie**: PostHog non si carica più e i suoi cookie vengono cancellati.
+
+Cosa si vede in PostHog:
+- **Web analytics**: paesi e città, dispositivi, lingue, da dove arrivano, pagine viste. Ogni schermata del sito conta come pagina: `/home`, `/config`, `/checkout`, `/done`, `/contatti`, `/faq`…
+- **Percorsi e funnel**: costruisci un funnel `home → config → checkout → done` o usa **Paths** per vedere dove abbandonano.
+- **Mappe di calore** di clic e scorrimento, clic a vuoto ("dead clicks") e clic ripetuti per rabbia.
+- **Registrazioni** delle visite, solo con consenso, con la console del browser.
+- **Web vitals** (velocità percepita) ed **errori JavaScript** con lo stack.
+- Eventi propri: `bike_type_selected` (`type`, `from`), `part_selected` (`part`, `option`, `brand`, `model`, `price`), `color_selected`, `photo_zoomed`, `camera_view`, `spin_toggled`, `language_changed`, `joke_shown`, `model_3d_ready` (`ms` di caricamento del 3D), `demo_data_filled`, `checkout_invalid` (`fields` sbagliati), `email_rejected`, `order_completed` (tipo, totale, acconto, ogni parte con colore), `summary_email` (`result`), `configure_another`, `consent_set`. Su ogni evento: `lang`, `lite` (modalità telefono), `app_version`. Nome, email e indirizzo non vengono mai inviati.
+
+Diario tecnico (per capire cosa è successo quando qualcosa va storto):
+- Il sito tiene gli ultimi 200 messaggi (avvisi, errori, eventi, cambi di pagina) in memoria e nel browser (`localStorage`, chiave `darios-log`), quindi sopravvivono a un ricaricamento.
+- A ogni errore (JavaScript, catalogo, modello 3D, WebGL perso, lingua, invio email) PostHog riceve un'eccezione con gli ultimi 60 messaggi (`recent_logs`) e la bici configurata in quel momento: in PostHog → **Error tracking**.
+- `?debug=1` nell'indirizzo stampa in console anche i messaggi di debug e i log di PostHog; `darioLog()` nella console del browser scarica il diario in `darios-log.json`.
+- Chi ha un blocco pubblicità di solito blocca anche PostHog: per contarli servirebbe un proxy inverso sul proprio dominio.
 
 ## Email di conferma
 

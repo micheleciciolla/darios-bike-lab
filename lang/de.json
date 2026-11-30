@@ -178,7 +178,7 @@
  "page.privacy.fun": "Deine Daten hüten wir besser als den Schlüssel vom Fahrradschloss. Den suchen wir übrigens seit Dienstag.",
  "page.privacy.hook": "Einen Witz erzählen wir dagegen allen, ganz ohne Einwilligungserklärung:",
  "page.cookie.title": "Cookies",
- "page.cookie.fun": "Wir verwenden nur technisch notwendige Cookies. Die mit Schokolade hat Dario heute Morgen aufgegessen.",
+ "page.cookie.fun": "Wir verwenden technisch notwendige Cookies und, nur wenn du zustimmst, das Statistik-Cookie (PostHog). Die mit Schokolade hat Dario heute Morgen aufgegessen.",
  "page.cookie.hook": "Statt Keksen gibt's von uns einen Witz:",
  "page.termini.title": "AGB",
  "page.termini.fun": "§ 1: Wer kaputt macht, zahlt. § 2: Wer einen Platten hat, flickt. § 3: Wer zuerst oben ist, gibt allen einen Kaffee aus.",
@@ -188,5 +188,10 @@
  "page.note-legali.hook": "Bis dahin ein unanfechtbares Urteil: ein Witz!",
  "hero.text": "Wähle Rahmen, Lenker, Pedale, Laufräder und Sattel.<br>Dreh das Rad in 3D, ändere jede Farbe und sieh zu, wie sich der Preis beim Zusammenbauen aktualisiert.<br>Du zahlst die Hälfte jetzt und die andere bei der Übergabe und holst es fertig montiert und auf dich eingestellt im Laden ab.<br>Und wenn du brav bist, gibt's sogar eine glutenfreie Praline dazu.",
  "zoom.open": "Foto vergrößern: {name}",
- "err.glLost": "Das 3D-Modell ist stehen geblieben (Speicher voll). Tippen zum Neuladen."
+ "err.glLost": "Das 3D-Modell ist stehen geblieben (Speicher voll). Tippen zum Neuladen.",
+ "consent.title": "Statistik",
+ "consent.text": "Um die Website zu verbessern, nutzen wir PostHog mit Servern in Europa: aus welchem Land du kommst, welche Seiten du öffnest und was du im Konfigurator wählst. Wenn du zustimmst, setzen wir außerdem ein Cookie und zeichnen den Besuch auf, Formularfelder bleiben dabei immer verborgen. Solange du nichts wählst, zählen wir nur anonyme Daten ohne Cookies; mit „Nein danke“ gar nichts.",
+ "consent.yes": "ZUSTIMMEN",
+ "consent.no": "NEIN DANKE",
+ "consent.manage": "Statistik-Einstellungen"
 }

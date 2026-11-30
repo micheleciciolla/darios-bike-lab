@@ -164,6 +164,12 @@ details.part > .optgrid, details.part > .sw{margin-top:12px}
 .zoom:hover,.zoom:focus-visible{background:var(--wood-lt);color:var(--ink);border-color:var(--wood-lt)}
 .lightbox{position:fixed;inset:0;z-index:60;background:rgba(10,10,10,.92);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:56px 16px 24px}
 .lightbox[hidden]{display:none}
+/* banner delle statistiche: in basso, sopra tutto tranne la lente */
+.consent{position:fixed;left:0;right:0;bottom:0;z-index:50;background:var(--ink-2);border-top:1px solid var(--wood-lt);box-shadow:0 -14px 30px rgba(0,0,0,.5);display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;padding:16px max(16px, env(safe-area-inset-right, 0px)) calc(16px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px))}
+.consent[hidden]{display:none}
+.consent p{margin:0;flex:1 1 420px;font-size:15px;color:#E2E2E2}
+.consent b{font-family:var(--f-display);color:var(--paper);margin-right:6px}
+.consent .actions{display:flex;flex-wrap:wrap;gap:10px}
 .lightbox img{max-width:min(1400px,100%);max-height:calc(100vh - 140px);object-fit:contain;background:#FFF;padding:16px;box-sizing:border-box}
 .lightbox p{margin:0;color:var(--paper);font-family:var(--f-display);font-style:italic;font-size:20px;text-align:center}
 .lightbox .close{position:absolute;top:12px;right:16px;min-height:44px;padding:0 16px;background:var(--paper);color:var(--ink);border:0;cursor:pointer;font-family:var(--f-display);font-size:15px}
@@ -399,7 +405,7 @@ footer.bot b{font-family:var(--f-display);font-style:italic;font-weight:400;colo
         </form>
       </div>
       <aside class="summary" aria-label="Riepilogo ordine" data-i18n-aria="co.sumAria">
-        <h3 id="sumTitle">LA TUA BICI</h3>
+        <h3 id="sumTitle" class="ph-mask">LA TUA BICI</h3>
         <div id="sumStage" class="sumstage"></div>
         <p class="pickup" data-i18n="co.pickup">Ritiro in negozio: Viale Tommaso Tittoni, San Felice Circeo. Paghi metà ora e l'altra metà alla consegna.</p>
         <table id="sumTable"></table>
@@ -449,6 +455,11 @@ footer.bot b{font-family:var(--f-display);font-style:italic;font-weight:400;colo
   </div>
 </div>
 
+<div class="consent" id="consent" hidden role="region" aria-labelledby="consentTitle" data-i18n-aria="consent.title">
+  <p><b id="consentTitle" data-i18n="consent.title">Statistiche</b> <span data-i18n="consent.text"></span></p>
+  <div class="actions"><button type="button" class="btn btn-solid" id="consentYes" data-i18n="consent.yes">ACCETTO</button><button type="button" class="btn btn-ghost" id="consentNo" data-i18n="consent.no">NO GRAZIE</button></div>
+</div>
+
 <!-- DONE -->
 <section id="view-done" hidden>
   <div class="wrap">
@@ -457,19 +468,19 @@ footer.bot b{font-family:var(--f-display);font-style:italic;font-weight:400;colo
       <div style="display:flex;flex-direction:column;gap:18px">
         <span class="eyebrow" data-i18n="done.eyebrow">Ordine confermato</span>
         <h2 class="disp" data-i18n="done.title">GRAZIE!<br><span>LA TUA BICI SARÀ PRESTO IN OFFICINA.</span></h2>
-        <p style="margin:0;color:#E2E2E2;font-size:18px" id="doneText"></p>
+        <p style="margin:0;color:#E2E2E2;font-size:18px" id="doneText" class="ph-mask"></p>
         <p class="note" data-i18n="done.note">Questo è un prototipo: l'email a destra è un'anteprima. In un sito reale la invierebbe il server al momento del pagamento.</p>
         <div class="actions"><button class="btn btn-solid" id="again" data-i18n="done.again">CONFIGURA UN'ALTRA BICI</button></div>
       </div>
       <div class="mail" aria-label="Anteprima email di conferma" data-i18n-aria="mail.aria">
         <div class="mh">
           <div><b data-i18n="mail.from">Da</b> Dario's &lt;ordini@[tuodominio].it&gt;</div>
-          <div><b data-i18n="mail.to">A</b> <span id="mTo"></span></div>
+          <div><b data-i18n="mail.to">A</b> <span id="mTo" class="ph-mask"></span></div>
           <div><b data-i18n="mail.subj">Oggetto</b> <span id="mSubj"></span></div>
         </div>
         <div class="mb">
           <div class="mlogo"><span style="background:#fff;display:grid;place-items:center;width:34px;height:34px"><svg width="28" height="22" aria-hidden="true"><use href="#pedal"/></svg></span><span>DARIO'S</span></div>
-          <p id="mHello"></p>
+          <p id="mHello" class="ph-mask"></p>
           <p data-i18n="mail.intro">Abbiamo ricevuto il tuo ordine. Ecco la bici che hai disegnato:</p>
           <img id="mImg" alt="Anteprima della bici configurata" data-i18n-alt="mail.imgAlt">
           <table id="mTable"></table>
@@ -492,9 +503,9 @@ footer.bot b{font-family:var(--f-display);font-style:italic;font-weight:400;colo
     </div>
     <nav class="fcol" aria-label="Negozio" data-i18n-aria="foot.shop"><h4 data-i18n="foot.shop">Negozio</h4><a href="#chi-siamo" data-i18n="page.chi-siamo.title">Chi siamo</a><a href="#dove-siamo" data-i18n="page.dove-siamo.title">Dove siamo</a><a href="#orari" data-i18n="page.orari.title">Orari di apertura</a></nav>
     <nav class="fcol" aria-label="Assistenza" data-i18n-aria="foot.help"><h4 data-i18n="foot.help">Assistenza</h4><a href="#contatti" data-i18n="page.contatti.title">Contatti</a><a href="#garanzia" data-i18n="page.garanzia.title">Garanzia</a><a href="#faq" data-i18n="page.faq.title">Domande frequenti</a></nav>
-    <nav class="fcol" aria-label="Informazioni legali" data-i18n-aria="foot.legalAria"><h4 data-i18n="foot.legal">Legale</h4><a href="#privacy" data-i18n="page.privacy.title">Privacy</a><a href="#cookie" data-i18n="page.cookie.title">Cookie</a><a href="#termini" data-i18n="page.termini.title">Termini e condizioni</a><a href="#note-legali" data-i18n="page.note-legali.title">Note legali</a></nav>
+    <nav class="fcol" aria-label="Informazioni legali" data-i18n-aria="foot.legalAria"><h4 data-i18n="foot.legal">Legale</h4><a href="#privacy" data-i18n="page.privacy.title">Privacy</a><a href="#cookie" data-i18n="page.cookie.title">Cookie</a><a href="#termini" data-i18n="page.termini.title">Termini e condizioni</a><a href="#note-legali" data-i18n="page.note-legali.title">Note legali</a><a href="#" id="consentOpen" hidden data-i18n="consent.manage">Preferenze statistiche</a></nav>
   </div>
-  <div class="wrap fbottom"><span data-i18n="foot.copy">© Dario's · P. IVA: Dario non vuole rivelarla ;(</span><span data-i18n="foot.prices">Prezzi indicativi, IVA inclusa. Il divertimento ce lo metti tu.</span><span><span data-i18n="foot.dog">Bassotto 3D:</span> <a href="https://sketchfab.com/3d-models/dachshund-sculpt-d3a7b645e89244939ba15c3141cf94d0">“Dachshund Sculpt”</a> <span data-i18n="foot.by">di</span> Angelina (@angelinart), <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></span><span><span data-i18n="foot.photos">Foto</span>: <a href="https://polyhaven.com/a/japanese_cedar_planks">Poly Haven</a> (CC0)</span><span>Software v0.0.7</span></div>
+  <div class="wrap fbottom"><span data-i18n="foot.copy">© Dario's · P. IVA: Dario non vuole rivelarla ;(</span><span data-i18n="foot.prices">Prezzi indicativi, IVA inclusa. Il divertimento ce lo metti tu.</span><span><span data-i18n="foot.dog">Bassotto 3D:</span> <a href="https://sketchfab.com/3d-models/dachshund-sculpt-d3a7b645e89244939ba15c3141cf94d0">“Dachshund Sculpt”</a> <span data-i18n="foot.by">di</span> Angelina (@angelinart), <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></span><span><span data-i18n="foot.photos">Foto</span>: <a href="https://polyhaven.com/a/japanese_cedar_planks">Poly Haven</a> (CC0)</span><span id="ver">Software v0.0.8</span></div>
 </footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -537,7 +548,7 @@ async function loadLang(code){
   document.getElementById('langFlag').innerHTML = cur.querySelector('svg').outerHTML; document.getElementById('langCode').textContent = code.toUpperCase();
   btn.setAttribute('aria-label', t('lang.label')+': '+cur.textContent);
   document.querySelectorAll('.langmenu [data-lang]').forEach(b => b.setAttribute('aria-checked', b.dataset.lang===code));
-  jokes = null;
+  jokes = null; if(ph) ph.register({ lang:code });
 }
 const eur = n => new Intl.NumberFormat(LANGS[LANG],{style:'currency',currency:'EUR',maximumFractionDigits:0}).format(n);
 const typeName = k => t(`type.${k}.name`);
@@ -565,10 +576,89 @@ function lines(){
 const totalPrice = () => lines().reduce((s,l)=>s+l.price,0);
 function defaultTotal(t){ const d=CFG.defaults[t]; return CFG.types[t].base + CFG.parts.reduce((s,p)=>s+optOf(p.key,d.opt[p.key]).price+colorById(d.col[p.key]).price,0); }
 
+/* ---------- Diario tecnico: ultimi 200 messaggi in memoria e nel browser; partono solo insieme a un errore ----------
+   ?debug=1 nell'indirizzo stampa anche i messaggi "debug" in console; darioLog() in console scarica il diario. */
+const DEBUG = new URLSearchParams(location.search).has('debug');
+const LOG_KEY = 'darios-log', LOG_MAX = 200;
+const LOGBUF = (()=>{ try{ return JSON.parse(localStorage.getItem(LOG_KEY)) || []; }catch(e){ return []; } })();
+const conOrig = { log:console.log, warn:console.warn, error:console.error };
+const logText = x => x instanceof Error ? `${x.name}: ${x.message}` : typeof x==='object' ? (()=>{ try{ return JSON.stringify(x); }catch(e){ return String(x); } })() : String(x);
+let logSaveT = 0;
+function log(level, ...args){
+  let view; try{ view = views.find(v=>!document.getElementById('view-'+v).hidden); }catch(e){}
+  LOGBUF.push({ t:new Date().toISOString(), level, view, msg:args.map(logText).join(' ').slice(0,500) });
+  if(LOGBUF.length > LOG_MAX) LOGBUF.splice(0, LOGBUF.length-LOG_MAX);
+  clearTimeout(logSaveT); logSaveT = setTimeout(()=>{ try{ localStorage.setItem(LOG_KEY, JSON.stringify(LOGBUF)); }catch(e){} }, 500);
+  if(level!=='debug' || DEBUG) (conOrig[level]||conOrig.log).call(console, '[darios]', ...args);
+}
+console.warn = (...a)=>{ log('warn', ...a); }; console.error = (...a)=>{ log('error', ...a); };   // anche i messaggi già presenti nel codice finiscono nel diario
+window.darioLog = ()=>{ const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([JSON.stringify(LOGBUF,null,1)],{type:'application/json'})); a.download='darios-log.json'; a.click(); return LOGBUF; };
+window.addEventListener('error', e=>log('error', 'Errore JS:', e.message, `${e.filename}:${e.lineno}:${e.colno}`));
+window.addEventListener('unhandledrejection', e=>log('error', 'Promise non gestita:', e.reason));
+
+/* ---------- Statistiche: PostHog (server UE) ----------
+   Senza scelta: dati anonimi, senza cookie e senza registrazioni. "Accetto": cookie e registrazione della visita (moduli mascherati).
+   "No grazie": PostHog non si carica. Senza chiave non si carica nulla. La chiave del progetto è pubblica per scelta di PostHog. */
+const POSTHOG = { key:'phc_zuiu2de98freC3oKgCCVTseVCc7dyUjeEaaWZZpLmLEs', host:'https://eu.i.posthog.com' };   // da https://eu.posthog.com → Settings → Project → Project API key
+const CONSENT_KEY = 'darios-consent';
+const consent = () => { try{ return localStorage.getItem(CONSENT_KEY); }catch(e){ return null; } };   // 'si' | 'no' | null
+let ph = null; const phQueue = [];   // eventi in attesa che lo script di PostHog arrivi
+function track(ev, props={}){ log('debug', 'evento', ev, props); if(!POSTHOG.key || consent()==='no') return; ph ? ph.capture(ev, props) : phQueue.push([ev, props]); }
+// problema serio: va a PostHog come eccezione, con il diario e la bici configurata
+function report(kind, err){ log('error', kind, err); if(!POSTHOG.key || consent()==='no') return;
+  const a = [err instanceof Error ? err : new Error(logText(err)), { kind, ...bikeProps(), recent_logs:LOGBUF.slice(-60) }];
+  ph ? ph.captureException(...a) : phQueue.push(['$exc', a]); }
+function bikeProps(){
+  if(!CFG.parts.length) return { bike_type:state.type };
+  const p = { bike_type:state.type, total:totalPrice() };
+  CFG.parts.forEach(x=>{ p[x.key] = state.opt[x.key]; p[x.key+'_color'] = state.col[x.key]; });
+  return p;
+}
+function trackView(v){
+  const page = (v==='cantiere' || v==='contatti') ? (location.hash.slice(1) || v) : v;
+  track('$pageview', { view:v, page, $current_url:location.origin+location.pathname+'#'+page, $pathname:location.pathname.replace(/[^/]*$/,'')+page });
+}
+function startAnalytics(){
+  if(!POSTHOG.key || consent()==='no' || ph || startAnalytics.busy) return; startAnalytics.busy = true;
+  const s = document.createElement('script'); s.async = true; s.crossOrigin = 'anonymous';
+  s.src = POSTHOG.host.replace('.i.posthog.com', '-assets.i.posthog.com') + '/static/array.js';
+  s.onerror = () => { startAnalytics.busy = false; log('warn', 'PostHog non caricato (blocco pubblicità?)'); };
+  s.onload = () => {
+    const yes = consent()==='si';
+    window.posthog.init(POSTHOG.key, {
+      api_host:POSTHOG.host, ui_host:'https://eu.posthog.com', defaults:'2025-05-24', person_profiles:'identified_only',
+      persistence: yes ? 'localStorage+cookie' : 'memory',
+      capture_pageview:false, capture_pageleave:true, autocapture:true,
+      capture_heatmaps:true, capture_dead_clicks:true, capture_exceptions:true, capture_performance:{ web_vitals:true },
+      disable_session_recording: !yes, enable_recording_console_log:true,
+      session_recording:{ maskAllInputs:true, maskTextSelector:'.ph-mask' },
+      before_send: e => { if(e && e.event==='$exception' && !e.properties.recent_logs){ e.properties.recent_logs = LOGBUF.slice(-60); Object.assign(e.properties, bikeProps()); } return e; },
+      loaded: p => { if(DEBUG) p.debug(); }
+    });
+    ph = window.posthog;
+    ph.register({ app_version:(document.getElementById('ver').textContent.match(/[\d.]+/)||[''])[0], lite:LITE, lang:LANG });
+    phQueue.splice(0).forEach(([e,p])=> e==='$exc' ? ph.captureException(...p) : ph.capture(e,p));
+  };
+  (document.readyState==='complete' ? setTimeout : f=>addEventListener('load',()=>setTimeout(f,0)))(()=>document.head.appendChild(s), 0);   // dopo il resto della pagina
+}
+function setConsent(v){
+  try{ localStorage.setItem(CONSENT_KEY, v); }catch(e){}
+  document.getElementById('consent').hidden = true;
+  if(v==='si'){ if(ph){ ph.opt_in_capturing(); ph.set_config({ persistence:'localStorage+cookie', disable_session_recording:false }); ph.startSessionRecording(); } else startAnalytics(); }
+  else if(ph){ ph.stopSessionRecording(); ph.opt_out_capturing(); ph.set_config({ persistence:'memory' });
+    try{ Object.keys(localStorage).filter(k=>/^ph_/.test(k)).forEach(k=>localStorage.removeItem(k)); }catch(e){}
+    document.cookie.split(';').map(c=>c.split('=')[0].trim()).filter(k=>/^ph_/.test(k)).forEach(k=>{ document.cookie = k+'=; Max-Age=0; path=/'; }); }
+  track('consent_set', { choice:v });
+}
+document.getElementById('consentYes').addEventListener('click', ()=>setConsent('si'));
+document.getElementById('consentNo').addEventListener('click', ()=>setConsent('no'));
+document.getElementById('consentOpen').addEventListener('click', e=>{ e.preventDefault(); document.getElementById('consent').hidden = false; document.getElementById('consentYes').focus(); });
+
 /* ---------- UI ---------- */
-const views = ['home','config','checkout','done','cantiere','contatti'];
+const views =['home','config','checkout','done','cantiere','contatti'];
 function go(v){
   views.forEach(x=>document.getElementById('view-'+x).hidden = x!==v);
+  trackView(v);
   if(v!=='cantiere' && v!=='contatti' && PAGES[location.hash.slice(1)]){ try{ history.replaceState(null,'',location.pathname+location.search); }catch(e){} }
   window.scrollTo({top:0,behavior:'instant'});
   // il modellino 3D si sposta dal configuratore al riepilogo del pagamento e viceversa
@@ -595,7 +685,7 @@ let jokes = null, lastJoke = -1, jokeOpener = null;
 async function showJoke(){
   try{ if(!jokes){ const r=await fetch(LANG==='it' ? 'models/barzellette.json' : `lang/barzellette.${LANG}.json`, {cache:'no-cache'}); jokes = await r.json(); } }catch(e){ jokes = [t('joke.missing')]; }
   let i; do { i=Math.floor(Math.random()*jokes.length); } while(jokes.length>1 && i===lastJoke);
-  lastJoke=i; document.getElementById('jokeText').textContent=jokes[i]; document.getElementById('jokeLabel').textContent=t('joke.label',{n:i+1,tot:jokes.length});
+  lastJoke=i; track('joke_shown', { n:i+1 }); document.getElementById('jokeText').textContent=jokes[i]; document.getElementById('jokeLabel').textContent=t('joke.label',{n:i+1,tot:jokes.length});
   const m=document.getElementById('jokeModal'); if(m.hidden){ jokeOpener=document.activeElement; m.hidden=false; } document.getElementById('jokeNext').focus();
 }
 function closeJoke(){ document.getElementById('jokeModal').hidden=true; if(jokeOpener) jokeOpener.focus(); }
@@ -657,14 +747,14 @@ function renderTypeCards(){ tc.innerHTML='';
 Object.keys(CFG.types).forEach((k,i)=>{
   const b=document.createElement('button'); b.className='tcard'+(i===0?' dark':'');
   b.innerHTML = bikeIcon(i===0?'#FFFFFF':'#111111', k)+`<span class="t">${typeName(k).toUpperCase()}</span><span>${t(`type.${k}.desc`)}</span><span class="from">${t('types.from')} <span class="eu">${eur(defaultTotal(k))}</span></span>`;
-  b.addEventListener('click',()=>{ setType(k); go('config'); });
+  b.addEventListener('click',()=>{ track('bike_type_selected', { type:k, from:'home' }); setType(k); go('config'); });
   tc.appendChild(b);
 }); }
 
 const seg = document.getElementById('seg');
 Object.keys(CFG.types).forEach(k=>{
   const b=document.createElement('button'); b.textContent=typeName(k); b.dataset.type=k;
-  b.addEventListener('click',()=>setType(k)); seg.appendChild(b);
+  b.addEventListener('click',()=>{ track('bike_type_selected', { type:k, from:'switcher' }); setType(k); }); seg.appendChild(b);
 });
 
 let openPart = 'frame';
@@ -682,13 +772,14 @@ function renderPanel(){
     p.options.forEach(op=>{
       const b=document.createElement('button'); b.className='optc'; b.dataset.id=op.id;
       b.innerHTML = (op.foto && op.foto.length ? `<img ${thumbsOn?'src':'data-src'}="models/${op.mini||op.foto[0]}" alt="" width="320" height="240" decoding="async">` : '') + `<b>${op.brand.toUpperCase()}</b><span>${op.model}</span><small>${op.price? '+'+eur(op.price):t('opt.included')}</small>`;
-      b.addEventListener('click',()=>{ state.opt[p.key]=op.id; touched.opt.add(p.key); fixColor(p.key); syncPanel(); rebuild(); updatePrice(); });
+      b.addEventListener('click',()=>{ track('part_selected', { part:p.key, option:op.id, brand:op.brand, model:op.model, price:op.price, bike_type:state.type });
+        state.opt[p.key]=op.id; touched.opt.add(p.key); fixColor(p.key); syncPanel(); rebuild(); updatePrice(); });
       if(op.foto && op.foto.length){   // lente: foto a schermo intero (bottone fratello, non dentro la scheda)
         const w=document.createElement('div'); w.className='optw'; w.appendChild(b);
         const z=document.createElement('button'); z.type='button'; z.className='zoom'; const nm=optName(op);
         z.setAttribute('aria-label', t('zoom.open',{name:nm})); z.title=z.getAttribute('aria-label');
         z.innerHTML='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M10.5 7.5v6M7.5 10.5h6"/></svg>';
-        z.addEventListener('click',()=>openZoom('models/'+(op.zoom||op.foto[0]), nm));
+        z.addEventListener('click',()=>{ track('photo_zoomed', { part:p.key, option:op.id }); openZoom('models/'+(op.zoom||op.foto[0]), nm); });
         w.appendChild(z); ob.appendChild(w);
       } else ob.appendChild(b);
     });
@@ -708,7 +799,8 @@ function syncPanel(){
     if(sw.dataset.ids!==ids){ sw.dataset.ids=ids; sw.innerHTML='';   // i colori cambiano solo se cambia il modello
       av.forEach(cl=>{ const b=document.createElement('button'); b.style.background=cl.hex; b.dataset.id=cl.id; if(cl.price) b.classList.add('prem');
         b.setAttribute('aria-label', colName(cl)+(cl.price?' (+'+eur(cl.price)+')':'')); b.title=b.getAttribute('aria-label');
-        b.addEventListener('click',()=>{ state.col[key]=cl.id; touched.col.add(key); syncPanel(); recolor(); updatePrice(); });
+        b.addEventListener('click',()=>{ track('color_selected', { part:key, color:cl.id, price:cl.price, option:state.opt[key], bike_type:state.type });
+          state.col[key]=cl.id; touched.col.add(key); syncPanel(); recolor(); updatePrice(); });
         sw.appendChild(b); }); }
     sw.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed', b.dataset.id===state.col[key]));
   });
@@ -781,6 +873,7 @@ document.getElementById('fillDemo').addEventListener('click',()=>{
   const pick = a => a[Math.floor(Math.random()*a.length)];
   const [via, cap, citta] = pick(DEMO.indirizzi);
   const demo={fName:pick(DEMO.nomi)+' '+pick(DEMO.cognomi),fEmail:'prova@prova.it',fAddr:via+' '+(1+Math.floor(Math.random()*120)),fCap:cap,fCity:citta,fCard:'4242 4242 4242 4242',fExp:'12/28',fCvc:'123'};
+  track('demo_data_filled');
   Object.entries(demo).forEach(([k,v])=>{ document.getElementById(k).value=v; check(k); });
   updateSumTitle();
 });
@@ -806,26 +899,26 @@ async function emailDomainOk(email){
   try{
     const r = await fetch('https://cloudflare-dns.com/dns-query?type=MX&name='+encodeURIComponent(dom), {headers:{accept:'application/dns-json'}});
     const j = await r.json();
-    if(j.Status===3) return {ok:false, msg:t('mail.noDomain',{d:dom})};
+    if(j.Status===3) return {ok:false, reason:'no_domain', msg:t('mail.noDomain',{d:dom})};
     const mx = (j.Answer||[]).some(a=>a.type===15);
-    return mx ? {ok:true} : {ok:false, msg:t('mail.noMx',{d:dom})};
+    return mx ? {ok:true} : {ok:false, reason:'no_mx', msg:t('mail.noMx',{d:dom})};
   }catch(e){ return {ok:true, unchecked:true}; }   // controllo non disponibile qui: si prosegue
 }
 async function sendSummary(p){
   if(!EMAILJS.publicKey || !window.emailjs) return 'off';
   try{ emailjs.init({publicKey:EMAILJS.publicKey}); await emailjs.send(EMAILJS.serviceId, EMAILJS.templateId, p); return 'sent'; }
-  catch(e){ console.warn('Invio email fallito', e); return 'fail'; }
+  catch(e){ report('email_failed', e); return 'fail'; }
 }
 form.addEventListener('submit',async e=>{
   e.preventDefault();
-  const ok = Object.keys(rules).map(check).every(Boolean);
-  if(!ok){ form.querySelector('.bad input').focus(); return; }
+  const res = Object.keys(rules).map(check), ok = res.every(Boolean);
+  if(!ok){ track('checkout_invalid', { fields:Object.keys(rules).filter((k,i)=>!res[i]) }); form.querySelector('.bad input').focus(); return; }
   const btn=document.getElementById('payBtn'), email=document.getElementById('fEmail').value.trim().toLowerCase();
   btn.disabled=true;
   if(email!==EMAIL_PROVA){
     btn.innerHTML='<span class="spin"></span> '+t('co.checking');
     const r = await emailDomainOk(email);
-    if(!r.ok){ const f=document.getElementById('fEmail').closest('.field'); f.classList.add('bad'); f.querySelector('.msg').textContent=r.msg;
+    if(!r.ok){ track('email_rejected', { reason:r.reason }); const f=document.getElementById('fEmail').closest('.field'); f.classList.add('bad'); f.querySelector('.msg').textContent=r.msg;
       btn.disabled=false; btn.innerHTML=payLabel(); document.getElementById('fEmail').focus(); return; }
   }
   btn.innerHTML='<span class="spin"></span> '+t('co.processing');
@@ -843,6 +936,7 @@ async function showDone(){
   document.getElementById('mTable').innerHTML = lines().map(l=>`<tr><td>${l.label}: ${l.detail}</td><td>${eur(l.price)}</td></tr>`).join('')+(giftHTML() ? `<tr><td>${t('mail.gift',{gift:lcFirst(giftHTML())})}</td><td>${eur(0)}</td></tr>` : '')+`<tr><td>${t('mail.totalBike')}</td><td>${eur(totalPrice())}</td></tr><tr class="mt"><td>${t('mail.paidNow')}</td><td>${eur(deposit())}</td></tr><tr><td>${t('mail.due')}</td><td>${eur(totalPrice()-deposit())}</td></tr>`;
   const img=document.getElementById('mImg'); const shot=snapshot(); if(shot){ img.src=shot; img.hidden=false; } else img.hidden=true;
   go('done');
+  track('order_completed', { ...bikeProps(), deposit:deposit(), test_email:email.toLowerCase()===EMAIL_PROVA });
   // invio del riepilogo (non per l'email di prova)
   const dt=document.getElementById('doneText');
   if(email.toLowerCase()===EMAIL_PROVA){ dt.textContent = base+t('done.test'); return; }
@@ -852,9 +946,10 @@ async function showDone(){
     summary: lines().map(l=>`${l.label}: ${l.detail} — ${eur(l.price)}`).join('\n')+(giftHTML() ? `\n${t('mail.gift',{gift:lcFirst(giftHTML())})} — ${eur(0)}` : ''),
     hello_text:t('mail.hello',{name:name.split(' ')[0]}), intro_text:t('mail.intro'), paid_text:t('mail.paidLine',{paid:eur(deposit()), due:eur(totalPrice()-deposit())}), outro_text:t('mail.outro'), footer_text:t('mail.small'),
     total:eur(totalPrice()), paid_now:eur(deposit()), due_at_pickup:eur(totalPrice()-deposit()), shop_address:'Viale Tommaso Tittoni, 04017 San Felice Circeo (LT)' });
+  track('summary_email', { result:res });
   dt.textContent = base + t(res==='sent' ? 'done.sent' : res==='fail' ? 'done.fail' : 'done.off', {email});
 }
-document.getElementById('again').addEventListener('click',()=>{ form.reset(); updateSumTitle(); form.querySelectorAll('.field').forEach(f=>{f.classList.remove('bad');f.querySelector('.msg').textContent='';}); resetPrice(); go('home'); });
+document.getElementById('again').addEventListener('click',()=>{ track('configure_another'); form.reset(); updateSumTitle(); form.querySelectorAll('.field').forEach(f=>{f.classList.remove('bad');f.querySelector('.msg').textContent='';}); resetPrice(); go('home'); });
 
 /* ---------- 3D ---------- */
 const stage = document.getElementById('stage');
@@ -918,15 +1013,16 @@ function init3D(){
 }
 let stageOn = false;
 let glIsLost = false;
-function glLost(on){
+function glLost(on){ if(on) report('webgl_lost', new Error('Contesto WebGL perso')); else log('warn', 'Contesto WebGL ripristinato');
   glIsLost = on; let el=document.getElementById('glLost');
   if(!on){ if(el) el.remove(); return; }
   if(!el){ el=document.createElement('button'); el.id='glLost'; el.type='button'; el.className='gllost'; el.addEventListener('click',()=>location.reload()); stage.appendChild(el); }
   el.textContent=t('err.glLost'); }
 function onResize(){ if(!renderer) return; const w=stage.clientWidth, h=stage.clientHeight; if(!w||!h) return; renderer.setSize(w,h,false); camera.aspect=w/h; camera.updateProjectionMatrix(); }
 
-document.getElementById('bSpin').addEventListener('click',e=>{ spinning=!spinning; e.currentTarget.setAttribute('aria-pressed',spinning); });
+document.getElementById('bSpin').addEventListener('click',e=>{ spinning=!spinning; track('spin_toggled', { on:spinning }); e.currentTarget.setAttribute('aria-pressed',spinning); });
 document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>{
+  track('camera_view', { view:b.dataset.view });
   if(!camera) return; const p={side:[0,.75,2.6],front:[2.6,.9,0.01],top:[0,2.9,.5]}[b.dataset.view];
   spinning=false; document.getElementById('bSpin').setAttribute('aria-pressed','false');
   const r0=turn.rotation.y, r1=Math.round(r0/(Math.PI*2))*Math.PI*2;  // riporta la bici di lato
@@ -1031,7 +1127,7 @@ async function rebuild(){
     if(displaysShown) DISPLAY.forEach(d=>bikeFiles(d.type, d.opt).forEach(f=>inUse.add(f)));
     trimCache(inUse);
     const f = stage.querySelector('.fallback'); if(f) f.remove();
-  } catch(e){ console.error(e); showStageMsg(t('err.model',{msg:e.message})); }
+  } catch(e){ report('model_failed', e); showStageMsg(t('err.model',{msg:e.message})); }
   finally{ setLoading(false); }
 }
 function recolor(){
@@ -1150,7 +1246,8 @@ function savedLang(){ const q=new URLSearchParams(location.search).get('lang'); 
   try{ return localStorage.getItem(LANG_KEY) || 'it'; }catch(e){ return 'it'; } }
 // cambio lingua: ritraduce i testi fissi e ridisegna le parti generate dal codice
 async function setLang(code){
-  try{ await loadLang(code); try{ localStorage.setItem(LANG_KEY, LANG); }catch(e){} }catch(e){ console.warn('Lingua non caricata', e); return; }
+  track('language_changed', { from:LANG, to:code });
+  try{ await loadLang(code); try{ localStorage.setItem(LANG_KEY, LANG); }catch(e){} }catch(e){ report('lang_failed', e); return; }
   if(!CFG.parts.length) return;
   renderTypeCards(); renderPanel(); renderSummary(); updateSumTitle();
   document.getElementById('total').textContent = eur(shown); document.getElementById('pill').textContent = eur(shown);
@@ -1170,10 +1267,12 @@ async function boot(){
   stage.addEventListener('pointerdown', ()=>{ hint.style.opacity = 0; }, {once:true});
   try{ await loadLang(savedLang()); }catch(e){ try{ await loadLang('it'); }catch(e2){} }
   route();   // dopo i testi: le pagine del footer li usano
+  if(POSTHOG.key){ document.getElementById('consentOpen').hidden = false; if(!consent()) document.getElementById('consent').hidden = false; }
+  startAnalytics(); if(!document.getElementById('view-home').hidden) trackView('home');
   init3D(); resetPrice();
   try{ const r = await fetch('models/catalogo.json', {cache:'no-cache'}); if(!r.ok) throw new Error('HTTP '+r.status);
     const cat = await r.json(); CFG.parts = cat.parts; CFG.tires = cat.tires; CFG.tireByType = cat.tireByType; CFG.shop = cat.shop; CFG.dog = cat.dog; CFG.sizes = cat.sizes || {}; }
-  catch(e){ document.getElementById('parts').innerHTML = '<p class="note">'+t('err.catalog',{msg:e.message})+'</p>'; return; }
+  catch(e){ report('catalog_failed', e); document.getElementById('parts').innerHTML = '<p class="note">'+t('err.catalog',{msg:e.message})+'</p>'; return; }
   renderTypeCards(); renderPanel(); document.getElementById('payAmt').textContent = eur(deposit());
   if(!document.getElementById('view-config').hidden || !document.getElementById('view-checkout').hidden) load3D();
   // i modelli si scaricano entrando nel configuratore, o in anticipo appena si punta un bottone che ci porta
@@ -1186,7 +1285,8 @@ function load3D(){
   if(!loader || !renderer){ loadThumbs(); return; }
   setTimeout(loadThumbs, 6000);   // rete lenta o un .glb bloccato: le miniature arrivano comunque
   setLoading(true);   // tiene la percentuale unica finché non sono pronte entrambe
-  Promise.all([rebuild(), loadShop().finally(()=>setLoading(false))]).then(loadThumbs).then(()=>{ loadDog(); loadDisplays(); });
+  const t0 = performance.now(); log('debug', 'carico il 3D', { lite:LITE });
+  Promise.all([rebuild(), loadShop().finally(()=>setLoading(false))]).then(()=>{ track('model_3d_ready', { ms:Math.round(performance.now()-t0), lite:LITE }); return loadThumbs(); }).then(()=>{ loadDog(); loadDisplays(); });
 }
 // miniature delle schede: partono dopo bici e stanza, così su telefono non rubano banda al 3D
 let thumbsOn = false;

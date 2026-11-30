@@ -178,7 +178,7 @@
  "page.privacy.fun": "On garde tes données mieux que les clés de l'antivol. Lesquelles, d'ailleurs, on ne retrouve plus depuis mardi.",
  "page.privacy.hook": "Une blague, en revanche, on la raconte à tout le monde, sans consentement éclairé :",
  "page.cookie.title": "Cookies",
- "page.cookie.fun": "On utilise uniquement les cookies techniques nécessaires. Ceux au chocolat, Dario les a finis ce matin.",
+ "page.cookie.fun": "On utilise les cookies techniques nécessaires et, seulement si tu acceptes, celui des statistiques (PostHog). Ceux au chocolat, Dario les a finis ce matin.",
  "page.cookie.hook": "À la place des biscuits, on t'offre une blague :",
  "page.termini.title": "Conditions générales",
  "page.termini.fun": "Art. 1 : qui casse paie. Art. 2 : qui crève répare. Art. 3 : le premier arrivé au sommet paie le café à tout le monde.",
@@ -188,5 +188,10 @@
  "page.note-legali.hook": "En attendant, verdict sans appel : une blague !",
  "hero.text": "Choisis le cadre, le cintre, les pédales, les roues et la selle.<br>Fais tourner le vélo en 3D, change chaque couleur et regarde le prix se mettre à jour pendant que tu le construis.<br>Tu paies la moitié maintenant et l'autre moitié à la livraison, et tu le retires en magasin, monté et réglé pour toi.<br>Et si tu es sage, on t'offre en plus un chocolat sans gluten.",
  "zoom.open": "Agrandir la photo : {name}",
- "err.glLost": "Le modèle 3D s'est arrêté (mémoire pleine). Touche pour le recharger."
+ "err.glLost": "Le modèle 3D s'est arrêté (mémoire pleine). Touche pour le recharger.",
+ "consent.title": "Statistiques",
+ "consent.text": "Pour améliorer le site, on utilise PostHog, avec des serveurs en Europe : le pays d'où tu viens, les pages que tu ouvres et ce que tu choisis dans le configurateur. Si tu acceptes, on dépose aussi un cookie et on enregistre la visite, les champs des formulaires restant toujours masqués. Tant que tu n'as pas choisi, on compte seulement des données anonymes, sans cookie ; avec « Non merci », aucune donnée.",
+ "consent.yes": "J'ACCEPTE",
+ "consent.no": "NON MERCI",
+ "consent.manage": "Préférences statistiques"
 }

@@ -178,7 +178,7 @@
  "page.privacy.fun": "Tus datos los guardamos mejor que las llaves del candado. Que, por cierto, no encontramos desde el martes.",
  "page.privacy.hook": "Un chiste, en cambio, se lo contamos a todo el mundo, sin consentimiento informado:",
  "page.cookie.title": "Cookies",
- "page.cookie.fun": "Solo usamos las cookies técnicas necesarias. Las de chocolate se las ha terminado Dario esta mañana.",
+ "page.cookie.fun": "Usamos las cookies técnicas necesarias y, solo si aceptas, la de estadísticas (PostHog). Las de chocolate se las ha terminado Dario esta mañana.",
  "page.cookie.hook": "En lugar de galletas, te ofrecemos un chiste:",
  "page.termini.title": "Términos y condiciones",
  "page.termini.fun": "Art. 1: quien rompe, paga. Art. 2: quien pincha, repara. Art. 3: quien llega primero arriba invita a café a todos.",
@@ -188,5 +188,10 @@
  "page.note-legali.hook": "Mientras tanto, sentencia firme e inapelable: ¡chiste!",
  "hero.text": "Elige cuadro, manillar, pedales, ruedas y sillín.<br>Gira la bici en 3D, cambia cada color y mira cómo se actualiza el precio mientras la montas.<br>Pagas la mitad ahora y la otra mitad a la entrega, y la recoges en la tienda montada y ajustada a tu medida.<br>Y si te portas bien, te regalamos también un bombón sin gluten.",
  "zoom.open": "Ampliar la foto: {name}",
- "err.glLost": "El modelo 3D se ha detenido (memoria llena). Toca para recargarlo."
+ "err.glLost": "El modelo 3D se ha detenido (memoria llena). Toca para recargarlo.",
+ "consent.title": "Estadísticas",
+ "consent.text": "Para mejorar la web usamos PostHog, con servidores en Europa: desde qué país nos visitas, qué páginas abres y qué eliges en el configurador. Si aceptas, también guardamos una cookie y grabamos la visita, con los campos de los formularios siempre ocultos. Hasta que elijas solo contamos datos anónimos, sin cookies; con «No, gracias», ningún dato.",
+ "consent.yes": "ACEPTO",
+ "consent.no": "NO, GRACIAS",
+ "consent.manage": "Preferencias de estadísticas"
 }
