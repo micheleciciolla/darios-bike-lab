@@ -1061,7 +1061,9 @@ function stageHit(e){
   if(onBike) return { target:'bike', part:part==='tire' ? 'wheels' : part, option:part && state.opt[part==='tire' ? 'wheels' : part] };
   if(part) return { target:'display_bike', part:part==='tire' ? 'wheels' : part };   // bici esposte nel negozio
   if(onTurn) return { target:'turntable' };
-  return { target:'shop', object:(n.name || (n.parent && n.parent.name) || '').slice(0,60) };
+  // i pezzi del negozio sono uniti per materiale: il nome del materiale dice cos'è (casco, scarpa, frigo, insegna…)
+  const mat = [].concat(n.material)[0], mn = mat && mat.name;
+  return { target:'shop', object:(mn && mn!=='COLOR' ? mn : (n.name || (n.parent && n.parent.name) || '')).slice(0,60) };
 }
 function flushGest(){ clearTimeout(gestT); if(!gest) return; track('stage_interaction', { ...gest, distance:+camPolar().d.toFixed(2), bike_type:state.type }); gest = null; }
 function stageSummary(){
